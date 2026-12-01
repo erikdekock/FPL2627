@@ -76,3 +76,4 @@ Read `docs/11-process-review-q2.md` first. Erik's standing delegation: take the 
 5. Do not change a rule or a model parameter in this chat. Write the proposal to `strategy/lessons.md`; it is decided at the thresholds in `strategy/learning-loop.md`, in the 4-GW audit.
 6. Report the scoreboard line (`data/eval/scoreboard.csv`): XI points left, captain loss against the best starter, rule 21 v 21b running totals, model MAE v ep_next.
 7. Every fourth review: write `docs/audits/YYYY-MM.md` from the scoreboard, the signals log and the deviations tally, and decide the open proposals against the thresholds.
+8. The scheduled task "FPL learning loop" now does the prep, verification and evaluation for every gameweek; item 7 of the Q2 list (creating two one-shot tasks per gameweek) no longer applies. Check only that the task is still enabled.
