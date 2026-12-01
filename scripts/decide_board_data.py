@@ -9,7 +9,9 @@ plus every rival-owned player) with per-GW xP over the file's horizon, fixtures 
 underlying stats, set-piece orders, minutes and ownership. The page does the arithmetic
 (best XI by formation enumeration, captain, decay, swaps) client-side.
 """
-import argparse, csv, glob, json, os
+import argparse, csv, glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import learn, sim_points
 from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -68,6 +70,20 @@ for pos in ("GK", "DEF", "MID", "FWD"):
     c.sort(key=lambda r: -float(r["xp_decayed"]))
     pool |= {int(r["id"]) for r in c[:45]}
 
+# distribution layer (display only): range, haul chance and blank chance per player for the gameweeks up to GW19
+simh = max(1, min(len(gws), 19 - gws[0] + 1, 7))
+SIM = {(r["gw"], r["id"]): r for r in sim_points.simulate(snapf, horizon=simh, keep=pool)[0]}
+kick = {}
+for f in s["fixtures"]:
+    if f["event"] == gws[0]:
+        for t in (f["team_h"], f["team_a"]): kick.setdefault(T[t], f["kickoff_time"])
+EUR = learn.europe_clubs(kick)
+def dist(i):
+    out = []
+    for g in gws[:simh]:
+        r = SIM.get((g, i))
+        out.append([r["p10"], r["p90"], learn.recal("p_ge10", r["p_ge10"]), learn.recal("p_le2", r["p_le2"])] if r else None)
+    return out
 def f2(x):
     try: return round(float(x), 2)
     except (TypeError, ValueError): return 0.0
@@ -87,6 +103,7 @@ for i in sorted(pool):
         "cs": e["clean_sheets"], "ict": f2(e["ict_index"]), "inf": f2(e["influence"]), "cre": f2(e["creativity"]), "thr": f2(e["threat"]),
         "pen": e["penalties_order"], "cor": e["corners_and_indirect_freekicks_order"], "dfk": e["direct_freekicks_order"],
         "sel": f2(e["selected_by_percent"]), "lg": own[i], "lgc": cap[i], "dprice": e["cost_change_event"] / 10,
+        "dist": dist(i), "eur": EUR.get(r["team"], ""),
         "tin": e["transfers_in_event"], "tout": e["transfers_out_event"], "ep": f2(e["ep_next"]),
     })
 
@@ -99,8 +116,10 @@ out = {
              "gw": nxt["id"], "deadline_utc": nxt["deadline_time"], "bank": bank, "bank_before": h["bank"] / 10, "done": done, "value": h["value"] / 10,
              "points": h["total_points"], "overall_rank": h["overall_rank"], "last_gw_points": h["points"], "ft": ft,
              "chips_left": [x for x in ["WC", "FH", "TC", "BB"] if x not in used],
-             "tc_expires": "GW19 deadline, Fri 1 Jan 2027 18:30 GMT"},
+             "tc_expires": "GW19 deadline, Fri 1 Jan 2027 18:30 GMT", "model_version": learn.MODEL_VERSION, "band": learn.BAND,
+             "europe": EUR, "calibration": (json.load(open(os.path.join(ROOT, "data/eval/calibration.json"))).get("fitted_on") if os.path.exists(os.path.join(ROOT, "data/eval/calibration.json")) else None)},
     "kickoff": {T[t]: k for t, k in ko.items()},
+    "notes": (json.load(open(os.path.join(ROOT, "data", "dashboard", f"notes_gw{nxt['id']:02d}.json"))) if os.path.exists(os.path.join(ROOT, "data", "dashboard", f"notes_gw{nxt['id']:02d}.json")) else {}),
     "squad": cur, "prev_squad": prev, "players": players, "standings": st, "rivals": rivals,
 }
 dst = a.out or os.path.join(ROOT, "data", "dashboard", f"decide_gw{nxt['id']:02d}.json")

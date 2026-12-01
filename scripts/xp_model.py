@@ -55,6 +55,8 @@ DEFCON_THRESHOLD = {1: 10, 2: 10, 3: 12, 4: 12}
 DECAY = 0.84
 HOME_FACTOR = float(os.environ.get("XP_HOME", "1.12"))  # ~home teams score 12% more; league-wide constant
 W_EV_CAP = float(os.environ.get("XP_WEV", "0.67"))      # max weight of this season's evidence vs the FPL prior
+P_START_CAP = float(os.environ.get("XP_PSTART_CAP", "1.0"))  # challenger: nobody is 100% to start (GW2-12: nailed players started 90%)
+XG_W = float(os.environ.get("XP_XGW", "0.5"))            # weight of xG (v actual goals) in this season's team-strength evidence
 FINISH_K = float(os.environ.get("XP_FIN", "0.0"))       # share of (goals - xG) per 90 credited as finishing skill
 ASSIST_K = float(os.environ.get("XP_AST", "0.0"))       # share of (assists - xA) per 90 credited
 
@@ -120,8 +122,8 @@ def team_strengths(bootstrap: dict, fixtures: list) -> dict:
         prior_def = def_mean / def_prior[t]  # higher defence rating -> concede less
         # weights: evidence grows with games played; at 5 games the prior still carries a third
         w_ev = min(W_EV_CAP, p / 7.5)
-        att = w_ev * (0.5 * actual_att + 0.5 * x_att) + (1 - w_ev) * prior_att
-        dfc = w_ev * (0.5 * actual_def + 0.5 * x_def) + (1 - w_ev) * prior_def
+        att = w_ev * ((1 - XG_W) * actual_att + XG_W * x_att) + (1 - w_ev) * prior_att
+        dfc = w_ev * ((1 - XG_W) * actual_def + XG_W * x_def) + (1 - w_ev) * prior_def
         out[t] = {"att": att, "def": dfc, "played": p, "gf": gf[t], "ga": ga[t]}
     return out, league_gpg
 
@@ -170,6 +172,7 @@ def minutes_model(e: dict, games_played: int) -> tuple[float, float, str]:
         tag = "50-50"
     else:
         tag = "doubt" if p_start > 0 or p_sub > 0 else "out"
+    p_start = min(p_start, P_START_CAP)
     p_play = min(1.0, p_start + p_sub)
     xmins = p_start * mins_per_start + p_sub * 20
     return p_play, xmins, tag, p_start

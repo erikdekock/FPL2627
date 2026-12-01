@@ -8,7 +8,8 @@
 Definitions and thresholds: strategy/learning-loop.md. Nothing here changes a decision by itself:
 21b is a shadow rule until the thresholds are met. Inputs are the daily snapshots and data/xp files only.
 """
-import argparse, csv, glob, json, os, re, statistics as st
+import argparse, csv, glob, json, os, re, sys, statistics as st
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -52,22 +53,40 @@ def europe_clubs(kick):
 def rule21(xi, xp):
     return max(xi, key=lambda i: xp[i])
 
-def rule21b(xi, xp, pos, team, pen, europe=(), rival_cap=None, band=BAND):
+def rule21b(xi, xp, pos, team, pen, europe=(), rival_cap=None, band=BAND, haul=None):
     """Tie band + tie-break (strategy/learning-loop.md). Returns (pick, reason, band_ids).
-    P(>=10) is not built yet (phase 2), so the order starts at 'attacker, penalty taker'."""
+    Inside the band, filter step by step; the steps that narrowed the field are the reason."""
     L = rule21(xi, xp)
-    inband = [i for i in xi if xp[L] - xp[i] <= band and pos[i] != "GK"] or [L]
+    pool = [i for i in xi if xp[L] - xp[i] <= band and pos[i] != "GK"] or [L]
+    inband = list(pool)
+    if len(pool) == 1: return L, "top xP, alone in the band", inband
     clubs = Counter(team[i] for i in xi)
-    def key(i):
-        demoted = clubs[team[i]] >= 3 or team[i] in europe
-        return (demoted, pos[i] == "DEF", pen.get(i) != 1, i == rival_cap, -xp[i])
-    pick = min(inband, key=key)
-    k = key(pick)
-    why = "top xP, alone in band" if len(inband) == 1 else (
-        "band of %d; %s" % (len(inband), ", ".join(x for x, on in [
-            ("not demoted (club stack/Europe)", not k[0]), ("attacker", not k[1]), ("penalties", not k[2]),
-            ("not the leader's captain", not k[3])] if on)))
-    return pick, why, inband
+    steps = [("no club stack, no Europe within 3 days", lambda i: not (clubs[team[i]] >= 3 or team[i] in europe))]
+    if haul: steps.append(("highest P(>=10), within 3 points counts as level", lambda i: haul.get(i, 0) >= max(haul.get(j, 0) for j in pool) - 0.03))
+    steps += [("attacker over defender", lambda i: pos[i] != "DEF"), ("first penalty taker", lambda i: pen.get(i) == 1),
+              ("not the leader's captain", lambda i: i != rival_cap)]
+    why = []
+    for name, ok in steps:
+        keep = [i for i in pool if ok(i)]
+        if keep and len(keep) < len(pool): pool = keep; why.append(name)
+        if len(pool) == 1: break
+    pick = max(pool, key=lambda i: xp[i])
+    return pick, "band of %d; decided by: %s" % (len(inband), " > ".join(why) if why else "xP"), inband
+
+_CAL = None
+def recal(kind, p):
+    """Simulated probability -> observed frequency (data/eval/calibration.json, refitted by `learn.py calibration`)."""
+    global _CAL
+    if _CAL is None:
+        f = P("data/eval/calibration.json"); _CAL = json.load(open(f)) if os.path.exists(f) else {}
+    for hi, v, _ in _CAL.get(kind, []):
+        if float(p) < hi: return v
+    return float(p)
+
+def sim_next(snapshot, keep=None, horizon=1):
+    import sim_points
+    rows, _ = sim_points.simulate(snapshot, horizon=horizon, keep=keep)
+    return {(r["gw"], r["id"]): r for r in rows}
 
 # ---------------------------------------------------------------- prereg
 def prereg(a):
@@ -89,16 +108,18 @@ def prereg(a):
     # forecast log: our 15 + rivals' players + top 100 by xP
     keep = set(squad) | {p["element"] for r in s["rivals"].values() for p in r["picks"]["picks"]}
     keep |= set(sorted(xp, key=lambda i: -xp[i])[:100])
+    S = sim_next(snaps()[-1], keep=keep)
+    sim = lambda i, k, d="": S.get((gw, i), {}).get(k, d)
     os.makedirs(P("data/forecasts"), exist_ok=True)
     out = P(f"data/forecasts/gw{gw:02d}.csv")
     cols = ["gw", "id", "name", "team", "pos", "model_version", "xp_file", "snapshot", "tag", "p_start", "xmins", "xp",
-            "ep_next", "ours", "europe_flag", "actual_points", "actual_minutes"]
+            "p10", "p50", "p90", "p_ge10", "p_le2", "p_cs", "ep_next", "ours", "europe_flag", "actual_points", "actual_minutes"]
     with open(out, "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(cols)
         for i in sorted(keep & set(X), key=lambda i: -xp[i]):
             r = X[i]
             w.writerow([gw, i, r["name"], r["team"], r["pos"], MODEL_VERSION, xf, os.path.basename(snaps()[-1]), r["tag"],
-                        r["p_start"], r["xmins"], xp[i], r.get("ep_next", ""), int(i in squad), int(r["team"] in eur), "", ""])
+                        r["p_start"], r["xmins"], xp[i], sim(i, "p10"), sim(i, "p50"), sim(i, "p90"), sim(i, "p_ge10"), sim(i, "p_le2"), sim(i, "p_cs"), r.get("ep_next", ""), int(i in squad), int(r["team"] in eur), "", ""])
     # best XI by the model, minutes gate applied, then both captain rules
     ok = [i for i in squad if X[i]["tag"] in ("nailed", "likely") and E[i]["status"] not in ("s", "i", "u", "n")]
     by = {p: sorted([i for i in ok if pos[i] == p], key=lambda i: -xp[i]) for p in ("GK", "DEF", "MID", "FWD")}
@@ -113,14 +134,14 @@ def prereg(a):
     if not best: raise SystemExit("no legal XI passes the minutes gate: transfer or bench decision needed")
     tot, xi, form = best
     jc = next((p["element"] for p in s["rivals"][JASON]["picks"]["picks"] if p["is_captain"]), None)
-    c21 = rule21(xi, xp); c21b, why, band = rule21b(xi, xp, pos, team, pen, eur, jc)
+    c21 = rule21(xi, xp); c21b, why, band = rule21b(xi, xp, pos, team, pen, eur, jc)   # haul chance is display-only: it does not separate top candidates (docs/audits/calibration.md)
     clubs = Counter(team[i] for i in xi)
     n = lambda i: X[i]["name"]
     L = [f"### Pre-registration (auto) GW{gw} · model {MODEL_VERSION} · {xf} · snapshot {stamp(snaps()[-1])}Z",
          f"- Model XI ({form}, {tot:.1f} xP, minutes gate applied): " + ", ".join(f"{n(i)} {xp[i]:.2f}" for i in xi),
          "- Out of the gate: " + (", ".join(f"{n(i)} ({E[i]['status']}/{X[i]['tag']}: {E[i]['news'] or 'no news'})" for i in squad if i not in ok) or "nobody"),
          f"- Captain rule 21 (highest xP): **{n(c21)}** {xp[c21]:.2f}",
-         f"- Captain rule 21b (shadow, band {BAND}): **{n(c21b)}** {xp[c21b]:.2f} — {why}. Band: " + ", ".join(f"{n(i)} {xp[i]:.2f}" for i in sorted(band, key=lambda i: -xp[i])),
+         f"- Captain rule 21b (shadow, band {BAND}): **{n(c21b)}** {xp[c21b]:.2f} — {why}. Band: " + ", ".join(f"{n(i)} {xp[i]:.1f} (range {sim(i,'p10','?')}-{sim(i,'p90','?')}, haul chance {recal('p_ge10', sim(i,'p_ge10',0)):.0%}, blank chance {recal('p_le2', sim(i,'p_le2',0)):.0%})" for i in sorted(band, key=lambda i: -xp[i])),
          "- Warnings: " + ("; ".join(
              [f"edge under the band ({xp[c21] - sorted((xp[i] for i in xi), reverse=True)[1]:.2f} xP to the next candidate)"] * (len(band) > 1)
              + [f"club stack {c} x{k}" for c, k in clubs.items() if k >= 3]
@@ -178,6 +199,10 @@ def evaluate(a):
             if fx["event"] == gw:
                 for t in (fx["team_h"], fx["team_a"]): kick.setdefault(T[t], fx["kickoff_time"])
         pjc = next((p["element"] for p in pre["rivals"][JASON]["picks"]["picks"] if p["is_captain"]), None) if pre else None
+        fl = P(f"data/forecasts/gw{gw:02d}.csv"); haul = None
+        if os.path.exists(fl):
+            hr = {int(r["id"]): r for r in csv.DictReader(open(fl))}
+            if all(i in hr and hr[i].get("p_ge10") not in (None, "") for i in xi): haul = {i: float(hr[i]["p_ge10"]) for i in xi}
         c21 = rule21(xi, xp); c21b, why, _ = rule21b(xi, xp, posn, team, pen, europe_clubs(kick), pjc)
         sh = {"rule21": E[c21]["web_name"], "rule21_pts": pts[c21], "rule21b": E[c21b]["web_name"], "rule21b_pts": pts[c21b], "why": why}
     # model error
@@ -273,7 +298,78 @@ def captain_backtest(a):
     print("\nNo penalty or Europe data in this backtest (not in the historical xP files); n is far too small to decide. Sanity check only.")
 
 
+# ---------------------------------------------------------------- calibration
+def calibration(a):
+    """Reliability of the model's probabilities on every finished GW with a pre-deadline snapshot (as backtest_xp.py)."""
+    import sim_points
+    dl = {int(r["gw"]): r["deadline_utc"].replace("-", "").replace(":", "")[:15] for r in csv.DictReader(open(P("data/deadlines.csv")))}
+    act = {}
+    for r in csv.DictReader(open(P("data/audit/player_gw.csv"))):
+        if r["finished"] == "True": act[(int(r["gw"]), int(r["element"]))] = r
+    rows = []; caps = []
+    for g in sorted({k[0] for k in act}):
+        if g < 2 or g not in dl: continue
+        pre = [f for f in snaps() if stamp(f).replace("-", "") < dl[g]]
+        if not pre: continue
+        s = load(pre[-1])
+        if not any(e["is_next"] and e["id"] == g for e in s["bootstrap"]["events"]): continue
+        sim, _ = sim_points.simulate(pre[-1], horizon=1, n=8000)
+        for r in sim:
+            x = act.get((g, r["id"]))
+            pv = act.get((g - 1, r["id"]))   # the audit file holds season totals: difference them for the gameweek
+            if x and pv and r["xp"] >= 2:
+                rows.append((g, r, int(x["event_points"]), int(x["minutes"]) - int(pv["minutes"]), int(x["starts"]) - int(pv["starts"]),
+                             int(x["clean_sheets"]) - int(pv["clean_sheets"])))
+        top = sorted([q for q in rows if q[0] == g and q[1]["tag"] in ("nailed", "likely")], key=lambda q: -q[1]["xp"])[:10]
+        if top:
+            caps.append((g, top[0][2], max(top, key=lambda q: q[1]["p_ge10"])[2],
+                         max([q for q in top if q[1]["pos"] in ("MID", "FWD")] or top, key=lambda q: q[1]["xp"])[2], max(q[2] for q in top)))
+    def table(name, prob, hit, edges, cond=lambda q: True):
+        out = [f"### {name}", "| Forecast | n | Forecast mean | Happened | Gap |", "|---|---|---|---|---|"]
+        sel = [q for q in rows if cond(q)]
+        for lo, hi in zip(edges, edges[1:]):
+            b = [q for q in sel if lo <= prob(q) < hi]
+            if len(b) < 15: continue
+            f = st.mean(prob(q) for q in b); h = st.mean(1.0 if hit(q) else 0.0 for q in b)
+            out.append(f"| {lo:.0%}-{min(hi, 1):.0%} | {len(b)} | {f:.1%} | {h:.1%} | {h - f:+.1%} |")
+        if sel:
+            br = st.mean((prob(q) - (1.0 if hit(q) else 0.0)) ** 2 for q in sel)
+            out.append(f"\nBrier {br:.4f} on {len(sel)} forecasts (base rate {st.mean(1.0 if hit(q) else 0.0 for q in sel):.1%}).")
+        return out
+    def pav(prob, hit, edges):
+        """Monotone (pooled adjacent violators) map from the simulated probability to the observed frequency."""
+        b = []
+        for lo, hi in zip(edges, edges[1:]):
+            q = [x for x in rows if lo <= prob(x) < hi]
+            if q: b.append([hi, sum(1.0 if hit(x) else 0.0 for x in q), len(q)])
+        i = 0
+        while i < len(b) - 1:
+            if b[i][1] / b[i][2] > b[i + 1][1] / b[i + 1][2]:
+                b[i] = [b[i + 1][0], b[i][1] + b[i + 1][1], b[i][2] + b[i + 1][2]]; del b[i + 1]; i = max(0, i - 1)
+            else: i += 1
+        return [[round(x[0], 3), round(x[1] / x[2], 3), x[2]] for x in b]
+    json.dump({"fitted_on": f"GW{min(q[0] for q in rows)}-{max(q[0] for q in rows)}", "n": len(rows),
+               "p_ge10": pav(lambda q: q[1]["p_ge10"], lambda q: q[2] >= 10, [0, .03, .06, .09, .12, .15, .20, 1.01]),
+               "p_le2": pav(lambda q: q[1]["p_le2"], lambda q: q[2] <= 2, [0, .2, .3, .4, .5, .6, .8, 1.01])},
+              open(P("data/eval/calibration.json"), "w"), indent=1)
+    gs = sorted({q[0] for q in rows})
+    M = [f"# Calibration of the model's probabilities (auto) · GW{gs[0]}-{gs[-1]} · {len(rows)} player-gameweeks with xP >= 2", "",
+         "Each gameweek is forecast from the last snapshot before its deadline. Gap positive = it happened more often than we said.", ""]
+    M += table("P(10+ points)", lambda q: q[1]["p_ge10"], lambda q: q[2] >= 10, [0, .03, .06, .09, .12, .15, .20, 1.01]) + [""]
+    M += table("P(2 points or fewer)", lambda q: q[1]["p_le2"], lambda q: q[2] <= 2, [0, .2, .3, .4, .5, .6, .8, 1.01]) + [""]
+    M += table("P(start)", lambda q: q[1]["p_start"], lambda q: q[4] >= 1, [0, .3, .5, .7, .85, .95, 1.01]) + [""]
+    M += table("P(clean sheet), defenders and keepers who played 60+", lambda q: q[1]["p_cs"], lambda q: q[5] >= 1, [0, .15, .25, .35, .45, 1.01],
+               lambda q: q[1]["pos"] in ("GK", "DEF") and q[3] >= 60) + [""]
+    n = len(caps); sm = lambda k: sum(c[k] for c in caps)
+    M += ["### Captain test on the model's ten highest-xP likely starters each gameweek (league-wide, not our squad)",
+          "| Rule | Captain points (sum) | Per gameweek |", "|---|---|---|",
+          f"| Highest xP | {sm(1)} | {sm(1)/n:.2f} |", f"| Highest P(10+) | {sm(2)} | {sm(2)/n:.2f} |",
+          f"| Highest-xP attacker | {sm(3)} | {sm(3)/n:.2f} |", f"| Best of the ten (hindsight) | {sm(4)} | {sm(4)/n:.2f} |",
+          f"\nn = {n} gameweeks: an indication, not proof."]
+    os.makedirs(P("docs/audits"), exist_ok=True); open(P("docs/audits/calibration.md"), "w").write("\n".join(M) + "\n"); print("\n".join(M))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("prereg"); e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest")
-    a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest}[a.cmd](a)
+    sub.add_parser("prereg"); e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest"); sub.add_parser("calibration")
+    a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest, "calibration": calibration}[a.cmd](a)

@@ -1,0 +1,75 @@
+# Runbook for the scheduled task "FPL learning loop"
+
+The task runs twice a day and does whichever step is due. It never changes the team: transfers, captain, XI and chips are
+Erik's. Messages to Erik are in Dutch and short; every file is in English. Work silently and ask no questions.
+If no step is due, end without a message.
+
+## Setup
+1. Read CLAUDE.md, strategy/learning-loop.md, strategy/rules.md and the newest briefs/GWxx.md.
+2. State of the game: the newest file in data/snapshots/ (bootstrap events: is_current, is_next, deadline_time, finished,
+   data_checked). If it is older than 12 hours, dispatch a fresh one
+   (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/snapshot.yml/dispatches -f ref=main`), wait a few minutes, git pull.
+   The FPL API can also be read by web fetch (https://fantasy.premierleague.com/api/bootstrap-static/); the shell cannot reach it.
+3. `pip install "pulp<4" highspy numpy --break-system-packages` when a script needs it.
+
+## Step A — evaluation
+Condition: the most recent gameweek is finished and data_checked, and docs/outputs/gwNN/eval.md does not exist for it.
+- `python3 scripts/season_audit.py extract ; python3 scripts/learn.py eval ; python3 scripts/backtest_xp.py`
+- For each open decision row of that gameweek in data/decisions.csv write a proposed outcome (points of A against the named B)
+  into outcome, pts_a, pts_b and delta. Leave process_grade empty for the review chat.
+- For the two biggest misses of our own 15, look up the match facts (xG for and against, minutes, penalties, red cards) in a
+  match report and add them to the eval file under "## Match facts", with the source. No explanation without those numbers.
+- Board audit, added to the eval file under "## Board audit": (1) which numbers shown before the deadline (brief
+  pre-registration block, decide board) were used in the written rationale and which were not; (2) which warnings were shown,
+  whether they were answered and whether they pointed the right way: append to data/signals_log.csv; (3) any number that was
+  wrong or inconsistent between the brief, the board and data/forecasts; (4) at most one proposal, with its evidence count,
+  appended to strategy/lessons.md as a proposal.
+- Never change strategy/rules.md, a model parameter or the strategy files in this task.
+- If the gameweek number is divisible by 4, also run the audit: `python3 scripts/learn.py calibration`;
+  `python3 scripts/learn.py captain-backtest`; the challengers
+  (`for c in XP_HOME=1.05 XP_XGW=1.0 XP_PSTART_CAP=0.90; do env $c BT_NOWRITE=1 python3 scripts/backtest_xp.py | grep model; done`);
+  then write docs/audits/YYYY-MM.md in the shape of docs/audits/2026-12.md: running totals from data/eval/scoreboard.csv
+  (captain against the best starter and against the leader, rule 21 against 21b, XI points left, model MAE against ep_next),
+  Erik's deviations won and lost, and each open proposal against the thresholds with "meets" or "not yet (n = ...)".
+- Commit "GWnn eval (auto)" and push.
+- Message, five lines: points against the average and against Jason; best and worst decision with the alternative; one signal
+  that worked and one that failed; rule 21 against 21b this week and running; "open de chat 'GWnn review'".
+
+## Step B — verification
+Condition: the deadline of the current gameweek has passed and its brief has no "## Verification (auto" section.
+- From the newest snapshot taken after the deadline (dispatch one if needed): picks, captain, vice, bench order, chip,
+  transfers. Compare line by line with the LOCKED block in the brief. Write "## Verification (auto, <UTC time>)" with a table
+  and the verdict "app = LOCKED" or the differences. A difference is a lesson, never fixed. No LOCKED block: say so.
+- Commit and push. Message only on a difference or a missing LOCKED block.
+
+## Step C — decide prep
+Condition: the next deadline is within 60 hours and briefs/GWnn.md has no "### Pre-registration (auto)" block, or that block
+rests on a snapshot older than 24 hours.
+- `python3 scripts/xp_model.py --horizon 10 ; python3 scripts/one_transfer.py --xp <new file> --show 15 ; python3 scripts/learn.py prereg`
+- Team news for our 15 from two independent sources (Fantasy Football Scout team news, Fantasy Football Pundit or RotoWire
+  predicted line-ups) plus the API flags. A minutes claim needs two sources or an official flag.
+- Add every European fixture of a club in our 15 in the last or next 4 days to data/europe_calendar.csv
+  (club short name, competition, date, opponent, venue, source) and rerun prereg.
+- Board data: `python3 scripts/decide_board_data.py --xp <new file>` and copy the result to docs/dashboard/decide/data.json
+  (docs/dashboard/REFRESH-decide.md). Republish the artifact only if artifact tools are available; otherwise the decide chat does.
+- Create or update briefs/GWnn.md: line 1 the deadline from the API in UK and NL time and the LOCKED-by time (deadline minus
+  3 hours); "## 0. Carried in" from the last review; the prereg block; the top five rows of one_transfer.py with roll as row
+  zero; a minutes table for the 15; open warnings, red first (a starter below likely, a captain candidate with a minutes
+  doubt) then amber (captain edge inside the band, three or more starters from one club, Europe within 3 days, single-source
+  claims). Show rule 21 and shadow rule 21b side by side; do not recommend against rule 21.
+- Commit "GWnn decide prep (auto)" and push.
+- Message, five lines: the deadline in NL time and LOCKED-by; who is out of the gate; the best transfer against rolling; the
+  captain by rule 21 and who is level with him; "open de chat 'GWnn'".
+
+## Step D — pre-LOCKED check
+Condition: the next deadline is within 9 hours and the brief has a LOCKED block or a chosen XI.
+- Recheck flags, press conferences and predicted line-ups for the chosen XI and captain. Write
+  "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item. If a starter drops below likely or the
+  captain has a minutes doubt, say exactly which change the rules ask for. Commit and push.
+- Message: "alles groen" or the change, the reason and the source.
+
+## Rules
+- One gameweek is one observation: write proposals, never rule changes.
+- Never state a price, flag, score or squad from memory.
+- If a push is refused, put the text you would have committed in the message to Erik.
+- No betting content; odds are information only.

@@ -7,7 +7,7 @@
 |---|---|---|---|
 | XI | 11 starters | 55 raw | 58 was possible from the 15: **3 left** |
 | Captain | De Cuyper | 2 (x2) | best in XI Tavernier 10: **+8 missed**; leader's C N.Jackson 2: +0; field C Haaland 9 |
-| Captain rules (shadow) | rule 21 → De Cuyper · rule 21b → Barry (band of 8; not demoted (club stack/Europe), attacker, penalties, not the leader's captain) | 2 v 2 | 21b minus 21: +0 |
+| Captain rules (shadow) | rule 21 → De Cuyper · rule 21b → Barry (band of 8; decided by: no club stack, no Europe within 3 days > first penalty taker) | 2 v 2 | 21b minus 21: +0 |
 | Transfer | Tarkowski → Hill | Hill 4 v Tarkowski 0 | this GW +4 (judge over the horizon, not one week) |
 | Bench | order as played | 8 on the bench | autosubs: 0 |
 

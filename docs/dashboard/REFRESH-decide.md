@@ -1,0 +1,6 @@
+# Refreshing the Decide Board
+Artifact: https://claude.ai/artifact/M3GrWxfUmrcASaDDy27ZT5 (slug a24807ec-5aca-4939-954e-e4627721ef68). Template: `docs/dashboard/decide/index.html` (gameweek-independent). Data: `docs/dashboard/decide/data.json`.
+1. `python3 scripts/xp_model.py --horizon 10` then `python3 scripts/decide_board_data.py --xp data/xp/xp_gwNN-MM.csv` (add `--done OUT:IN:COST` when a transfer is made in the app but not yet in the API).
+2. Optional notes per player: `data/dashboard/notes_gwNN.json` (`{"web_name": "note"}`); they show in the Selection and Captain tabs.
+3. `cp data/dashboard/decide_gwNN.json docs/dashboard/decide/data.json`, then republish `index.html` and `data.json` to the same artifact (publish from files, patch mode, base_version from get_artifact).
+4. Any change to what the board shows gets a line in `docs/dashboard/CHANGELOG.md`.

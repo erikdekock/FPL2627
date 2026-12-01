@@ -31,6 +31,12 @@ backlog) · `data/forecasts/`, `data/eval/` (GW12 evaluated, GW13 pre-registered
 `data/signals_log.csv`, `data/europe_calendar.csv`, `docs/dashboard/CHANGELOG.md` · five columns added to
 `data/decisions.csv` · rules v3.3 · CLAUDE.md v3.2 · the three skills · the scheduled task "FPL learning loop".
 
-## Not done yet (see the backlog in strategy/learning-loop.md)
-Points distribution and P(>=10) · captain tab rebuild · decide board reading the forecast log · xG team strength and
-home factor as challengers · calibration report · public-history backtest of 21b · Weekly Board merge.
+## Second pass on 1 Dec (the rest of the plan)
+Built: `scripts/sim_points.py`, `learn.py calibration`, `scripts/backtest_captain_history.py`, decide board v2
+(`docs/dashboard/decide/`), `docs/learning-loop-runbook.md`, `docs/audits/2026-12.md`.
+What the tests found, against expectation:
+- No model challenger improved on the champion (the model already blended xG into team strength; the research assumed goals only).
+- The attacker tie-break is not shown to add captain points on 159 past gameweeks; rule 21b stays shadow.
+- A haul probability does not separate top captain candidates; it is shown, corrected, and not used to rank.
+- The archive's xP column leaks the result; the history backtest uses a leak-free form forecast instead.
+Open items: the backlog in strategy/learning-loop.md.
