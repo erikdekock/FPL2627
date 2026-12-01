@@ -235,7 +235,7 @@ function answers(){
   $('#head').textContent=dn&&roll?`GW${GW}: ${dn.in_name} in for ${dn.out_name} (done), ${P[st.c].n} captain, no chip`:roll?`GW${GW}: roll the transfer, ${P[st.c].n} captain`:`GW${GW}: ${P[out].n} out, ${P[inn].n} in, ${P[st.c].n} captain, no chip`;
   const capOrder=[...st.xi].sort((a,b)=>xpAt(b,0)-xpAt(a,0));const c2=capOrder.find(i=>i!==st.c);
   $('#answers').innerHTML=[
-   ...(dn&&roll?[['Out ✓ done',`${dn.out_name} (sold £${dn.sell.toFixed(1)})`,esc(P[dn.out]?.news||'')],['In ✓ done',`${dn.in_name} (£${dn.cost.toFixed(1)})`,`bank now £${D.meta.bank.toFixed(1)} · FT used, a second move costs −4 · made in the app 27 Nov, API not yet showing it`]]:[
+   ...(dn&&roll?[['Out ✓ done',`${dn.out_name} (sold £${dn.sell.toFixed(1)})`,esc(P[dn.out]?.news||'')],['In ✓ done',`${dn.in_name} (£${dn.cost.toFixed(1)})`,`bank now £${D.meta.bank.toFixed(1)} · FT used, a second move costs −4 · made in the app, not yet verified in the API`]]:[
    ['Out',out?`${P[out].n} (${P[out].t})`:'nobody (roll)',out?`${esc(P[out].news||'')} · sells £${P[out].sell.toFixed(1)}${D.meta.ft?'':' · −4 hit'}`:''],
    ['In',inn?`${P[inn].n} (${P[inn].t} £${P[inn].c.toFixed(1)})`:'—',inn?`${dMove>=0?'+':''}${dMove.toFixed(1)} xP over ${$('#hz').value} GWs · bank after £${(budget(out)-P[inn].c).toFixed(1)}${alt?` · B: ${esc(alt.p.n)} ${alt.d>=0?'+':''}${alt.d.toFixed(1)}`:''}`:'']]),
    ['Captain',`${P[st.c].n} ${xpAt(st.c,0).toFixed(1)}`,(b=>b.length>1?`level within ${D.meta.band.toFixed(1)} xP: ${b.filter(i=>i!==st.c).map(i=>esc(P[i].n)+' '+xpAt(i,0).toFixed(1)).join(', ')} · shadow rule 21b: ${esc(P[rule21b().pick].n)}`:`clear of the next (${esc(P[c2].n)} ${xpAt(c2,0).toFixed(1)})`)(band())],
@@ -338,7 +338,7 @@ function renderLock(){
   const bo=st.bench.filter(i=>P[i].p!=='GK'),gk=st.bench.find(i=>P[i].p==='GK');
   const bankAfter=st.out?budget(st.out)-P[st.in].c:D.meta.bank;
   $('#lockTxt').textContent=`LOCKED GW${GW} · deadline ${uk} UK / ${nl} NL · chip: none
-OUT → IN: ${D.meta.done?`${D.meta.done.out_name} → ${D.meta.done.in_name} (FT, hit 0, made in app 27 Nov; API to verify)`+(st.out?` + ${P[st.out].n} → ${P[st.in].n} (hit −4)`:''):st.out?`${P[st.out].n} → ${P[st.in].n} (FT, hit 0)`:'roll (2 FT in GW13)'} · bank after: £${bankAfter.toFixed(1)}
+OUT → IN: ${D.meta.done?`${D.meta.done.out_name} → ${D.meta.done.in_name} (FT, hit 0, made in the app; API to verify)`+(st.out?` + ${P[st.out].n} → ${P[st.in].n} (hit −4)`:''):st.out?`${P[st.out].n} → ${P[st.in].n} (FT, hit 0)`:'roll (2 FT in GW13)'} · bank after: £${bankAfter.toFixed(1)}
 C: ${P[st.c].n} · VC: ${P[st.v].n}
 XI (${formation(st.xi)}): ${byP('GK')} · ${byP('DEF')} · ${byP('MID')} · ${byP('FWD')}
 Bench: ${bo.map((i,k)=>`${k+1}. ${P[i].n}`).join(' ')} · GK ${gk?P[gk].n:'—'}
