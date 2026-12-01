@@ -26,3 +26,9 @@ gw,forecast,n,snapshot,mae,bias,spearman,top10_actual,top_pick,top_pick_actual
 10,model,235,fpl_2026-11-06T172107Z.json,2.065,-0.163,0.391,5.9,Barry,16
 10,ep_next,235,fpl_2026-11-06T172107Z.json,2.338,0.227,0.275,6.0,Konsa,8
 10,form,235,fpl_2026-11-06T172107Z.json,2.422,0.321,0.218,6.0,Konsa,8
+11,model,234,fpl_2026-11-20T182832Z.json,2.378,-0.305,0.227,4.7,Haaland,2
+11,ep_next,234,fpl_2026-11-20T182832Z.json,2.539,0.238,0.244,3.8,N.Jackson,2
+11,form,234,fpl_2026-11-20T182832Z.json,2.623,0.328,0.189,3.8,N.Jackson,2
+12,model,236,fpl_2026-11-27T065931Z.json,2.179,-0.182,0.292,4.6,De Cuyper,2
+12,ep_next,236,fpl_2026-11-27T065931Z.json,2.446,0.421,0.272,4.5,Wirtz,7
+12,form,236,fpl_2026-11-27T065931Z.json,2.556,0.536,0.202,4.5,Wirtz,7

@@ -32,6 +32,8 @@
 20. **Decisions are graded process × outcome; luck is flagged and never repeated.** A lesson becomes a rule only when it recurs or a bias review promotes it. *(Origin: strategy E4.)*
 21. **The captain is the highest-xP player in our XI (model default).** Deviating needs a written reason before LOCKED: a minutes risk, or rule 18's shield when the xP gap is under 0.5. Every deviation is logged in `decisions.csv` as its own decision so we measure whether deviating pays. *(Origin: Q2 backtest, D-M1: the model beat ep_next on GW2-10; Claude's captain A went against the model in GW8 and GW10 and lost 12 and 14.)*
 
+21b. **(Shadow, not binding.) Captain inside a tie band.** Candidates within 1.0 xP of the leader are treated as tied; inside the band demote club stacks (3+ starters) and a European start within 3 days, then prefer attacker, penalty taker, not the leader's captain. Computed and logged every week by `scripts/learn.py`; becomes binding only at the thresholds in `strategy/learning-loop.md`. *(Origin: GW12, De Cuyper C on a 0.59-1.08 xP edge; research of 1 Dec 2026.)*
+
 ## Changelog
 | Date | Change |
 |---|---|
@@ -40,3 +42,4 @@
 | 2026-11-09 | v3.1 — rule 17 amended (same-day chip with value check, minutes gate and confirm-screen screenshot) by D-S3, agreed by Erik. |
 | 2026-11-09 | v3.1 — rules 4a (deadline line 1, LOCKED at T−3h with screenshot check) and 4b (change after LOCKED = logged decision with screenshot) added by D-W3, agreed by Erik. |
 | 2026-11-10 | v3.2 — rule 21 added (model-default captain, logged deviations) by D-M1, decided under Erik's standing delegation of 10 Nov. |
+| 2026-12-01 | v3.3 — rule 21b added as a shadow rule (tie band + tie-break), not binding; `strategy/learning-loop.md` sets the thresholds for any rule or model change. Decided under Erik's standing delegation of 10 Nov and his go of 1 Dec. |

@@ -1,0 +1,2 @@
+version,date,change,params,backtest,approved_in
+xp-1.0,2026-12-01,"baseline as of the Q2 review: goals-based team strength with FPL prior, Poisson CS, player xG/xA per 90 with finishing shrink, DefCon threshold probability, bonus per start","HOME_FACTOR=1.12;DECAY=0.84","GW2-12: MAE 2.24 v ep_next 2.52 (scripts/backtest_xp.py)",docs/11-process-review-q2.md

@@ -9,3 +9,9 @@ HOW WE SELECT (strategy/selection-method.md): research first, then decide slot b
 CHATS: "GWxx" = decide (skill fpl-gw-decide; ends with LOCKED at least 3 hours before the deadline; after any fix in the app a second screenshot is checked; verified against the API after the deadline). "GWxx review" = learn (skill fpl-gw-review; Tuesday after 09:00 UK lockdown). A chat may do both (review last GW, then decide the next). "Strategy Qx" / "WCx build" = skill fpl-strategy-review. A build chat closes with a handover in docs/. Scheduled tasks prepare the weekly chats; their output is in briefs/GWxx.md.
 
 HARD RULES: strategy/rules.md. Deadline = 90 min before first kickoff, always UK and NL time. Confirmed transfers are final. One chip per gameweek; chips only from written, slept-on rationale; name the chip on the confirm screen; set-1 chips expire at the GW19 deadline (Fri 1 Jan 2027 18:30 GMT, verify in the API). League beats overall rank in any conflict.
+
+LEARNING LOOP (since 1 Dec 2026, strategy/learning-loop.md): the strategy is fixed; improve the mechanism. Before
+LOCKED run scripts/learn.py prereg and log every decision with A, a named B, a range with a probability, the warnings
+shown and a pre-mortem. After scores are final start from docs/outputs/gwNN/eval.md. Grade process and outcome
+separately and check xG before explaining a result. One gameweek is one observation: rules and model parameters change
+only at the written thresholds. Erik's weekly load stays at the decide screen, the LOCKED check and a five-line review.

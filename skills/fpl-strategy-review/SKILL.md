@@ -50,3 +50,7 @@ Inputs: chips held (ours and every rival's), the GW19 cliff for set 1 (verify th
 - **Decisions:** Erik has delegated process, model, dashboard and rule decisions (10 Nov): take the recommended option, log it in docs/11 with a changelog line in the file changed. Transfers, captain, chips and anything irreversible stay his.
 - **Chip rules must be reachable by the model.** Check any threshold against the model's actual output range before writing it (the '+3 above mean' TC rule could never fire).
 - **Outputs to keep current:** the Weekly Board (`docs/dashboard/REFRESH.md`), scouting reports (`scripts/report_manager.py`, `docs/reports/`), `strategy/strategy.md` §1 and §10, `strategy/rules.md`, `strategy/chip-plan.md`, `CLAUDE.md`.
+
+## Since the learning loop (1 Dec 2026)
+- Read `strategy/learning-loop.md`, `data/eval/scoreboard.csv`, `data/signals_log.csv`, `data/model_versions.csv` and the audits in `docs/audits/` first.
+- Approve or reject shadow rules (21b), model challengers and dashboard changes only against the written thresholds; log each with a changelog line. Do not alter the season strategy, the chip plan or the goals here unless a documented shock requires it.

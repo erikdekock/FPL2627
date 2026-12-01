@@ -67,3 +67,12 @@ Read `docs/11-process-review-q2.md` first. Erik's standing delegation: take the 
 6. **Refresh the Weekly Board** exactly as `docs/dashboard/REFRESH.md` says.
 7. **Create the next GW's two scheduled tasks** from the API deadline: decide prep at T-48h (push) and verification at deadline+1h (push), modelled on the GW11 pair in docs/11. Check the Google Calendar item "FPL GWxx · beslischat openen" at T-24h still matches the deadline; fix it if the round moved.
 8. The kickoff's first line is the next deadline from the API in UK and NL time, plus the LOCKED-by time (deadline minus 3 hours).
+
+## Since the learning loop (1 Dec 2026) — `strategy/learning-loop.md`
+1. Start from `docs/outputs/gwNN/eval.md` (run `python3 scripts/learn.py eval` if the scheduled task has not). Do not recompute by hand what it already holds.
+2. Grade process and outcome separately. Before explaining a bad or a good result, check the match numbers (xG for and against, minutes, penalties). An explanation without data is not written as a lesson.
+3. Name one thing to keep (a signal or habit that pointed the right way) and one thing to prevent, each with its evidence count across gameweeks.
+4. Fill `data/signals_log.csv` for every warning that was shown: acted on or not, direction correct or not.
+5. Do not change a rule or a model parameter in this chat. Write the proposal to `strategy/lessons.md`; it is decided at the thresholds in `strategy/learning-loop.md`, in the 4-GW audit.
+6. Report the scoreboard line (`data/eval/scoreboard.csv`): XI points left, captain loss against the best starter, rule 21 v 21b running totals, model MAE v ep_next.
+7. Every fourth review: write `docs/audits/YYYY-MM.md` from the scoreboard, the signals log and the deviations tally, and decide the open proposals against the thresholds.

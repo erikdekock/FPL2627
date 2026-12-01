@@ -66,3 +66,11 @@ Read `docs/11-process-review-q2.md` and `strategy/rules.md` (v3.2+) first. The a
 7. **LOCKED at least 3 hours before the deadline.** At T-3h ask for one app screenshot and compare it line by line; say "matches" only when every line matches.
 8. **Any change after LOCKED is a decision (rule 4b):** one line in the chat, a new screenshot, a row in `decisions.csv` with A and B.
 9. The deadline+1h task verifies picks against LOCKED and writes the result to the brief; do not skip LOCKED because of it.
+
+## Since the learning loop (1 Dec 2026) — `strategy/learning-loop.md`
+1. Run `python3 scripts/learn.py prereg` after the models. Paste its block into the brief: model XI, captain by rule 21 and by shadow rule 21b with the band, warnings, forecast log.
+2. Every decision row in `data/decisions.csv` also gets: model_version, warnings_shown, rule21b_pick (captain row), and a one-line premortem ("if this goes wrong, it is because ..."). When Erik deviates from A, ask for a conviction score 1-5 and log it.
+3. A warning needs an answer before LOCKED. Red (a starter below likely, a captain with a minutes doubt, app differs from LOCKED) blocks LOCKED. Amber (captain edge inside the band, 3+ starters from one club, Europe within 3 days, a single-source minutes claim) is answered in one sentence in the brief.
+4. Rule 21 stays binding. Show 21b next to it; inside the band Erik chooses freely and the choice is logged, outside it a deviation needs the written reason.
+5. Give ranges, not two-decimal point estimates, when two options are closer than 1.0 xP: say they are level and name what breaks the tie.
+6. Add a European fixture of any club in our 15 to `data/europe_calendar.csv` when you see it in the team news.
