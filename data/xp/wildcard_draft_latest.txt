@@ -1,32 +1,27 @@
 Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
 Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
-xp table xp_gw13-22.csv · snapshot fpl_2026-12-01T114314Z.json · horizon GW13-22 · team value £101.1
+xp table xp_gw14-18.csv · snapshot fpl_2026-12-02T054837Z.json · horizon GW14-18 · team value £101.7
 
-=== WILDCARD draft · min tag likely · cost £100.6 of £100.8 (bank £0.2) ===
-pos name          team £     tag      own%   gw13   gw14   gw15   gw16   gw17   gw18   gw19   gw20   gw21   gw22    dec
-GK  Tzolakis      HUL  4.7   nailed   14.2   5.03   4.07   5.02   3.93   4.63   4.79   4.85   4.52   4.67   4.54  23.77
-GK  Trafford      LEE  5.1   nailed    9.4   4.33   5.47   4.52   5.52   4.86   5.02   5.58   4.86   4.91   5.21  25.60
-DEF Van Hecke     TOT  5.3   nailed   23.6   5.59   4.82   4.83   4.23   4.99   4.67   4.15   4.86   5.03   5.10  25.19
-DEF Hill          BOU  5.7   nailed    5.8   4.75   5.58   4.46   5.91   4.84   5.08   5.45   4.17   5.60   4.90  26.17
-DEF Silva         BOU  5.1   nailed    4.4   4.46   5.32   4.04   5.75   4.46   4.84   5.23   3.80   5.42   4.56  24.68
-DEF De Cuyper     BHA  5.6   nailed   51.1   4.26   4.78   5.90   6.12   4.90   4.52   6.47   5.17   4.17   5.09  26.29
-DEF Muharemović   LEE  5.2   nailed    9.5   4.18   5.40   4.34   5.41   4.72   4.87   5.47   4.75   4.73   5.12  24.93
-MID Tavernier     BOU  6.8   nailed   35.7   5.92   6.36   4.91   7.27   5.24   6.43   6.61   5.26   7.07   5.67  31.14
-MID Mbeumo        MUN  7.7   nailed   15.1   4.60   5.66   4.96   3.69   4.95   5.33   3.99   5.30   4.44   4.52  24.74
-MID Groß          BHA  6.4   nailed   49.3   4.59   4.76   5.49   5.92   4.81   4.42   6.45   5.19   4.52   5.25  26.23
-MID Ødegaard      ARS  6.7   nailed   16.3   4.25   4.19   4.81   5.81   4.96   4.50   5.40   4.74   4.45   5.25  24.45
-MID Lewis-Potter  BRE  5.5   nailed    2.2   4.04   4.40   4.15   4.73   4.36   4.47   4.99   3.72   4.22   4.18  22.27
-FWD Isak          LIV  9.4   nailed   30.1   6.12   5.34   5.16   5.24   5.06   5.27   6.49   5.41   6.63   6.12  28.87
-FWD Haaland       MCI  15.7  nailed   75.7   6.04   5.76   7.10   6.68   6.37   6.07   6.14   5.41   6.77   5.64  32.16
-FWD Barry         EVE  5.7   nailed   10.6   5.08   5.60   4.65   4.93   5.94   5.53   4.46   5.75   5.53   5.33  27.00
-GW13: XI xP 62.6 (4-3-3) · C Isak · bench Trafford, Ødegaard, Muharemović, Lewis-Potter
-GW14: XI xP 66.5 (5-2-3) · C Tavernier · bench Tzolakis, Groß, Lewis-Potter, Ødegaard
-GW15: XI xP 64.4 (3-4-3) · C Haaland · bench Trafford, Muharemović, Lewis-Potter, Silva
-GW16: XI xP 71.8 (4-3-3) · C Tavernier · bench Tzolakis, Lewis-Potter, Van Hecke, Mbeumo
-GW17: XI xP 63.3 (3-4-3) · C Haaland · bench Tzolakis, Muharemović, Silva, Lewis-Potter
-GW18: XI xP 64.1 (5-2-3) · C Tavernier · bench Tzolakis, Ødegaard, Lewis-Potter, Groß
-GW19: XI xP 70.9 (4-4-2) · C Tavernier · bench Tzolakis, Barry, Van Hecke, Mbeumo
-GW20: XI xP 62.5 (3-4-3) · C Barry · bench Tzolakis, Hill, Silva, Lewis-Potter
-GW21: XI xP 67.7 (4-3-3) · C Tavernier · bench Tzolakis, Mbeumo, Lewis-Potter, De Cuyper
-GW22: XI xP 64.8 (4-3-3) · C Isak · bench Tzolakis, Silva, Mbeumo, Lewis-Potter
-objective (decayed horizon xP incl. captain, bench x0.1): 347.2
+=== WILDCARD draft · min tag likely · cost £100.3 of £101.4 (bank £1.1) ===
+pos name          team £     tag      own%   gw14   gw15   gw16   gw17   gw18    dec
+GK  Trafford      LEE  5.1   nailed    9.5   5.44   4.52   5.52   4.86   5.02  18.51
+GK  Tzolakis      HUL  4.7   nailed   14.3   4.07   5.02   3.93   4.63   4.79  16.19
+DEF Hill          BOU  5.7   nailed    6.1   5.58   4.46   5.83   4.84   5.08  18.84
+DEF Muharemović   LEE  5.2   nailed    9.8   5.39   4.34   5.41   4.72   4.87  18.08
+DEF Silva         BOU  5.1   nailed    4.5   5.32   4.04   5.68   4.46   4.84  17.77
+DEF Van Hecke     TOT  5.3   nailed   24.8   4.82   4.83   4.23   4.99   4.67  17.14
+DEF De Cuyper     BHA  5.6   nailed   51.3   4.78   5.90   6.18   4.90   4.52  19.25
+MID Tavernier     BOU  6.9   nailed   36.5   6.36   4.91   7.32   5.24   6.43  21.96
+MID Mbeumo        MUN  7.7   nailed   14.0   5.71   4.96   3.69   4.95   5.33  18.07
+MID Groß          BHA  6.4   nailed   49.0   4.76   5.49   6.02   4.81   4.42  18.67
+MID Rudoni        COV  5.0   nailed    2.6   4.67   4.64   3.96   4.67   4.33  16.29
+MID Ødegaard      ARS  6.7   nailed   16.0   4.19   4.81   5.81   4.96   4.50  17.51
+FWD Haaland       MCI  15.7  nailed   76.0   5.76   7.10   6.68   6.37   6.07  23.24
+FWD Barry         EVE  5.7   nailed   10.5   5.60   4.65   4.93   5.94   5.53  19.26
+FWD Isak          LIV  9.5   nailed   30.6   5.34   5.16   5.24   5.06   5.27  18.99
+GW14: XI xP 66.5 (5-2-3) · C Tavernier · bench Tzolakis, Groß, Rudoni, Ødegaard
+GW15: XI xP 64.4 (3-4-3) · C Haaland · bench Trafford, Rudoni, Muharemović, Silva
+GW16: XI xP 71.9 (4-3-3) · C Tavernier · bench Tzolakis, Van Hecke, Rudoni, Mbeumo
+GW17: XI xP 63.3 (3-4-3) · C Haaland · bench Tzolakis, Muharemović, Rudoni, Silva
+GW18: XI xP 64.1 (5-2-3) · C Tavernier · bench Tzolakis, Ødegaard, Groß, Rudoni
+objective (decayed horizon xP incl. captain, bench x0.1): 247.1
