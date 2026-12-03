@@ -1,25 +1,30 @@
-xp table xp_gw14-18.csv · snapshot fpl_2026-12-03T054845Z.json · horizon GW14-18 · team value £101.7
+xp table xp_gw14-23.csv · snapshot fpl_2026-12-03T122652Z.json · horizon GW14-23 · team value £101.7
 
 === WILDCARD draft · min tag likely · cost £101.4 of £101.4 (bank £0.0) ===
-pos name          team £     tag      own%   gw14   gw15   gw16   gw17   gw18    dec
-GK  Trafford      LEE  5.1   nailed    9.7   5.25   4.25   5.34   4.62   4.77  17.70
-GK  Tzolakis      HUL  4.7   nailed   14.2   3.89   4.89   3.76   4.41   4.65  15.58
-DEF Hill          BOU  5.8   nailed    6.8   5.52   4.38   5.83   4.85   5.04  18.70
-DEF Muharemović   LEE  5.2   nailed   10.2   5.33   4.16   5.34   4.59   4.71  17.66
-DEF Silva         BOU  5.1   nailed    4.8   5.31   4.03   5.72   4.53   4.86  17.84
-DEF De Cuyper     BHA  5.6   nailed   51.4   4.56   5.63   5.90   4.65   4.28  18.34
-DEF O'Shea        IPS  3.9   nailed    2.5   3.22   4.05   2.75   3.50   3.74  12.50
-MID Tavernier     BOU  6.9   nailed   36.9   6.44   4.98   7.35   5.25   6.54  22.18
-MID Mbeumo        MUN  7.7   nailed   13.9   6.06   5.33   3.91   5.35   5.81  19.36
-MID Gibbs-White   NFO  7.9   nailed   11.9   5.52   5.67   6.10   6.25   5.57  21.06
-MID Barnes        NEW  6.2   nailed   11.2   5.51   4.93   4.37   4.94   5.13  18.22
-MID Groß          BHA  6.4   nailed   48.8   4.73   5.44   5.87   4.69   4.32  18.37
-FWD Haaland       MCI  15.7  nailed   76.2   5.93   7.16   6.73   6.43   6.17  23.58
-FWD Isak          LIV  9.5   nailed   30.4   5.78   5.59   5.61   5.48   5.76  20.55
-FWD Barry         EVE  5.7   nailed   10.6   5.62   4.72   5.05   6.14   5.58  19.57
+pos name          team £     tag      own%   gw14   gw15   gw16   gw17   gw18   gw19   gw20   gw21   gw22   gw23    dec
+GK  Trafford      LEE  5.1   nailed    9.7   5.25   4.25   5.34   4.62   4.77   5.31   4.64   4.73   4.96   4.97  25.21
+GK  Tzolakis      HUL  4.7   nailed   14.2   3.89   4.89   3.76   4.41   4.65   4.69   4.35   4.45   4.37   4.95  22.50
+DEF Hill          BOU  5.8   nailed    6.8   5.52   4.38   5.83   4.85   5.04   5.41   4.15   5.58   4.88   5.59  26.44
+DEF Muharemović   LEE  5.2   nailed   10.2   5.33   4.16   5.34   4.59   4.71   5.34   4.65   4.63   5.00   4.98  25.17
+DEF Silva         BOU  5.1   nailed    4.8   5.31   4.03   5.72   4.53   4.86   5.25   3.85   5.47   4.61   5.40  25.27
+DEF De Cuyper     BHA  5.6   nailed   51.4   4.56   5.63   5.90   4.65   4.28   6.21   4.91   3.98   4.82   4.76  26.02
+DEF O'Shea        IPS  3.9   nailed    2.5   3.22   4.05   2.75   3.50   3.74   3.01   4.30   2.99   4.06   3.37  17.86
+MID Tavernier     BOU  6.9   nailed   36.9   6.44   4.98   7.35   5.25   6.54   6.76   5.34   7.23   5.78   6.50  31.80
+MID Mbeumo        MUN  7.7   nailed   13.9   6.06   5.33   3.91   5.35   5.81   4.26   5.69   4.78   4.80   4.45  26.67
+MID Gibbs-White   NFO  7.9   nailed   11.9   5.52   5.67   6.10   6.25   5.57   5.95   5.90   5.11   5.75   5.42  29.69
+MID Barnes        NEW  6.2   nailed   11.2   5.51   4.93   4.37   4.94   5.13   4.64   5.30   5.09   3.96   4.72  25.49
+MID Groß          BHA  6.4   nailed   48.8   4.73   5.44   5.87   4.69   4.32   6.38   5.12   4.53   5.14   4.96  26.48
+FWD Haaland       MCI  15.7  nailed   76.2   5.93   7.16   6.73   6.43   6.17   6.12   5.47   6.89   5.72   5.84  32.72
+FWD Isak          LIV  9.5   nailed   30.4   5.78   5.59   5.61   5.48   5.76   7.04   5.95   7.25   6.67   6.38  30.71
+FWD Barry         EVE  5.7   nailed   10.6   5.62   4.72   5.05   6.14   5.58   4.51   5.92   5.60   5.54   4.64  27.52
 GW14: XI xP 68.7 (3-4-3) · C Tavernier · bench Tzolakis, Groß, De Cuyper, O'Shea
 GW15: XI xP 65.3 (3-5-2) · C Haaland · bench Trafford, Barry, O'Shea, Silva
 GW16: XI xP 72.2 (4-3-3) · C Tavernier · bench Tzolakis, Barnes, Mbeumo, O'Shea
 GW17: XI xP 65.0 (3-4-3) · C Haaland · bench Tzolakis, Groß, Silva, O'Shea
 GW18: XI xP 66.5 (3-4-3) · C Tavernier · bench Tzolakis, Groß, De Cuyper, O'Shea
-objective (decayed horizon xP incl. captain, bench x0.1): 252.1
+GW19: XI xP 71.5 (4-4-2) · C Isak · bench Tzolakis, Barry, Mbeumo, O'Shea
+GW20: XI xP 64.0 (3-4-3) · C Isak · bench Tzolakis, Groß, Hill, Silva
+GW21: XI xP 69.6 (3-4-3) · C Isak · bench Tzolakis, Groß, De Cuyper, O'Shea
+GW22: XI xP 65.7 (3-4-3) · C Isak · bench Tzolakis, Silva, O'Shea, Barnes
+GW23: XI xP 66.0 (4-4-2) · C Tavernier · bench Tzolakis, Barry, Mbeumo, O'Shea
+objective (decayed horizon xP incl. captain, bench x0.1): 357.6
