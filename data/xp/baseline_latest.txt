@@ -1,29 +1,24 @@
-xp table xp_gw14-23.csv · snapshot fpl_2026-12-05T043725Z.json · horizon GW14-23 · team value £101.7
+xp table xp_gw15-19.csv · snapshot fpl_2026-12-05T114827Z.json · horizon GW15-19 · team value £102.2
 
-=== BASELINE: current 15, best XI per GW · cost £101.0 of £101.7 (bank £0.7) ===
-pos name          team £     tag      own%   gw14   gw15   gw16   gw17   gw18   gw19   gw20   gw21   gw22   gw23    dec
-GK  Trafford      LEE  5.1   nailed   10.0   5.25   4.25   5.31   4.62   4.77   5.32   4.64   4.72   4.96   4.97  25.19
-GK  Tzolakis      HUL  4.7   nailed   14.2   3.89   4.87   3.76   4.41   4.65   4.69   4.35   4.45   4.37   4.95  22.48
-DEF Hill          BOU  5.8   nailed    7.7   5.52   4.38   5.83   4.84   5.04   5.42   4.15   5.58   4.88   5.57  26.43
-DEF Muharemović   LEE  5.3   nailed   10.7   5.33   4.16   5.31   4.59   4.71   5.34   4.65   4.62   5.00   4.98  25.14
-DEF Hall          NEW  5.1   nailed   16.4   4.83   3.88   3.25   3.79   4.41   3.53   3.87   4.50   3.24   3.65  20.55
-DEF De Cuyper     BHA  5.6   nailed   51.5   4.56   5.63   5.90   4.63   4.29   6.21   4.91   3.98   4.82   4.76  26.01
-DEF Vuskovic      BHA  5.4   nailed   11.1   4.16   4.96   5.02   4.26   4.07   5.09   4.33   3.63   4.22   4.26  23.07
-MID Tavernier     BOU  6.9   nailed   37.3   6.44   4.98   7.35   5.29   6.54   6.75   5.34   7.23   5.78   6.52  31.82
-MID Groß          BHA  6.4   nailed   48.5   4.73   5.43   5.87   4.71   4.35   6.38   5.12   4.53   5.14   4.96  26.50
-MID Wirtz         LIV  7.8   nailed   28.5   4.67   4.65   4.74   4.54   4.68   5.63   4.88   5.73   5.25   5.19  25.08
-MID Ødegaard      ARS  6.6   nailed   15.6   4.21   4.85   5.92   5.02   4.51   5.50   4.86   4.46   5.31   4.35  25.23
-MID Iwobi         FUL  5.4   nailed    1.2   3.88   4.07   3.54   3.93   3.74   3.83   3.96   3.97   4.32   3.69  19.99
-FWD Haaland       MCI  15.7  nailed   76.3   5.93   7.16   6.73   6.43   6.16   6.19   5.47   6.89   5.72   5.84  32.75
-FWD Isak          LIV  9.5   nailed   30.1   5.78   5.59   5.67   5.48   5.75   7.04   5.95   7.25   6.67   6.37  30.74
-FWD Barry         EVE  5.7   nailed   10.7   5.66   4.72   5.05   6.14   5.58   4.51   5.91   5.60   5.54   4.64  27.56
-GW14: XI xP 65.1 (4-3-3) · C Tavernier · bench Tzolakis, Ødegaard, Vuskovic, Iwobi
-GW15: XI xP 64.4 (3-4-3) · C Haaland · bench Trafford, Muharemović, Iwobi, Hall
-GW16: XI xP 71.3 (4-3-3) · C Tavernier · bench Tzolakis, Wirtz, Iwobi, Hall
-GW17: XI xP 62.7 (3-4-3) · C Haaland · bench Tzolakis, Vuskovic, Iwobi, Hall
-GW18: XI xP 63.0 (3-4-3) · C Tavernier · bench Tzolakis, De Cuyper, Vuskovic, Iwobi
-GW19: XI xP 71.9 (4-4-2) · C Isak · bench Tzolakis, Barry, Iwobi, Hall
-GW20: XI xP 62.0 (3-4-3) · C Isak · bench Tzolakis, Hill, Iwobi, Hall
-GW21: XI xP 68.4 (3-4-3) · C Isak · bench Tzolakis, De Cuyper, Iwobi, Vuskovic
-GW22: XI xP 65.7 (3-4-3) · C Isak · bench Tzolakis, Iwobi, Vuskovic, Hall
-GW23: XI xP 64.7 (3-4-3) · C Tavernier · bench Tzolakis, Vuskovic, Iwobi, Hall
+=== BASELINE: current 15, best XI per GW · cost £101.3 of £102.2 (bank £0.9) ===
+pos name          team £     tag      own%   gw15   gw16   gw17   gw18   gw19    dec
+GK  Tzolakis      HUL  4.7   nailed   14.0   4.99   3.88   4.52   4.82   4.80  16.69
+GK  Trafford      LEE  5.2   nailed   11.3   4.28   5.35   4.64   4.81   5.37  17.57
+DEF De Cuyper     BHA  5.6   nailed   51.4   5.79   6.08   4.77   4.44   6.33  20.05
+DEF Vuskovic      BHA  5.4   nailed   11.3   5.11   5.20   4.40   4.22   5.23  17.69
+DEF Hill          BOU  5.8   nailed   10.8   4.56   5.90   5.00   5.20   5.53  18.88
+DEF Muharemović   LEE  5.3   nailed   12.5   4.20   5.36   4.60   4.76   5.39  17.45
+DEF Hall          NEW  5.1   nailed   17.7   4.06   3.40   3.90   4.53   3.63  14.16
+MID Groß          BHA  6.4   nailed   47.3   5.47   5.89   4.71   4.38   6.36  19.50
+MID Ødegaard      ARS  6.6   nailed   14.9   4.80   5.88   5.00   4.49   5.49  18.66
+MID Wirtz         LIV  7.9   nailed   32.1   4.70   4.74   4.53   4.66   5.53  17.39
+MID Tavernier     BOU  7.0   nailed   39.2   4.58   6.59   4.85   5.98   6.14  20.14
+MID Iwobi         FUL  5.4   nailed    1.1   4.07   3.59   3.91   3.76   3.83  13.98
+FWD Haaland       MCI  15.7  nailed   76.6   7.06   6.66   6.34   6.14   6.14  23.82
+FWD Isak          LIV  9.5   nailed   29.0   5.20   5.20   5.01   5.25   6.33  19.37
+FWD Barry         EVE  5.7   nailed   10.9   4.64   4.99   6.10   5.45   4.53  18.62
+GW15: XI xP 64.0 (3-4-3) · C Haaland · bench Trafford, Muharemović, Iwobi, Hall
+GW16: XI xP 69.8 (4-3-3) · C Haaland · bench Tzolakis, Wirtz, Iwobi, Hall
+GW17: XI xP 61.9 (3-4-3) · C Haaland · bench Tzolakis, Vuskovic, Iwobi, Hall
+GW18: XI xP 61.9 (4-3-3) · C Haaland · bench Trafford, Groß, Vuskovic, Iwobi
+GW19: XI xP 70.2 (4-4-2) · C Groß · bench Tzolakis, Barry, Iwobi, Hall
