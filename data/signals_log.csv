@@ -2,3 +2,8 @@ gw,decision_id,signal,shown,acted_on,direction_correct,points_delta,note
 12,D2,europe_within_3d,y,n,,,"pre-LOCKED check wrote rotation risk for De Cuyper and Gross; captain kept; both played 90"
 12,D2,club_stack_3,n,n,,,"not shown on the board; BHA trio 5 pts on 17.2 xP"
 12,D2,edge_inside_band,n,n,,,"not shown; C edge 0.59 to Tavernier"
+13,D2,edge_inside_band,y,n,y,-6,"edge 0.08; no LOCKED block, proposal (Haaland) differed from the app (Isak); Isak 2 v Haaland 8; one observation"
+13,D2,single_source_minutes,y,n,n,0,"Liverpool presser not out; Isak and Wirtz both played 90"
+13,D3,club_stack_3,y,n,n,0,"BOU v BHA held four starters on opposite sides; 0-0; 17 pts on 19.5 xP"
+13,D3,unnamed_illness_report,y,n,y,-4.9,"pre-LOCKED check wrote Bournemouth knocks and illness without names; Tavernier benched ill, 28 min, 1 pt on 5.92 xP"
+13,D2,europe_within_3d,n,n,,,"nothing to show: no club of ours played in Europe in the three days before GW13"
