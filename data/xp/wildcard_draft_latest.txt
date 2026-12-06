@@ -1,25 +1,25 @@
-xp table xp_gw15-19.csv · snapshot fpl_2026-12-06T114825Z.json · horizon GW15-19 · team value £102.2
+xp table xp_gw15-19.csv · snapshot fpl_2026-12-06T183812Z.json · horizon GW15-19 · team value £102.2
 
-=== WILDCARD draft · min tag likely · cost £101.8 of £101.9 (bank £0.1) ===
+=== WILDCARD draft · min tag likely · cost £101.9 of £101.9 (bank £0.0) ===
 pos name          team £     tag      own%   gw15   gw16   gw17   gw18   gw19    dec
-GK  Tzolakis      HUL  4.7   nailed   14.1   5.19   4.00   4.71   4.98   5.01  17.32
-GK  Trafford      LEE  5.2   nailed   10.3   4.12   5.19   4.41   4.63   5.20  16.92
-DEF De Cuyper     BHA  5.7   nailed   52.2   5.89   6.24   4.82   4.47   6.48  20.41
-DEF Vuskovic      BHA  5.4   nailed   11.7   5.17   5.27   4.45   4.27   5.24  17.88
-DEF Hill          BOU  5.8   nailed    9.5   4.41   5.73   4.85   5.04   5.32  18.28
-DEF Silva         BOU  5.2   nailed    6.3   4.14   5.76   4.61   4.99   5.27  17.81
-DEF Ajer          BRE  4.6   nailed    5.0   3.78   4.32   3.81   3.93   4.51  14.67
-MID Gibbs-White   NFO  7.9   nailed   13.7   5.64   6.08   6.22   5.48   5.91  21.33
-MID Groß          BHA  6.4   nailed   48.3   5.36   5.83   4.62   4.29   6.28  19.19
-MID Barnes        NEW  6.4   nailed   20.5   4.97   4.44   4.96   5.17   4.62  17.56
-MID Tavernier     BOU  7.0   nailed   38.4   4.83   7.07   5.12   6.39   6.49  21.40
-MID Ødegaard      ARS  6.6   nailed   15.0   4.82   5.91   5.06   4.49   5.54  18.77
-FWD Haaland       MCI  15.7  nailed   76.9   7.04   6.70   6.28   6.08   6.08  23.73
-FWD Isak          LIV  9.5   nailed   29.2   5.37   5.36   5.23   5.43   6.62  20.08
-FWD Barry         EVE  5.7   nailed   10.8   4.72   5.06   6.10   5.58   4.56  18.85
-GW15: XI xP 65.7 (3-5-2) · C Haaland · bench Trafford, Barry, Silva, Ajer
-GW16: XI xP 72.2 (4-4-2) · C Tavernier · bench Tzolakis, Barry, Barnes, Ajer
-GW17: XI xP 64.2 (3-4-3) · C Haaland · bench Trafford, Groß, Vuskovic, Ajer
-GW18: XI xP 64.5 (3-4-3) · C Tavernier · bench Trafford, Groß, Vuskovic, Ajer
-GW19: XI xP 71.1 (4-4-2) · C Isak · bench Tzolakis, Barnes, Barry, Ajer
-objective (decayed horizon xP incl. captain, bench x0.1): 251.6
+GK  Tzolakis      HUL  4.7   nailed   14.2   5.13   4.00   4.71   4.98   4.97  17.24
+GK  Trafford      LEE  5.2   nailed   10.3   4.12   5.14   4.41   4.63   5.12  16.84
+DEF De Cuyper     BHA  5.7   nailed   52.2   5.86   6.24   4.84   4.43   6.48  20.37
+DEF Vuskovic      BHA  5.4   nailed   11.8   5.11   5.27   4.43   4.22   5.24  17.77
+DEF Hill          BOU  5.8   nailed    9.5   4.40   5.73   4.79   5.04   5.32  18.23
+DEF Silva         BOU  5.2   nailed    6.3   4.13   5.76   4.55   4.99   5.27  17.76
+DEF Bogle         LEE  4.9   nailed   11.8   3.56   5.01   4.03   4.16   5.05  15.59
+MID Gibbs-White   NFO  7.9   nailed   13.8   5.69   6.16   6.22   5.52   6.04  21.53
+MID Groß          BHA  6.4   nailed   48.2   5.42   5.83   4.70   4.31   6.28  19.31
+MID Mbeumo        MUN  7.7   nailed   13.4   5.26   3.92   5.25   5.72   4.18  17.73
+MID Tavernier     BOU  7.0   nailed   38.3   4.92   7.07   5.16   6.39   6.49  21.52
+MID Rudoni        COV  5.1   nailed    3.6   4.91   4.13   4.90   4.70   4.07  16.65
+FWD Haaland       MCI  15.7  nailed   76.9   7.04   6.70   6.34   6.17   6.15  23.86
+FWD Isak          LIV  9.5   nailed   29.2   5.37   5.41   5.23   5.43   6.62  20.12
+FWD Barry         EVE  5.7   nailed   10.9   4.82   5.17   6.30   5.70   4.66  19.31
+GW15: XI xP 66.2 (3-5-2) · C Haaland · bench Trafford, Barry, Silva, Bogle
+GW16: XI xP 71.6 (4-3-3) · C Tavernier · bench Tzolakis, Bogle, Rudoni, Mbeumo
+GW17: XI xP 64.6 (3-4-3) · C Haaland · bench Trafford, Groß, Vuskovic, Bogle
+GW18: XI xP 65.5 (3-4-3) · C Tavernier · bench Trafford, Groß, Vuskovic, Bogle
+GW19: XI xP 70.7 (5-3-2) · C Isak · bench Tzolakis, Barry, Mbeumo, Rudoni
+objective (decayed horizon xP incl. captain, bench x0.1): 252.1
