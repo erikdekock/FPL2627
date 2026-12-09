@@ -1,3 +1,4 @@
 gw,points,average,league_mean,xi_left,bench_points,captain,captain_pts,best_captain_pts,captain_loss_vs_best,captain_vs_leader,rule21_pts,rule21b_pts,mae_model_top,mae_ep_top,bias_model_top,model_version
 12,57,46,49.3,3,8,De Cuyper,2,10,8,0,2,2,2.63,2.7,0.4,xp-1.0
 13,52,43,45.6,4,9,Isak,2,10,8,-6,2,8,2.35,2.63,0.79,xp-1.0
+14,44,48,47.1,17,23,Haaland,6,8,2,0,2,8,2.83,3.02,0.25,xp-1.0
