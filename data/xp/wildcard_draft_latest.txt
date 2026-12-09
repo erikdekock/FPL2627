@@ -1,4 +1,4 @@
-xp table xp_gw15-19.csv · snapshot fpl_2026-12-08T215141Z.json · horizon GW15-19 · team value £102.2
+xp table xp_gw15-19.csv · snapshot fpl_2026-12-09T132214Z.json · horizon GW15-19 · team value £102.2
 
 === WILDCARD draft · min tag likely · cost £101.7 of £101.9 (bank £0.2) ===
 pos name          team £     tag      own%   gw15   gw16   gw17   gw18   gw19    dec
@@ -6,12 +6,12 @@ GK  Tzolakis      HUL  4.7   nailed   14.2   5.29   4.19   4.92   5.10   5.10  1
 GK  Trafford      LEE  5.2   nailed   10.2   4.27   5.19   4.45   4.68   5.17  17.12
 DEF De Cuyper     BHA  5.7   nailed   52.4   5.95   6.34   4.95   4.58   6.45  20.69
 DEF Gabriel       ARS  8.2   nailed   28.4   5.22   5.85   5.21   5.00   5.92  19.72
-DEF Vuskovic      BHA  5.4   nailed   12.2   5.20   5.39   4.54   4.37   5.28  18.15
-DEF Hill          BOU  5.8   nailed    9.5   4.49   5.79   4.87   5.04   5.34  18.44
+DEF Vuskovic      BHA  5.4   nailed   12.3   5.20   5.39   4.54   4.37   5.28  18.15
+DEF Hill          BOU  5.8   nailed    9.4   4.49   5.79   4.87   5.04   5.34  18.44
 DEF Silva         BOU  5.2   nailed    6.3   4.23   5.83   4.64   5.00   5.31  18.01
 MID Groß          BHA  6.4   nailed   48.0   5.43   5.81   4.72   4.33   6.17  19.28
-MID Gibbs-White   NFO  8.0   nailed   14.2   5.17   5.69   5.66   5.07   5.60  19.74
-MID Barnes        NEW  6.4   nailed   21.7   4.87   4.34   4.84   5.00   4.47  17.12
+MID Gibbs-White   NFO  8.0   nailed   14.3   5.17   5.69   5.66   5.07   5.60  19.74
+MID Barnes        NEW  6.4   nailed   21.8   4.87   4.34   4.84   5.00   4.47  17.12
 MID Ødegaard      ARS  6.6   nailed   14.8   4.64   5.53   4.83   4.38   5.26  17.91
 MID Tavernier     BOU  7.0   nailed   37.8   4.51   6.53   4.73   5.87   6.02  19.81
 FWD Haaland       MCI  15.8  nailed   77.0   6.84   6.52   6.22   6.13   6.08  23.37
