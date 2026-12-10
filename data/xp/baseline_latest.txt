@@ -1,4 +1,4 @@
-xp table xp_gw15-24.csv · snapshot fpl_2026-12-10T004402Z.json · horizon GW15-24 · team value £102.2
+xp table xp_gw15-24.csv · snapshot fpl_2026-12-10T155154Z.json · horizon GW15-24 · team value £102.2
 
 === BASELINE: current 15, best XI per GW · cost £101.6 of £102.2 (bank £0.6) ===
 pos name          team £     tag      own%   gw15   gw16   gw17   gw18   gw19   gw20   gw21   gw22   gw23   gw24    dec
