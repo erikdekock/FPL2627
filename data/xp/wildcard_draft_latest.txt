@@ -1,22 +1,22 @@
-xp table xp_gw15-24.csv · snapshot fpl_2026-12-10T155154Z.json · horizon GW15-24 · team value £102.2
+xp table xp_gw15-24.csv · snapshot fpl_2026-12-11T031326Z.json · horizon GW15-24 · team value £102.2
 
 === WILDCARD draft · min tag likely · cost £101.9 of £101.9 (bank £0.0) ===
 pos name          team £     tag      own%   gw15   gw16   gw17   gw18   gw19   gw20   gw21   gw22   gw23   gw24    dec
 GK  Tzolakis      HUL  4.7   nailed   14.2   5.29   4.19   4.92   5.10   5.10   4.80   4.93   4.88   5.36   4.20  25.23
 GK  Verbruggen    BHA  4.8   nailed   26.8   5.00   5.09   4.51   4.45   4.87   4.62   3.99   4.40   4.49   5.00  24.31
 DEF De Cuyper     BHA  5.7   nailed   52.4   5.95   6.34   4.95   4.58   6.45   5.32   4.34   5.14   5.04   5.71  28.40
-DEF Gabriel       ARS  8.2   nailed   28.4   5.22   5.85   5.21   5.00   5.92   5.15   4.92   5.73   4.32   5.19  27.45
+DEF Gabriel       ARS  8.2   nailed   28.5   5.22   5.85   5.21   5.00   5.92   5.15   4.92   5.73   4.32   5.19  27.45
 DEF Hill          BOU  5.8   nailed    9.4   4.49   5.79   4.87   5.04   5.34   4.29   5.68   4.93   5.56   4.68  26.03
-DEF Muharemović   LEE  5.3   nailed   11.7   4.30   5.29   4.51   4.71   5.28   4.66   4.66   4.87   4.94   4.88  24.61
-DEF Silva         BOU  5.2   nailed    6.3   4.23   5.83   4.64   5.00   5.31   4.08   5.71   4.76   5.50   4.45  25.42
-MID Groß          BHA  6.4   nailed   48.0   5.43   5.81   4.72   4.33   6.17   5.05   4.52   5.07   4.85   5.15  26.75
-MID Gibbs-White   NFO  8.0   nailed   14.3   5.17   5.69   5.66   5.07   5.60   5.38   4.69   5.28   4.87   5.36  27.52
-MID Barnes        NEW  6.4   nailed   21.8   4.87   4.34   4.84   5.00   4.47   5.13   5.10   3.96   4.61   4.58  24.32
-MID Ødegaard      ARS  6.6   nailed   14.8   4.64   5.53   4.83   4.38   5.26   4.68   4.25   5.02   4.16   4.61  24.83
-MID Tavernier     BOU  7.0   nailed   37.8   4.51   6.53   4.73   5.87   6.02   4.72   6.45   5.10   5.90   4.68  27.99
-FWD Haaland       MCI  15.8  nailed   77.0   6.84   6.52   6.22   6.13   6.08   5.40   6.67   5.53   5.82   6.02  32.30
-FWD Barry         EVE  5.7   nailed   11.1   4.72   5.04   6.11   5.61   4.61   5.99   5.66   5.64   4.88   6.03  27.51
-FWD Calvert-Lewin LEE  6.3   nailed   24.3   4.25   5.01   4.57   4.30   5.10   4.84   4.06   5.03   4.88   4.78  23.91
+DEF Muharemović   LEE  5.3   nailed   11.6   4.30   5.29   4.51   4.71   5.28   4.66   4.66   4.87   4.94   4.88  24.61
+DEF Silva         BOU  5.2   nailed    6.2   4.23   5.83   4.64   5.00   5.31   4.08   5.71   4.76   5.50   4.45  25.42
+MID Groß          BHA  6.4   nailed   47.9   5.43   5.81   4.72   4.33   6.17   5.05   4.52   5.07   4.85   5.15  26.75
+MID Gibbs-White   NFO  8.0   nailed   14.5   5.17   5.69   5.66   5.07   5.60   5.38   4.69   5.28   4.87   5.36  27.52
+MID Barnes        NEW  6.4   nailed   22.1   4.87   4.34   4.84   5.00   4.47   5.13   5.10   3.96   4.61   4.58  24.32
+MID Ødegaard      ARS  6.6   nailed   14.7   4.64   5.53   4.83   4.38   5.26   4.68   4.25   5.02   4.16   4.61  24.83
+MID Tavernier     BOU  7.0   nailed   37.6   4.51   6.53   4.73   5.87   6.02   4.72   6.45   5.10   5.90   4.68  27.99
+FWD Haaland       MCI  15.8  nailed   77.1   6.84   6.52   6.22   6.13   6.08   5.40   6.67   5.53   5.82   6.02  32.30
+FWD Barry         EVE  5.7   nailed   11.2   4.72   5.04   6.11   5.61   4.61   5.99   5.66   5.64   4.88   6.03  27.51
+FWD Calvert-Lewin LEE  6.3   nailed   24.4   4.25   5.01   4.57   4.30   5.10   4.84   4.06   5.03   4.88   4.78  23.91
 GW15: XI xP 64.0 (3-5-2) · C Haaland · bench Verbruggen, Muharemović, Calvert-Lewin, Silva
 GW16: XI xP 70.8 (5-4-1) · C Tavernier · bench Tzolakis, Barry, Calvert-Lewin, Barnes
 GW17: XI xP 63.3 (3-5-2) · C Haaland · bench Verbruggen, Silva, Calvert-Lewin, Muharemović
