@@ -4,7 +4,7 @@ scored like wc_solver (decayed best XI + captain over the xp horizon, bench at 0
 Selling prices follow the FPL rule (purchase + half the profit, rounded down); budget = selling value + bank - --min-bank.
 After each solution the set of INs is cut, so the list shows the next-best distinct move sets.
 
-Usage: python scripts/two_transfer.py [--xp data/xp/xp_gwNN-MM.csv] [--n 2] [--show 12] [--min-bank 0.3] [--ban NAME]
+Usage: python scripts/two_transfer.py [--xp data/xp/xp_gwNN-MM.csv] [--n 2] [--show 12] [--min-bank 0.3] [--ban NAME] [--out NAME]
 A tool to argue with, not a decision (strategy/selection-method.md).
 """
 import argparse, glob, json, os, sys
@@ -14,7 +14,7 @@ import wc_solver as w
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ap = argparse.ArgumentParser(); ap.add_argument("--xp"); ap.add_argument("--n", type=int, default=2)
 ap.add_argument("--show", type=int, default=12); ap.add_argument("--min-bank", type=float, default=0.3)
-ap.add_argument("--ban", action="append", default=[]); ap.add_argument("--decay", type=float, default=0.84)
+ap.add_argument("--ban", action="append", default=[]); ap.add_argument("--out", action="append", default=[], help="force this current player out (repeatable)"); ap.add_argument("--decay", type=float, default=0.84)
 a = ap.parse_args()
 snap = sorted(glob.glob(os.path.join(ROOT, "data/snapshots/fpl_*.json")))[-1]; s = json.load(open(snap))
 xpf = a.xp or sorted(glob.glob(os.path.join(ROOT, "data/xp/xp_gw*.csv")))[-1]
@@ -49,6 +49,8 @@ def build(max_changes, cuts):
             prob += pulp.lpSum(y[i, g] for i in idx if idx[i]["pos"] == pos) >= lo
             prob += pulp.lpSum(y[i, g] for i in idx if idx[i]["pos"] == pos) <= hi
         for i in idx: prob += y[i, g] <= x[i]; prob += c[i, g] <= y[i, g]
+    for i in cur:
+        if i in idx and idx[i]["name"] in a.out and max_changes: prob += x[i] == 0
     for ins in cuts: prob += pulp.lpSum(x[i] for i in ins) <= len(ins) - 1
     prob.solve(pulp.HiGHS(msg=False))
     sq = {i for i in idx if x[i].value() > 0.5}; g0 = gws[0]
