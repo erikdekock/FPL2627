@@ -26,8 +26,9 @@ START_CAP_60 = float(os.environ.get('SIM_P60_CAP', '0.86'))
 PLAY_CAP = float(os.environ.get('SIM_PLAY_CAP', '0.955'))
 
 
-def simulate(snapshot, horizon=1, n=20000, seed=7, min_xp=1.5, keep=None):
-    """Return (rows, gws). rows: one dict per player per gameweek with the distribution summary."""
+def simulate(snapshot, horizon=1, n=20000, seed=7, min_xp=1.5, keep=None, draws=None):
+    """Return (rows, gws). rows: one dict per player per gameweek with the distribution summary.
+    Pass a dict as `draws` to also receive the raw draws: draws[(gw, id)] = (points array, played array)."""
     s = json.load(open(snapshot)); b, fixtures = s["bootstrap"], s["fixtures"]
     teams = {t["id"]: t for t in b["teams"]}
     next_gw = next(ev["id"] for ev in b["events"] if ev["is_next"])
@@ -84,6 +85,9 @@ def simulate(snapshot, horizon=1, n=20000, seed=7, min_xp=1.5, keep=None):
                         rest = max(0.0, bm - 2.0 * share * pe) / 1.5 / max(1e-6, (plays & ~ev).mean())
                         pts += ((plays & ~ev) & (rng.random(n) < min(1.0, rest))) * rng.choice([1, 2], n)
                     total[e["id"]] = total.get(e["id"], 0) + pts
+                    if draws is not None:
+                        o = draws.get((gw, e["id"]))
+                        draws[(gw, e["id"])] = (pts, plays) if o is None else (o[0] + pts, o[1] | plays)
                     mean_xp[e["id"]] = mean_xp.get(e["id"], 0) + r["xp"]
                     total.setdefault(("meta", e["id"]), (e, tag, p_start, r["p_cs"]))
         for pid, pts in total.items():
