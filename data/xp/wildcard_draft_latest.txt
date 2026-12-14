@@ -1,25 +1,25 @@
-xp table xp_gw16-20.csv · snapshot fpl_2026-12-13T015601Z.json · horizon GW16-20 · team value £102.5
+xp table xp_gw16-20.csv · snapshot fpl_2026-12-14T014152Z.json · horizon GW16-20 · team value £102.5
 
-=== WILDCARD draft · min tag likely · cost £102.2 of £102.2 (bank £0.0) ===
+=== WILDCARD draft · min tag likely · cost £102.1 of £102.2 (bank £0.1) ===
 pos name          team £     tag      own%   gw16   gw17   gw18   gw19   gw20    dec
-GK  Verbruggen    BHA  4.9   nailed   27.3   5.07   4.44   4.45   4.87   4.62  17.13
-GK  Tzolakis      HUL  4.7   nailed   14.3   4.10   4.86   5.08   5.10   4.80  17.18
-DEF De Cuyper     BHA  5.7   nailed   53.1   6.36   4.94   4.58   6.45   5.32  20.21
-DEF Gabriel       ARS  8.3   nailed   29.2   5.85   5.21   4.95   5.92   5.14  19.79
-DEF Silva         BOU  5.2   nailed    6.3   5.83   4.64   5.00   5.31   4.08  18.43
-DEF Hill          BOU  5.8   nailed    9.5   5.79   4.87   5.04   5.34   4.29  18.74
-DEF Muharemović   LEE  5.3   nailed   11.9   5.26   4.51   4.70   5.31   4.60  17.80
-MID Tavernier     BOU  6.9   nailed   36.6   6.53   4.73   5.87   6.02   4.72  20.56
-MID Groß          BHA  6.3   nailed   47.8   5.86   4.78   4.33   6.17   5.05  19.10
-MID Gibbs-White   NFO  8.0   nailed   16.4   5.69   5.66   5.09   5.68   5.38  20.08
-MID Ødegaard      ARS  6.6   nailed   14.4   5.53   4.83   4.42   5.29   4.75  18.21
-MID Dewsbury-Hall EVE  6.7   nailed    7.2   4.46   5.23   4.82   4.24   5.07  17.29
-FWD Haaland       MCI  15.8  nailed   77.6   6.68   6.41   6.26   6.21   5.63  22.97
-FWD Calvert-Lewin LEE  6.3   nailed   25.7   5.05   4.52   4.26   5.05   4.87  17.27
-FWD Barry         EVE  5.7   nailed   11.6   5.04   6.11   5.70   4.72   5.99  19.97
-GW16: XI xP 71.1 (5-4-1) · C Haaland · bench Tzolakis, Calvert-Lewin, Barry, Dewsbury-Hall
-GW17: XI xP 64.0 (3-5-2) · C Haaland · bench Verbruggen, Silva, Calvert-Lewin, Muharemović
-GW18: XI xP 63.4 (5-3-2) · C Haaland · bench Verbruggen, Ødegaard, Groß, Calvert-Lewin
-GW19: XI xP 69.2 (5-4-1) · C De Cuyper · bench Verbruggen, Calvert-Lewin, Barry, Dewsbury-Hall
-GW20: XI xP 62.6 (3-4-3) · C Barry · bench Verbruggen, Tavernier, Hill, Silva
-objective (decayed horizon xP incl. captain, bench x0.1): 248.4
+GK  Trafford      LEE  5.2   nailed   10.3   5.26   4.46   4.79   5.28   4.61  17.81
+GK  Tzolakis      HUL  4.7   nailed   14.3   4.10   4.86   5.08   5.01   4.73  17.09
+DEF De Cuyper     BHA  5.7   nailed   53.2   6.27   4.86   4.50   6.34   5.34  19.94
+DEF Hill          BOU  5.9   nailed   10.1   5.95   4.88   5.10   5.34   4.25  18.93
+DEF Silva         BOU  5.2   nailed    6.3   5.73   4.50   4.83   5.08   3.89  17.87
+DEF Muharemović   LEE  5.3   nailed   12.5   5.27   4.41   4.70   5.31   4.60  17.73
+DEF Thomas        COV  3.9   nailed    6.3   3.12   3.67   3.57   3.06   3.62  12.34
+MID Tavernier     BOU  6.9   nailed   36.6   6.80   4.86   6.08   6.15   4.86  21.24
+MID Ødegaard      ARS  6.6   nailed   15.0   6.25   5.44   4.86   5.89   5.26  20.36
+MID Groß          BHA  6.3   nailed   48.1   6.24   5.07   4.57   6.66   5.54  20.43
+MID Gibbs-White   NFO  8.0   nailed   16.2   6.11   6.04   5.38   5.99   5.68  21.36
+MID Mbeumo        MUN  7.6   nailed   12.5   4.05   5.44   5.89   4.24   5.70  18.13
+FWD Haaland       MCI  15.8  nailed   77.8   6.68   6.41   6.38   6.21   5.63  23.05
+FWD Isak          LIV  9.3   nailed   27.5   5.17   4.94   5.28   6.51   5.43  19.61
+FWD Barry         EVE  5.7   nailed   11.5   4.96   5.98   5.48   4.56   5.80  19.44
+GW16: XI xP 72.5 (4-4-2) · C Tavernier · bench Tzolakis, Barry, Mbeumo, Thomas
+GW17: XI xP 64.8 (3-4-3) · C Haaland · bench Trafford, Tavernier, Muharemović, Thomas
+GW18: XI xP 65.4 (3-4-3) · C Haaland · bench Trafford, Groß, De Cuyper, Thomas
+GW19: XI xP 71.4 (4-4-2) · C Groß · bench Tzolakis, Barry, Mbeumo, Thomas
+GW20: XI xP 63.8 (3-4-3) · C Barry · bench Trafford, Tavernier, Silva, Thomas
+objective (decayed horizon xP incl. captain, bench x0.1): 253.4
