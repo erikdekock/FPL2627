@@ -46,11 +46,19 @@ def sell(i):
     now = els[i]["now_cost"]; bb = buy.get(i, now)
     return (bb + (now - bb) // 2 if now > bb else now) / 10
 
-prev = list(cur); done = None; bank = s["history"]["current"][-1]["bank"] / 10; ft = 1
+# free transfers: anchored on a verified count (GW14 started with 1 FT, briefs/GW14.md), then +1 per
+# gameweek, cap 5; transfers made reduce it (never below 0); a WC/FH week keeps the count.
+FT_ANCHOR = (14, 1)
+ft = FT_ANCHOR[1]; chipgw = {c["event"] for c in s["history"]["chips"] if c["name"] in ("wildcard", "freehit")}
+for r in s["history"]["current"]:
+    if r["event"] < FT_ANCHOR[0]: continue
+    if r["event"] not in chipgw: ft = max(0, ft - r["event_transfers"])
+    ft = min(5, ft + 1)
+prev = list(cur); done = None; bank = s["history"]["current"][-1]["bank"] / 10
 if a.done:
     o, n, c = (int(x) for x in a.done.split(":"))
     done = {"out": o, "in": n, "out_name": els[o]["web_name"], "in_name": els[n]["web_name"], "cost": c / 10, "sell": sell(o)}
-    bank = round(bank + sell(o) - c / 10, 1); cur = [n if x == o else x for x in cur]; buy[n] = c; ft = 0
+    bank = round(bank + sell(o) - c / 10, 1); cur = [n if x == o else x for x in cur]; buy[n] = c; ft = max(0, ft - 1)
 own = Counter(); cap = Counter(); rivals = []
 for rid, name in RIVALS.items():
     r = s["rivals"].get(rid)
@@ -107,6 +115,14 @@ for i in sorted(pool):
         "tin": e["transfers_in_event"], "tout": e["transfers_out_event"], "ep": f2(e["ep_next"]),
     })
 
+# teams: full name, model strength and the fixture run over the horizon (fixture ticker)
+strength = {}
+tsf = os.path.join(ROOT, "data", "xp", "team_strength.csv")
+if os.path.exists(tsf):
+    for r in csv.DictReader(open(tsf)): strength[r["team"]] = {"att": f2(r["att"]), "def": f2(r["def"])}
+teams = [{"t": t["short_name"], "name": t["name"], **strength.get(t["short_name"], {}),
+          "fx": [fx.get(t["id"], {}).get(g, []) for g in gws]} for t in b["teams"]]
+
 st = [{"rank": x["rank"], "name": x["player_name"], "team": x["entry_name"], "id": x["entry"], "gw": x["event_total"], "total": x["total"]}
       for x in s["league"]["standings"]["results"]]
 h = s["history"]["current"][-1]
@@ -120,7 +136,7 @@ out = {
              "europe": EUR, "calibration": (json.load(open(os.path.join(ROOT, "data/eval/calibration.json"))).get("fitted_on") if os.path.exists(os.path.join(ROOT, "data/eval/calibration.json")) else None)},
     "kickoff": {T[t]: k for t, k in ko.items()},
     "notes": (json.load(open(os.path.join(ROOT, "data", "dashboard", f"notes_gw{nxt['id']:02d}.json"))) if os.path.exists(os.path.join(ROOT, "data", "dashboard", f"notes_gw{nxt['id']:02d}.json")) else {}),
-    "squad": cur, "prev_squad": prev, "players": players, "standings": st, "rivals": rivals,
+    "squad": cur, "prev_squad": prev, "teams": teams, "players": players, "standings": st, "rivals": rivals,
 }
 dst = a.out or os.path.join(ROOT, "data", "dashboard", f"decide_gw{nxt['id']:02d}.json")
 os.makedirs(os.path.dirname(dst), exist_ok=True)
