@@ -9,7 +9,7 @@ data/dashboard/season_plan.json (owned by the planning chat). Writes one JSON th
 
 Free transfers are not in the public API. They are estimated with one rule for every manager, the rule
 that reproduces our verified count (3 FT in GW16): +1 per gameweek from GW2, cap 5, transfers made
-reduce it (not below 0), a Wildcard sets the next gameweek to 1, a Free Hit keeps the count.
+reduce it (not below 0), a Wildcard or Free Hit week sets the next gameweek to 1.
 """
 import argparse, csv, glob, json, os
 from collections import Counter
@@ -53,8 +53,7 @@ def ft_estimate(hist, chips):
     for r in hist:
         g = r["event"]
         if g < 2: continue
-        if g in wc: ft = 1
-        elif g in fh: ft = min(5, ft + 1)
+        if g in wc or g in fh: ft = 1
         else: ft = min(5, max(0, ft - r["event_transfers"]) + 1)
     return ft
 
@@ -115,7 +114,7 @@ cal = [{"gw": g, "deadline": ev[g]["deadline_time"]} for g in range(GW, min(GW +
 
 live = any(LIVE.get(k, {}).get("total") not in (None, v["history"]["current"][-1]["total_points"]) for k, v in entries.items())
 out = {"meta": {"live": live, "snapshot": os.path.basename(snapf), "xp_file": os.path.basename(xpf), "gw": GW, "set1_last": SET1_LAST,
-                "ft_rule": "estimate: +1 per GW from GW2, cap 5, transfers reduce it, WC sets the next GW to 1, FH keeps it (reproduces our 3 in GW16)"},
+                "ft_rule": "estimate: +1 per GW from GW2, cap 5, transfers reduce it, a WC or FH week sets the next GW to 1 (reproduces our verified 1 in GW8, GW10, GW14 and 3 in GW16)"},
        "calendar": cal, "rivals": rivals, "series": pos, "log": gwlog, "grades": [[k[0], k[1], v] for k, v in grades.items()],
        "scoreboard": score, "plan": plan}
 dst = a.out or os.path.join(ROOT, "docs/dashboard/decide/season.json")
