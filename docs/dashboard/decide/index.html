@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FPL Decide Board</title>
-<meta name="claude:search" content="An interactive fantasy football decision board for one team: a season road map to the chip deadline with a first-half review and rival chips and free transfers, a pitch with the squad where you plan several transfers and set the line-up while expected points recalculate, a scout table with lenses, a fixture difficulty ticker, captain and chip checks, league rivals and a copyable locked team sheet. Deep purple match-day broadcast style with neon green and magenta accents.">
+<meta name="claude:search" content="An interactive fantasy football decision board for one team: a season road map to the chip deadline with simulated transfer scenarios, a first-half review and rival chips and free transfers, a pitch with the squad where you plan several transfers and set the line-up while expected points recalculate, a scout table with lenses, a fixture difficulty ticker, captain and chip checks, league rivals and a copyable locked team sheet. Deep purple match-day broadcast style with neon green and magenta accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -182,6 +182,10 @@ footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block
 <div class="card"><h2>Transfer options from the plan</h2><div id="opts"></div></div>
 <div class="card"><h2>Projected with today's squads</h2><div id="projM"></div><div class="bars" id="proj"></div></div>
 </div>
+<h2 style="margin-top:28px">Scenarios: thirteen plans for GW16-19, simulated</h2>
+<p class="note" id="scN" style="margin:-4px 0 10px"></p>
+<div class="card scroll" style="padding:0"><table id="scT"></table></div>
+<div class="grid" style="margin-top:16px"><div class="card" id="trg"></div><div class="card" id="isk"></div></div>
 <h2 style="margin-top:28px" id="revH">First half: how we got here</h2>
 <div class="grid">
 <div class="card"><h3>Gap to Jason after each gameweek</h3><svg id="gapS" width="100%" height="220" role="img" aria-label="Gap to Jason per gameweek"></svg>
@@ -506,10 +510,21 @@ function renderSeason(){
     return`<div class="wk ${c.gw===GW?'now':''} ${c.gw===S.meta.set1_last?'x':''}"><h3>GW${c.gw}</h3><div class="d">${esc(dShort(c.deadline))}${gap!==null?` · ${gap} days after GW${cal[k-1].gw}`:''}</div><dl>
     <dt>Transfers</dt><dd>${esc(w.transfers||(c.gw>S.meta.set1_last?'set 2 opens':'—'))}</dd><dt>Captain</dt><dd>${esc(w.captain||'—')}</dd><dt>Chip</dt><dd>${esc(w.chip||'—')}</dd>${w.ft_after!=null?`<dt>FT after</dt><dd>${esc(w.ft_after)}</dd>`:''}${w.watch?`<dt>Watch</dt><dd style="font-weight:400">${esc(w.watch)}</dd>`:''}</dl></div>`}).join('');
   const op=pl.options||[],mo=Math.max(1,...op.map(o=>+o.gain10||0));
-  $('#opts').innerHTML=op.length?`<div class="bars">${op.map(o=>`<div class="bar"><span><b>${esc(o.label)}</b></span><span class="t"><i style="width:${Math.max(0,+o.gain10||0)/mo*100}%"></i></span><span>${sg(+o.gain10||0)} over 10 GW · ${sg(+o.gain1||0)} GW${GW}</span></div><div class="note" style="margin:-2px 0 8px">${esc(o.moves)} · ${esc(o.note||'')}</div>`).join('')}</div>`:'<p class="note">No options written yet.</p>';
+  $('#opts').innerHTML=op.length?`<div class="bars">${op.map(o=>`<div class="bar"><span><b>${esc(o.label)}</b></span><span class="t"><i style="width:${Math.max(0,+o.gain10||0)/mo*100}%"></i></span><span>${o.gain10==null?'not run on the 10-GW planner':`${sg(+o.gain10)} over 10 GW · ${sg(+o.gain1||0)} GW${GW}`}</span></div><div class="note" style="margin:-2px 0 8px">${esc(o.moves)}${o.sim4!=null?` · simulated GW16-19 ${f1(o.sim4)}, v Jason ${sg(+o.v_jason||0)}`:''} · ${esc(o.note||'')}</div>`).join('')}</div>`:'<p class="note">No options written yet.</p>';
   const gws=Object.keys(S.rivals[0].proj),R=S.rivals.map(r=>({...r,ps:gws.reduce((a,g)=>a+r.proj[g],0)})).map(r=>({...r,end:r.total+r.ps})).sort((a,b)=>b.end-a.end),mx=Math.max(...R.map(r=>r.end)),mn=Math.min(...R.map(r=>r.end))-20;
   $('#projM').innerHTML=`<p class="note" style="margin:0 0 8px">Points after GW${gws[0]}-${gws.at(-1)} if every squad stays as it is: best XI + captain from the model, no transfers, no chips. Chips still in hand are listed; Jason's WC and FH must go before the GW${S.meta.set1_last} deadline.</p>`;
   $('#proj').innerHTML=R.map(r=>`<div class="bar ${r.name==='Erik'?'hl':''}"><span>${esc(r.name)}</span><span class="t"><i style="width:${(r.end-mn)/(mx-mn)*100}%"></i></span><span>${Math.round(r.end)} <small>+${Math.round(r.ps)} · ${esc(r.chips_left.join(' ')||'no chips')}</small></span></div>`).join('');
+
+  const sc=S.scenarios||[],sp=(pl.scenarios||{});
+  $('#scN').textContent=sc.length?`${sp.note||''} ${sp.wildcard_test?'Wildcard test: '+sp.wildcard_test:''} Range = 10th to 90th percentile of our GW16-19 points.`:'No scenario run yet.';
+  if(sc.length){const lo=Math.min(...sc.map(x=>x.p10)),hi=Math.max(...sc.map(x=>x.p90)),top=sc[0].mean,pc=v=>(v-lo)/(hi-lo)*100;
+   const nm=k=>k.replace(/^(P_|S\d+_)/,'').replace(/_/g,' ');const pick=k=>k.startsWith('P_');
+   $('#scT').innerHTML=`<thead><tr><th class="l">Plan</th><th>Mean</th><th>v best</th><th class="l" style="min-width:180px">Range p10–p90</th><th>v Jason</th><th>P(+10)</th><th>P(+20)</th><th>P(−10)</th><th class="l">Moves by gameweek</th><th class="l">TC</th></tr></thead><tbody>`+
+   sc.map(x=>{const j=(x.v||{}).Jason||{},ws=x.weeks.filter(w=>w.gw<=S.meta.set1_last),tc=ws.find(w=>w.tc);return`<tr class="${pick(x.key)?'on':''}"><td class="l"><b>${esc(nm(x.key))}</b>${pick(x.key)?'<span class="tg g">plan</span>':''}${x.key.includes('sword')?'<span class="tg j">sword</span>':''}</td><td><b>${f1(x.mean)}</b></td><td class="${x.mean-top<-1?'neg':''}">${x.mean===top?'best':sg(x.mean-top)}</td><td class="l"><span style="display:block;position:relative;height:12px;background:var(--line);border-radius:3px"><i style="position:absolute;left:${pc(x.p10)}%;width:${pc(x.p90)-pc(x.p10)}%;top:0;bottom:0;background:var(--cy);border-radius:3px"></i><i style="position:absolute;left:${pc(x.mean)}%;width:3px;top:-2px;bottom:-2px;background:var(--pk)"></i></span><small>${x.p10}–${x.p90}</small></td><td>${j.mean!=null?sg(j.mean):'–'}</td><td>${j.p_gain10!=null?Math.round(j.p_gain10*100)+'%':'–'}</td><td>${j.p_gain20!=null?Math.round(j.p_gain20*100)+'%':'–'}</td><td>${j.p_lose10!=null?Math.round(j.p_lose10*100)+'%':'–'}</td><td class="l" style="white-space:normal;min-width:300px;font-size:13px">${ws.map(w=>`<b>GW${w.gw}</b> ${w.moves.length?esc(w.moves.join(', ')):'roll'}${w.hits?' −'+w.hits:''}`).join(' · ')}</td><td class="l">${tc?`GW${tc.gw} ${esc(tc.captain||'')}`:'–'}</td></tr>`}).join('')+'</tbody>';}
+  else $('#scT').innerHTML='';
+  const tr=pl.triggers||[];
+  $('#trg').innerHTML=`<h3>Triggers: when the plan changes</h3>${tr.length?`<ul class="lst">${tr.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">None written.</p>'}`;
+  $('#isk').innerHTML=pl.isak?`<h3>The Isak question</h3><p style="margin:0;font-size:15px">${esc(pl.isak)}</p>`:'<h3>Notes</h3><p class="note">—</p>';
   // review
   const se=S.series,lg=Object.fromEntries(S.log.map(l=>[l.gw,l]));
   $('#revH').textContent=`First half: from P${se[0].rank} to P${se.at(-1).rank}, ${se.at(-1).gap_jason} on Jason${S.meta.live?` (GW${se.at(-1).gw} still in play: the live table differs)`:''}`;

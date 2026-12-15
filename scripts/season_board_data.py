@@ -109,6 +109,17 @@ score = list(csv.DictReader(open(os.path.join(ROOT, "data/eval/scoreboard.csv"))
 
 planf = os.path.join(ROOT, "data/dashboard/season_plan.json")
 plan = json.load(open(planf)) if os.path.exists(planf) else {}
+# scenario simulations from the planning chat (data/plan/), shown as a table on the Season tab
+scen = []
+sef = os.path.join(ROOT, "data/plan/scenario_eval.json")
+if os.path.exists(sef):
+    se = json.load(open(sef))
+    for k, v in se["plans"].items():
+        f = os.path.join(ROOT, "data/plan/scenarios", k + ".json")
+        wk = json.load(open(f))["weeks"] if os.path.exists(f) else []
+        scen.append({"key": k, "mean": v["mean"], "p10": v["p10"], "p90": v["p90"], "v": v.get("v", {}),
+                     "weeks": [{"gw": w["gw"], "moves": w.get("moves", []), "hits": w.get("hits", 0), "captain": w.get("captain"), "tc": w.get("tc", False)} for w in wk]})
+    scen.sort(key=lambda x: -x["mean"])
 ev = {e["id"]: e for e in b["events"]}
 cal = [{"gw": g, "deadline": ev[g]["deadline_time"]} for g in range(GW, min(GW + 5, 39)) if g in ev]
 
@@ -116,7 +127,7 @@ live = any(LIVE.get(k, {}).get("total") not in (None, v["history"]["current"][-1
 out = {"meta": {"live": live, "snapshot": os.path.basename(snapf), "xp_file": os.path.basename(xpf), "gw": GW, "set1_last": SET1_LAST,
                 "ft_rule": "estimate: +1 per GW from GW2, cap 5, transfers reduce it, a WC or FH week sets the next GW to 1 (reproduces our verified 1 in GW8, GW10, GW14 and 3 in GW16)"},
        "calendar": cal, "rivals": rivals, "series": pos, "log": gwlog, "grades": [[k[0], k[1], v] for k, v in grades.items()],
-       "scoreboard": score, "plan": plan}
+       "scoreboard": score, "plan": plan, "scenarios": scen}
 dst = a.out or os.path.join(ROOT, "docs/dashboard/decide/season.json")
 json.dump(out, open(dst, "w"), separators=(",", ":"), ensure_ascii=False)
 print(f"{dst}: {len(rivals)} managers, GW1-{maxgw}, plan {'yes' if plan else 'none'}, snapshot {os.path.basename(snapf)}")
