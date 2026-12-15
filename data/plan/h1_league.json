@@ -1,0 +1,1616 @@
+{
+ "snapshot": "fpl_2026-12-14T212730Z.json",
+ "gws": [
+  1,
+  15
+ ],
+ "gw_mean": {
+  "1": 55.4,
+  "2": 85.9,
+  "3": 47.6,
+  "4": 80,
+  "5": 47.7,
+  "6": 69.4,
+  "7": 68.9,
+  "8": 42.9,
+  "9": 54.5,
+  "10": 72.2,
+  "11": 42,
+  "12": 49.3,
+  "13": 45.6,
+  "14": 47.1,
+  "15": 66.7
+ },
+ "managers": {
+  "Jason": {
+   "entry": 6913443,
+   "total": 946,
+   "last_gw": 76,
+   "bank": 2.5,
+   "value": 103.6,
+   "transfers": 12,
+   "hit_pts": 0,
+   "ft_est_next": 3,
+   "ft_wasted_est": 0,
+   "bench_unused": 183,
+   "captain_total": 184.0,
+   "captain_v_haaland": -8.0,
+   "transfer_net": 149,
+   "chips_used": {
+    "3xc": {
+     "gw": 10,
+     "pts": 90,
+     "v_mean": 17.8
+    },
+    "bboost": {
+     "gw": 11,
+     "pts": 60,
+     "v_mean": 18
+    }
+   },
+   "chips_left_set1": [
+    "wildcard",
+    "freehit"
+   ],
+   "gw_v_mean": {
+    "1": 6.6,
+    "2": 13.1,
+    "3": -8.6,
+    "4": 18,
+    "5": -3.7,
+    "6": 3.6,
+    "7": 1.1,
+    "8": 10.1,
+    "9": -3.5,
+    "10": 17.8,
+    "11": 18,
+    "12": -0.3,
+    "13": -8.6,
+    "14": -2.1,
+    "15": 9.3
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gabriel",
+     "club": "ARS",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Jacquet",
+     "club": "LIV",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Van Hecke",
+     "club": "TOT",
+     "pos": 4,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Ødegaard",
+     "club": "ARS",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Evanilson",
+     "club": "BOU",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Kinsky",
+     "club": "TOT",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Tavernier",
+     "club": "BOU",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Slater",
+     "club": "HUL",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Silva",
+     "club": "BOU",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Van Hecke (d)"
+   ]
+  },
+  "Erik": {
+   "entry": 6756883,
+   "total": 910,
+   "last_gw": 61,
+   "bank": 0.9,
+   "value": 102.5,
+   "transfers": 10,
+   "hit_pts": 0,
+   "ft_est_next": 3,
+   "ft_wasted_est": 0,
+   "bench_unused": 123,
+   "captain_total": 198.0,
+   "captain_v_haaland": 8.0,
+   "transfer_net": 105,
+   "chips_used": {
+    "freehit": {
+     "gw": 6,
+     "pts": 59,
+     "v_mean": -10.4
+    },
+    "wildcard": {
+     "gw": 7,
+     "pts": 70,
+     "v_mean": 1.1
+    },
+    "bboost": {
+     "gw": 10,
+     "pts": 123,
+     "v_mean": 50.8
+    }
+   },
+   "chips_left_set1": [
+    "3xc"
+   ],
+   "gw_v_mean": {
+    "1": 8.6,
+    "2": 6.1,
+    "3": -11.6,
+    "4": -12,
+    "5": 2.3,
+    "6": -10.4,
+    "7": 1.1,
+    "8": 3.1,
+    "9": -10.5,
+    "10": 50.8,
+    "11": 2,
+    "12": 7.7,
+    "13": 6.4,
+    "14": -3.1,
+    "15": -5.7
+   },
+   "squad": [
+    {
+     "name": "Tzolakis",
+     "club": "HUL",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Vuskovic",
+     "club": "BHA",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Hall",
+     "club": "NEW",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Tavernier",
+     "club": "BOU",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Ødegaard",
+     "club": "ARS",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Isak",
+     "club": "LIV",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Barry",
+     "club": "EVE",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Trafford",
+     "club": "LEE",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Hill",
+     "club": "BOU",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Iwobi",
+     "club": "FUL",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Muharemović",
+     "club": "LEE",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": []
+  },
+  "Richard": {
+   "entry": 8205933,
+   "total": 905,
+   "last_gw": 75,
+   "bank": 3.9,
+   "value": 101.7,
+   "transfers": 13,
+   "hit_pts": 8,
+   "ft_est_next": 4,
+   "ft_wasted_est": 0,
+   "bench_unused": 127,
+   "captain_total": 216.0,
+   "captain_v_haaland": 26.0,
+   "transfer_net": 112,
+   "chips_used": {},
+   "chips_left_set1": [
+    "wildcard",
+    "freehit",
+    "bboost",
+    "3xc"
+   ],
+   "gw_v_mean": {
+    "1": -19.4,
+    "2": 17.1,
+    "3": -2.6,
+    "4": 1,
+    "5": 18.3,
+    "6": -2.4,
+    "7": 0.1,
+    "8": -1.9,
+    "9": 14.5,
+    "10": -6.2,
+    "11": -1,
+    "12": 8.7,
+    "13": 7.4,
+    "14": -4.1,
+    "15": 8.3
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calafiori",
+     "club": "ARS",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Van Hecke",
+     "club": "TOT",
+     "pos": 3,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gomez",
+     "club": "BHA",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Manzambi",
+     "club": "AVL",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "O.Dango",
+     "club": "BRE",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Evanilson",
+     "club": "BOU",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Dubravka",
+     "club": "TOT",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Rogers",
+     "club": "CHE",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Muharemović",
+     "club": "LEE",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "O'Nien",
+     "club": "SUN",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Van Hecke (d)"
+   ]
+  },
+  "Alex": {
+   "entry": 41757,
+   "total": 897,
+   "last_gw": 48,
+   "bank": 1.6,
+   "value": 105.3,
+   "transfers": 15,
+   "hit_pts": 8,
+   "ft_est_next": 2,
+   "ft_wasted_est": 0,
+   "bench_unused": 190,
+   "captain_total": 207.0,
+   "captain_v_haaland": 8.0,
+   "transfer_net": 155,
+   "chips_used": {
+    "bboost": {
+     "gw": 1,
+     "pts": 69,
+     "v_mean": 13.6
+    },
+    "3xc": {
+     "gw": 3,
+     "pts": 50,
+     "v_mean": 2.4
+    }
+   },
+   "chips_left_set1": [
+    "wildcard",
+    "freehit"
+   ],
+   "gw_v_mean": {
+    "1": 13.6,
+    "2": 26.1,
+    "3": 2.4,
+    "4": 24,
+    "5": 0.3,
+    "6": -4.4,
+    "7": 4.1,
+    "8": -12.9,
+    "9": -11.5,
+    "10": -15.2,
+    "11": -2,
+    "12": 10.7,
+    "13": -3.6,
+    "14": 16.9,
+    "15": -18.7
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gabriel",
+     "club": "ARS",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Van Hecke",
+     "club": "TOT",
+     "pos": 4,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "Tavernier",
+     "club": "BOU",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Barnes",
+     "club": "NEW",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Rogers",
+     "club": "CHE",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calvert-Lewin",
+     "club": "LEE",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Raya",
+     "club": "ARS",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Evanilson",
+     "club": "BOU",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Bogle",
+     "club": "LEE",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Egan",
+     "club": "HUL",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Van Hecke (d)"
+   ]
+  },
+  "Billy": {
+   "entry": 2826110,
+   "total": 884,
+   "last_gw": 58,
+   "bank": 5.7,
+   "value": 103.7,
+   "transfers": 12,
+   "hit_pts": 0,
+   "ft_est_next": 1,
+   "ft_wasted_est": 0,
+   "bench_unused": 175,
+   "captain_total": 236.0,
+   "captain_v_haaland": 44.0,
+   "transfer_net": 97,
+   "chips_used": {
+    "wildcard": {
+     "gw": 5,
+     "pts": 59,
+     "v_mean": 11.3
+    },
+    "3xc": {
+     "gw": 11,
+     "pts": 42,
+     "v_mean": 0
+    },
+    "freehit": {
+     "gw": 14,
+     "pts": 72,
+     "v_mean": 24.9
+    }
+   },
+   "chips_left_set1": [
+    "bboost"
+   ],
+   "gw_v_mean": {
+    "1": -11.4,
+    "2": 18.1,
+    "3": -8.6,
+    "4": -15,
+    "5": 11.3,
+    "6": 8.6,
+    "7": 3.1,
+    "8": -7.9,
+    "9": 4.5,
+    "10": 5.8,
+    "11": 0,
+    "12": -3.3,
+    "13": -12.6,
+    "14": 24.9,
+    "15": -8.7
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Van Hecke",
+     "club": "TOT",
+     "pos": 2,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "Konsa",
+     "club": "ARS",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calafiori",
+     "club": "ARS",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Rudoni",
+     "club": "COV",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Evanilson",
+     "club": "BOU",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Tzolakis",
+     "club": "HUL",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Belloumi",
+     "club": "HUL",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Rogers",
+     "club": "CHE",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Bogle",
+     "club": "LEE",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Van Hecke (d)"
+   ]
+  },
+  "Kelvin": {
+   "entry": 6376934,
+   "total": 883,
+   "last_gw": 70,
+   "bank": 3.2,
+   "value": 103.2,
+   "transfers": 11,
+   "hit_pts": 0,
+   "ft_est_next": 3,
+   "ft_wasted_est": 0,
+   "bench_unused": 196,
+   "captain_total": 161.0,
+   "captain_v_haaland": -38.0,
+   "transfer_net": 129,
+   "chips_used": {
+    "bboost": {
+     "gw": 1,
+     "pts": 51,
+     "v_mean": -4.4
+    },
+    "3xc": {
+     "gw": 3,
+     "pts": 60,
+     "v_mean": 12.4
+    },
+    "wildcard": {
+     "gw": 6,
+     "pts": 91,
+     "v_mean": 21.6
+    }
+   },
+   "chips_left_set1": [
+    "freehit"
+   ],
+   "gw_v_mean": {
+    "1": -4.4,
+    "2": -13.9,
+    "3": 12.4,
+    "4": 2,
+    "5": -9.7,
+    "6": 21.6,
+    "7": -3.9,
+    "8": 0.1,
+    "9": -0.5,
+    "10": -5.2,
+    "11": -3,
+    "12": 13.7,
+    "13": 12.4,
+    "14": -17.1,
+    "15": 3.3
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Muharemović",
+     "club": "LEE",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Muñoz",
+     "club": "NFO",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Jacquet",
+     "club": "LIV",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Madueke",
+     "club": "ARS",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gibbs-White",
+     "club": "NFO",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Petrović",
+     "club": "BOU",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Tavernier",
+     "club": "BOU",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Silva",
+     "club": "BOU",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gonzalo",
+     "club": "FUL",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": []
+  },
+  "Thomas": {
+   "entry": 888210,
+   "total": 844,
+   "last_gw": 82,
+   "bank": 1.3,
+   "value": 102.2,
+   "transfers": 12,
+   "hit_pts": 0,
+   "ft_est_next": 2,
+   "ft_wasted_est": 0,
+   "bench_unused": 135,
+   "captain_total": 150.0,
+   "captain_v_haaland": -40.0,
+   "transfer_net": -41,
+   "chips_used": {
+    "bboost": {
+     "gw": 1,
+     "pts": 70,
+     "v_mean": 14.6
+    },
+    "wildcard": {
+     "gw": 4,
+     "pts": 90,
+     "v_mean": 10
+    }
+   },
+   "chips_left_set1": [
+    "freehit",
+    "3xc"
+   ],
+   "gw_v_mean": {
+    "1": 14.6,
+    "2": 6.1,
+    "3": -2.6,
+    "4": 10,
+    "5": -8.7,
+    "6": -8.4,
+    "7": -11.9,
+    "8": -3.9,
+    "9": -4.5,
+    "10": -15.2,
+    "11": -9,
+    "12": -8.3,
+    "13": 3.4,
+    "14": -8.1,
+    "15": 15.3
+   },
+   "squad": [
+    {
+     "name": "Trafford",
+     "club": "LEE",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calafiori",
+     "club": "ARS",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Ajer",
+     "club": "BRE",
+     "pos": 4,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "Rogers",
+     "club": "CHE",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Palmer",
+     "club": "CHE",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Evanilson",
+     "club": "BOU",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Dubravka",
+     "club": "TOT",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Belloumi",
+     "club": "HUL",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Ajayi",
+     "club": "HUL",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Silva",
+     "club": "BOU",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Ajer (d)"
+   ]
+  },
+  "Robert": {
+   "entry": 2171229,
+   "total": 837,
+   "last_gw": 100,
+   "bank": 5.5,
+   "value": 102.5,
+   "transfers": 18,
+   "hit_pts": 20,
+   "ft_est_next": 1,
+   "ft_wasted_est": 0,
+   "bench_unused": 183,
+   "captain_total": 201.0,
+   "captain_v_haaland": -2.0,
+   "transfer_net": 58,
+   "chips_used": {
+    "wildcard": {
+     "gw": 3,
+     "pts": 43,
+     "v_mean": -4.6
+    },
+    "3xc": {
+     "gw": 7,
+     "pts": 69,
+     "v_mean": 0.1
+    }
+   },
+   "chips_left_set1": [
+    "freehit",
+    "bboost"
+   ],
+   "gw_v_mean": {
+    "1": 0.6,
+    "2": -23.9,
+    "3": -4.6,
+    "4": 6,
+    "5": -11.7,
+    "6": -5.4,
+    "7": 0.1,
+    "8": 2.1,
+    "9": 2.5,
+    "10": -8.2,
+    "11": -3,
+    "12": -17.3,
+    "13": 11.4,
+    "14": -0.1,
+    "15": 33.3
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Kayode",
+     "club": "BRE",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Jacquet",
+     "club": "LIV",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Rogers",
+     "club": "CHE",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Wirtz",
+     "club": "LIV",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Manzambi",
+     "club": "AVL",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calvert-Lewin",
+     "club": "LEE",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Petrović",
+     "club": "BOU",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "King",
+     "club": "FUL",
+     "pos": 13,
+     "status": "i",
+     "news": "Ankle injury - Expected back 16 Jan"
+    },
+    {
+     "name": "Cash",
+     "club": "AVL",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Bogle",
+     "club": "LEE",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "King (i)"
+   ]
+  },
+  "R.W.": {
+   "entry": 1218083,
+   "total": 814,
+   "last_gw": 48,
+   "bank": 5.6,
+   "value": 102.9,
+   "transfers": 12,
+   "hit_pts": 0,
+   "ft_est_next": 1,
+   "ft_wasted_est": 0,
+   "bench_unused": 151,
+   "captain_total": 143.0,
+   "captain_v_haaland": -56.0,
+   "transfer_net": 132,
+   "chips_used": {
+    "3xc": {
+     "gw": 3,
+     "pts": 60,
+     "v_mean": 12.4
+    },
+    "wildcard": {
+     "gw": 4,
+     "pts": 73,
+     "v_mean": -7
+    },
+    "freehit": {
+     "gw": 10,
+     "pts": 57,
+     "v_mean": -15.2
+    }
+   },
+   "chips_left_set1": [
+    "bboost"
+   ],
+   "gw_v_mean": {
+    "1": -25.4,
+    "2": -30.9,
+    "3": 12.4,
+    "4": -7,
+    "5": 4.3,
+    "6": 2.6,
+    "7": 0.1,
+    "8": 14.1,
+    "9": 4.5,
+    "10": -15.2,
+    "11": 2,
+    "12": 4.7,
+    "13": -17.6,
+    "14": 8.9,
+    "15": -18.7
+   },
+   "squad": [
+    {
+     "name": "Tzolakis",
+     "club": "HUL",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Konsa",
+     "club": "ARS",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "J.Timber",
+     "club": "ARS",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "De Cuyper",
+     "club": "BHA",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Kayode",
+     "club": "BRE",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Groß",
+     "club": "BHA",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Maddison",
+     "club": "TOT",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Belloumi",
+     "club": "HUL",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Calvert-Lewin",
+     "club": "LEE",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "N.Jackson",
+     "club": "AVL",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Raya",
+     "club": "ARS",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Van Hecke",
+     "club": "TOT",
+     "pos": 13,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "Kluivert",
+     "club": "BOU",
+     "pos": 14,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Tavernier",
+     "club": "BOU",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Van Hecke (d)"
+   ]
+  },
+  "Lawrence": {
+   "entry": 2107617,
+   "total": 796,
+   "last_gw": 49,
+   "bank": 2.2,
+   "value": 101.1,
+   "transfers": 11,
+   "hit_pts": 0,
+   "ft_est_next": 1,
+   "ft_wasted_est": 0,
+   "bench_unused": 188,
+   "captain_total": 119.0,
+   "captain_v_haaland": -84.0,
+   "transfer_net": 46,
+   "chips_used": {
+    "bboost": {
+     "gw": 1,
+     "pts": 72,
+     "v_mean": 16.6
+    },
+    "wildcard": {
+     "gw": 6,
+     "pts": 64,
+     "v_mean": -5.4
+    },
+    "3xc": {
+     "gw": 7,
+     "pts": 75,
+     "v_mean": 6.1
+    },
+    "freehit": {
+     "gw": 15,
+     "pts": 49,
+     "v_mean": -17.7
+    }
+   },
+   "chips_left_set1": [],
+   "gw_v_mean": {
+    "1": 16.6,
+    "2": -17.9,
+    "3": 11.4,
+    "4": -27,
+    "5": -2.7,
+    "6": -5.4,
+    "7": 6.1,
+    "8": -2.9,
+    "9": 4.5,
+    "10": -9.2,
+    "11": -4,
+    "12": -16.3,
+    "13": 1.4,
+    "14": -16.1,
+    "15": -17.7
+   },
+   "squad": [
+    {
+     "name": "Verbruggen",
+     "club": "BHA",
+     "pos": 1,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Thiaw",
+     "club": "NEW",
+     "pos": 2,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Vuskovic",
+     "club": "BHA",
+     "pos": 3,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Jacquet",
+     "club": "LIV",
+     "pos": 4,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "B.Fernandes",
+     "club": "MUN",
+     "pos": 5,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Barnes",
+     "club": "NEW",
+     "pos": 6,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "O.Dango",
+     "club": "BRE",
+     "pos": 7,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Gibbs-White",
+     "club": "NFO",
+     "pos": 8,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Thomas-Asante",
+     "club": "COV",
+     "pos": 9,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Haaland",
+     "club": "MCI",
+     "pos": 10,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Isak",
+     "club": "LIV",
+     "pos": 11,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Kinsky",
+     "club": "TOT",
+     "pos": 12,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Yates",
+     "club": "NFO",
+     "pos": 13,
+     "status": "a",
+     "news": ""
+    },
+    {
+     "name": "Ajer",
+     "club": "BRE",
+     "pos": 14,
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "name": "Hume",
+     "club": "SUN",
+     "pos": 15,
+     "status": "a",
+     "news": ""
+    }
+   ],
+   "flagged": [
+    "Ajer (d)"
+   ]
+  }
+ }
+}

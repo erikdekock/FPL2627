@@ -1,4 +1,5 @@
 # Year-end plan GW16-19 (written Mon 14 Dec 2026, 22:00 UTC)
+> **Superseded on transfers by `h1-review-and-plan.md` (15 Dec): two moves in GW16 (Wirtz -> Gibbs-White, Hall -> Silva) and 5-6 FTs over GW16-19. TC part unchanged.**
 
 Written in the "Plan the final 2026 gameweeks" thread for Erik's question: which matches are left this year, what to do with 3 free transfers and Triple Captain before set 1 expires. The strategy is unchanged; this is the plan for the four deadlines inside it. Every decision below is still Erik's, made in the GWxx decide chat with LOCKED.
 
