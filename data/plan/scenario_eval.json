@@ -1,0 +1,337 @@
+{
+ "snapshot": "fpl_2026-12-14T212730Z.json",
+ "gws": [
+  16,
+  17,
+  18,
+  19
+ ],
+ "n": 20000,
+ "plans": {
+  "P_A_two": {
+   "mean": 256.1,
+   "p10": 213.0,
+   "p90": 301.0,
+   "v": {
+    "Jason": {
+     "mean": 30.5,
+     "p_gain10": 0.76,
+     "p_gain20": 0.64,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 45.1,
+     "p_gain10": 0.85,
+     "p_gain20": 0.77,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 29.3,
+     "p_gain10": 0.75,
+     "p_gain20": 0.63,
+     "p_lose10": 0.09
+    }
+   }
+  },
+  "P_B_one": {
+   "mean": 256.1,
+   "p10": 213.0,
+   "p90": 301.0,
+   "v": {
+    "Jason": {
+     "mean": 30.5,
+     "p_gain10": 0.75,
+     "p_gain20": 0.64,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 45.1,
+     "p_gain10": 0.85,
+     "p_gain20": 0.77,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 29.3,
+     "p_gain10": 0.75,
+     "p_gain20": 0.63,
+     "p_lose10": 0.1
+    }
+   }
+  },
+  "P_C_isak_budget": {
+   "mean": 254.7,
+   "p10": 211.0,
+   "p90": 300.0,
+   "v": {
+    "Jason": {
+     "mean": 29.1,
+     "p_gain10": 0.74,
+     "p_gain20": 0.62,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 43.7,
+     "p_gain10": 0.85,
+     "p_gain20": 0.76,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 27.9,
+     "p_gain10": 0.74,
+     "p_gain20": 0.61,
+     "p_lose10": 0.1
+    }
+   }
+  },
+  "S0_roll": {
+   "mean": 253.3,
+   "p10": 211.0,
+   "p90": 298.0,
+   "v": {
+    "Jason": {
+     "mean": 27.7,
+     "p_gain10": 0.73,
+     "p_gain20": 0.6,
+     "p_lose10": 0.1
+    },
+    "Richard": {
+     "mean": 42.3,
+     "p_gain10": 0.84,
+     "p_gain20": 0.75,
+     "p_lose10": 0.06
+    },
+    "Alex": {
+     "mean": 26.5,
+     "p_gain10": 0.72,
+     "p_gain20": 0.59,
+     "p_lose10": 0.1
+    }
+   }
+  },
+  "S1_model": {
+   "mean": 254.0,
+   "p10": 211.0,
+   "p90": 299.0,
+   "v": {
+    "Jason": {
+     "mean": 28.4,
+     "p_gain10": 0.74,
+     "p_gain20": 0.61,
+     "p_lose10": 0.1
+    },
+    "Richard": {
+     "mean": 43.0,
+     "p_gain10": 0.85,
+     "p_gain20": 0.76,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 27.2,
+     "p_gain10": 0.73,
+     "p_gain20": 0.6,
+     "p_lose10": 0.1
+    }
+   }
+  },
+  "S2_isak_out": {
+   "mean": 253.6,
+   "p10": 211.0,
+   "p90": 299.0,
+   "v": {
+    "Jason": {
+     "mean": 27.9,
+     "p_gain10": 0.73,
+     "p_gain20": 0.6,
+     "p_lose10": 0.1
+    },
+    "Richard": {
+     "mean": 42.6,
+     "p_gain10": 0.84,
+     "p_gain20": 0.75,
+     "p_lose10": 0.06
+    },
+    "Alex": {
+     "mean": 26.7,
+     "p_gain10": 0.72,
+     "p_gain20": 0.59,
+     "p_lose10": 0.1
+    }
+   }
+  },
+  "S3_isak_wirtz_out": {
+   "mean": 256.4,
+   "p10": 213.0,
+   "p90": 302.0,
+   "v": {
+    "Jason": {
+     "mean": 30.7,
+     "p_gain10": 0.76,
+     "p_gain20": 0.64,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 45.4,
+     "p_gain10": 0.85,
+     "p_gain20": 0.77,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 29.5,
+     "p_gain10": 0.75,
+     "p_gain20": 0.63,
+     "p_lose10": 0.09
+    }
+   }
+  },
+  "S4_haaland_out": {
+   "mean": 252.2,
+   "p10": 209.0,
+   "p90": 297.0,
+   "v": {
+    "Jason": {
+     "mean": 26.6,
+     "p_gain10": 0.71,
+     "p_gain20": 0.58,
+     "p_lose10": 0.12
+    },
+    "Richard": {
+     "mean": 41.2,
+     "p_gain10": 0.82,
+     "p_gain20": 0.73,
+     "p_lose10": 0.07
+    },
+    "Alex": {
+     "mean": 25.4,
+     "p_gain10": 0.7,
+     "p_gain20": 0.57,
+     "p_lose10": 0.12
+    }
+   }
+  },
+  "S5_pure_model": {
+   "mean": 258.7,
+   "p10": 215.0,
+   "p90": 304.0,
+   "v": {
+    "Jason": {
+     "mean": 33.1,
+     "p_gain10": 0.77,
+     "p_gain20": 0.66,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 47.7,
+     "p_gain10": 0.87,
+     "p_gain20": 0.79,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 31.8,
+     "p_gain10": 0.76,
+     "p_gain20": 0.65,
+     "p_lose10": 0.09
+    }
+   }
+  },
+  "S6_budget_play": {
+   "mean": 255.4,
+   "p10": 212.0,
+   "p90": 301.0,
+   "v": {
+    "Jason": {
+     "mean": 29.8,
+     "p_gain10": 0.75,
+     "p_gain20": 0.63,
+     "p_lose10": 0.09
+    },
+    "Richard": {
+     "mean": 44.4,
+     "p_gain10": 0.85,
+     "p_gain20": 0.77,
+     "p_lose10": 0.05
+    },
+    "Alex": {
+     "mean": 28.6,
+     "p_gain10": 0.75,
+     "p_gain20": 0.62,
+     "p_lose10": 0.09
+    }
+   }
+  },
+  "S7_sword_jason": {
+   "mean": 232.0,
+   "p10": 194.0,
+   "p90": 271.0,
+   "v": {
+    "Jason": {
+     "mean": 6.4,
+     "p_gain10": 0.47,
+     "p_gain20": 0.37,
+     "p_lose10": 0.35
+    },
+    "Richard": {
+     "mean": 21.0,
+     "p_gain10": 0.61,
+     "p_gain20": 0.51,
+     "p_lose10": 0.23
+    },
+    "Alex": {
+     "mean": 5.2,
+     "p_gain10": 0.46,
+     "p_gain20": 0.36,
+     "p_lose10": 0.36
+    }
+   }
+  },
+  "S8_sword_isak_out": {
+   "mean": 231.5,
+   "p10": 194.0,
+   "p90": 270.0,
+   "v": {
+    "Jason": {
+     "mean": 5.9,
+     "p_gain10": 0.47,
+     "p_gain20": 0.37,
+     "p_lose10": 0.36
+    },
+    "Richard": {
+     "mean": 20.5,
+     "p_gain10": 0.61,
+     "p_gain20": 0.51,
+     "p_lose10": 0.23
+    },
+    "Alex": {
+     "mean": 4.6,
+     "p_gain10": 0.45,
+     "p_gain20": 0.35,
+     "p_lose10": 0.36
+    }
+   }
+  },
+  "S9_sword_pure": {
+   "mean": 233.5,
+   "p10": 194.0,
+   "p90": 274.0,
+   "v": {
+    "Jason": {
+     "mean": 7.9,
+     "p_gain10": 0.48,
+     "p_gain20": 0.39,
+     "p_lose10": 0.34
+    },
+    "Richard": {
+     "mean": 22.5,
+     "p_gain10": 0.62,
+     "p_gain20": 0.53,
+     "p_lose10": 0.23
+    },
+    "Alex": {
+     "mean": 6.7,
+     "p_gain10": 0.47,
+     "p_gain20": 0.37,
+     "p_lose10": 0.35
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,525 @@
+{
+ "label": "S9_sword_pure",
+ "status": "Optimal",
+ "objective": 422.2,
+ "xp_file": "xp_gw16-25.csv",
+ "snapshot": "fpl_2026-12-14T212730Z.json",
+ "args": {
+  "xp": null,
+  "ft": 3,
+  "decay": 0.9,
+  "haircut": 0.0,
+  "min_bank": 0.0,
+  "max_hits": 99,
+  "max_moves_gw": 5,
+  "out": [],
+  "keep": [],
+  "ban": [],
+  "tc_last": 19,
+  "no_tc": false,
+  "plan_until": null,
+  "pool": 22,
+  "friction": 0.0,
+  "rival": "6913443:0.5",
+  "label": "S9_sword_pure",
+  "json": "data/plan/scenarios/S9_sword_pure.json"
+ },
+ "weeks": [
+  {
+   "gw": 16,
+   "ft": 3,
+   "moves": [
+    "Haaland -> Calvert-Lewin",
+    "Wirtz -> B.Fernandes",
+    "Groß -> Gibbs-White"
+   ],
+   "out": [
+    "Haaland",
+    "Groß",
+    "Wirtz"
+   ],
+   "in": [
+    "Gibbs-White NFO £8.0",
+    "B.Fernandes MUN £11.7",
+    "Calvert-Lewin LEE £6.4"
+   ],
+   "hits": 0,
+   "bank": 4.4,
+   "captain": "Gibbs-White",
+   "tc": true,
+   "xi_xp": 66.8,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    385,
+    334,
+    504,
+    346,
+    261,
+    449
+   ],
+   "cap_id": 480,
+   "squad_ids": [
+    68,
+    480,
+    379,
+    15,
+    249,
+    115,
+    60,
+    426,
+    385,
+    334,
+    504,
+    346,
+    572,
+    261,
+    449
+   ]
+  },
+  {
+   "gw": 17,
+   "ft": 1,
+   "moves": [
+    "Tavernier -> Mbeumo"
+   ],
+   "out": [
+    "Tavernier"
+   ],
+   "in": [
+    "Mbeumo MUN £7.6"
+   ],
+   "hits": 0,
+   "bank": 3.4,
+   "captain": "Gibbs-White",
+   "tc": false,
+   "xi_xp": 61.2,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    334,
+    504,
+    346,
+    572,
+    261
+   ],
+   "cap_id": 480,
+   "squad_ids": [
+    480,
+    379,
+    15,
+    249,
+    115,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    261,
+    449
+   ]
+  },
+  {
+   "gw": 18,
+   "ft": 1,
+   "moves": [
+    "Ødegaard -> Barnes"
+   ],
+   "out": [
+    "Ødegaard"
+   ],
+   "in": [
+    "Barnes NEW £6.5"
+   ],
+   "hits": 0,
+   "bank": 3.5,
+   "captain": "B.Fernandes",
+   "tc": false,
+   "xi_xp": 62.7,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    334,
+    504,
+    572,
+    453,
+    449
+   ],
+   "cap_id": 426,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    115,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    261,
+    449
+   ]
+  },
+  {
+   "gw": 19,
+   "ft": 1,
+   "moves": [
+    "Iwobi -> Lewis-Potter"
+   ],
+   "out": [
+    "Iwobi"
+   ],
+   "in": [
+    "Lewis-Potter BRE £5.6"
+   ],
+   "hits": 0,
+   "bank": 3.3,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 63.9,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    385,
+    334,
+    504,
+    346,
+    453,
+    86
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    115,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    86,
+    449
+   ]
+  },
+  {
+   "gw": 20,
+   "ft": 1,
+   "moves": [
+    "De Cuyper -> Branthwaite"
+   ],
+   "out": [
+    "De Cuyper"
+   ],
+   "in": [
+    "Branthwaite EVE £5.5"
+   ],
+   "hits": 0,
+   "bank": 3.2,
+   "captain": "B.Fernandes",
+   "tc": false,
+   "xi_xp": 62.9,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    426,
+    427,
+    334,
+    504,
+    346,
+    572,
+    453,
+    230
+   ],
+   "cap_id": 426,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    230,
+    86,
+    449
+   ]
+  },
+  {
+   "gw": 21,
+   "ft": 1,
+   "moves": [
+    "Lewis-Potter -> McGinn"
+   ],
+   "out": [
+    "Lewis-Potter"
+   ],
+   "in": [
+    "McGinn AVL £5.4"
+   ],
+   "hits": 0,
+   "bank": 3.4,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 63.8,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    334,
+    572,
+    453,
+    230,
+    45
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    230,
+    45,
+    449
+   ]
+  },
+  {
+   "gw": 22,
+   "ft": 1,
+   "moves": [
+    "Hall -> Mukiele"
+   ],
+   "out": [
+    "Hall"
+   ],
+   "in": [
+    "Mukiele SUN £5.3"
+   ],
+   "hits": 0,
+   "bank": 3.2,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 62.8,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    533
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    230,
+    45,
+    533
+   ]
+  },
+  {
+   "gw": 23,
+   "ft": 1,
+   "moves": [
+    "Barnes -> Lewis-Potter"
+   ],
+   "out": [
+    "Barnes"
+   ],
+   "in": [
+    "Lewis-Potter BRE £5.6"
+   ],
+   "hits": 0,
+   "bank": 4.1,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 62.0,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    334,
+    504,
+    346,
+    572,
+    86,
+    45
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    230,
+    86,
+    45,
+    533
+   ]
+  },
+  {
+   "gw": 24,
+   "ft": 1,
+   "moves": [
+    "McGinn -> Dewsbury-Hall"
+   ],
+   "out": [
+    "McGinn"
+   ],
+   "in": [
+    "Dewsbury-Hall EVE £6.7"
+   ],
+   "hits": 0,
+   "bank": 2.8,
+   "captain": "Barry",
+   "tc": false,
+   "xi_xp": 63.2,
+   "xi_ids": [
+    480,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    236,
+    230
+   ],
+   "cap_id": 249,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    236,
+    230,
+    86,
+    533
+   ]
+  },
+  {
+   "gw": 25,
+   "ft": 1,
+   "moves": [
+    "Dewsbury-Hall -> Barnes"
+   ],
+   "out": [
+    "Dewsbury-Hall"
+   ],
+   "in": [
+    "Barnes NEW £6.5"
+   ],
+   "hits": 0,
+   "bank": 3.0,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 60.9,
+   "xi_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    334,
+    346,
+    572,
+    453,
+    230
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    480,
+    379,
+    249,
+    60,
+    426,
+    427,
+    385,
+    334,
+    504,
+    346,
+    572,
+    453,
+    230,
+    86,
+    533
+   ]
+  }
+ ]
+}

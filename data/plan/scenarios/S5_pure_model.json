@@ -1,0 +1,519 @@
+{
+ "label": "S5_pure_model",
+ "status": "Optimal",
+ "objective": 456.7,
+ "xp_file": "xp_gw16-25.csv",
+ "snapshot": "fpl_2026-12-14T212730Z.json",
+ "args": {
+  "xp": null,
+  "ft": 3,
+  "decay": 0.9,
+  "haircut": 0.0,
+  "min_bank": 0.0,
+  "max_hits": 99,
+  "max_moves_gw": 5,
+  "out": [],
+  "keep": [],
+  "ban": [],
+  "tc_last": 19,
+  "no_tc": false,
+  "plan_until": null,
+  "pool": 22,
+  "friction": 0.0,
+  "rival": null,
+  "label": "S5_pure_model",
+  "json": "data/plan/scenarios/S5_pure_model.json"
+ },
+ "weeks": [
+  {
+   "gw": 16,
+   "ft": 3,
+   "moves": [
+    "Hall -> Silva",
+    "Isak -> N.Jackson",
+    "Iwobi -> Gibbs-White"
+   ],
+   "out": [
+    "Isak",
+    "Iwobi",
+    "Hall"
+   ],
+   "in": [
+    "Gibbs-White NFO £8.0",
+    "N.Jackson AVL £7.1",
+    "Silva BOU £5.2"
+   ],
+   "hits": 0,
+   "bank": 0.3,
+   "captain": "Tavernier",
+   "tc": true,
+   "xi_xp": 79.7,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    115,
+    60,
+    566,
+    385,
+    334,
+    504
+   ],
+   "cap_id": 68,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    366,
+    566,
+    385,
+    334,
+    504,
+    572
+   ]
+  },
+  {
+   "gw": 17,
+   "ft": 1,
+   "moves": [
+    "Wirtz -> Mbeumo"
+   ],
+   "out": [
+    "Wirtz"
+   ],
+   "in": [
+    "Mbeumo MUN £7.6"
+   ],
+   "hits": 0,
+   "bank": 0.3,
+   "captain": "Haaland",
+   "tc": false,
+   "xi_xp": 64.8,
+   "xi_ids": [
+    411,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    427,
+    504,
+    572
+   ],
+   "cap_id": 411,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    427,
+    566,
+    385,
+    334,
+    504,
+    572
+   ]
+  },
+  {
+   "gw": 18,
+   "ft": 1,
+   "moves": [],
+   "out": [],
+   "in": [],
+   "hits": 0,
+   "bank": 0.3,
+   "captain": "Haaland",
+   "tc": false,
+   "xi_xp": 65.2,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    15,
+    249,
+    60,
+    166,
+    427,
+    566,
+    334,
+    572
+   ],
+   "cap_id": 411,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    427,
+    566,
+    385,
+    334,
+    504,
+    572
+   ]
+  },
+  {
+   "gw": 19,
+   "ft": 2,
+   "moves": [
+    "N.Jackson -> Isak",
+    "Mbeumo -> Rudoni"
+   ],
+   "out": [
+    "N.Jackson",
+    "Mbeumo"
+   ],
+   "in": [
+    "Isak LIV £9.3",
+    "Rudoni COV £5.1"
+   ],
+   "hits": 0,
+   "bank": 0.6,
+   "captain": "Groß",
+   "tc": false,
+   "xi_xp": 71.7,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    115,
+    60,
+    385,
+    334,
+    504
+   ],
+   "cap_id": 124,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    249,
+    115,
+    60,
+    566,
+    385,
+    334,
+    504,
+    572,
+    183
+   ]
+  },
+  {
+   "gw": 20,
+   "ft": 1,
+   "moves": [],
+   "out": [],
+   "in": [],
+   "hits": 0,
+   "bank": 0.6,
+   "captain": "Barry",
+   "tc": false,
+   "xi_xp": 63.5,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    249,
+    115,
+    334,
+    504,
+    572
+   ],
+   "cap_id": 249,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    249,
+    115,
+    60,
+    566,
+    385,
+    334,
+    504,
+    572,
+    183
+   ]
+  },
+  {
+   "gw": 21,
+   "ft": 2,
+   "moves": [
+    "Vuskovic -> Thomas",
+    "Ødegaard -> Wirtz"
+   ],
+   "out": [
+    "Ødegaard",
+    "Vuskovic"
+   ],
+   "in": [
+    "Wirtz LIV £8.0",
+    "Thomas COV £3.9"
+   ],
+   "hits": 0,
+   "bank": 0.6,
+   "captain": "Haaland",
+   "tc": false,
+   "xi_xp": 69.5,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    249,
+    60,
+    366,
+    566,
+    334,
+    572
+   ],
+   "cap_id": 411,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    249,
+    115,
+    60,
+    366,
+    566,
+    385,
+    334,
+    572,
+    183,
+    173
+   ]
+  },
+  {
+   "gw": 22,
+   "ft": 1,
+   "moves": [
+    "Wirtz -> Ødegaard"
+   ],
+   "out": [
+    "Wirtz"
+   ],
+   "in": [
+    "Ødegaard ARS £6.6"
+   ],
+   "hits": 0,
+   "bank": 1.6,
+   "captain": "Isak",
+   "tc": false,
+   "xi_xp": 65.0,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    249,
+    115,
+    60,
+    385,
+    334
+   ],
+   "cap_id": 379,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    249,
+    115,
+    60,
+    566,
+    385,
+    334,
+    572,
+    183,
+    173
+   ]
+  },
+  {
+   "gw": 23,
+   "ft": 1,
+   "moves": [
+    "Barry -> N.Jackson"
+   ],
+   "out": [
+    "Barry"
+   ],
+   "in": [
+    "N.Jackson AVL £7.1"
+   ],
+   "hits": 0,
+   "bank": 0.2,
+   "captain": "Tavernier",
+   "tc": false,
+   "xi_xp": 66.6,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    115,
+    60,
+    166,
+    566,
+    334,
+    572
+   ],
+   "cap_id": 68,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    115,
+    60,
+    166,
+    566,
+    385,
+    334,
+    572,
+    183,
+    173
+   ]
+  },
+  {
+   "gw": 24,
+   "ft": 1,
+   "moves": [
+    "Isak -> Barry"
+   ],
+   "out": [
+    "Isak"
+   ],
+   "in": [
+    "Barry EVE £5.7"
+   ],
+   "hits": 0,
+   "bank": 3.7,
+   "captain": "Haaland",
+   "tc": false,
+   "xi_xp": 64.7,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    385,
+    334
+   ],
+   "cap_id": 411,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    124,
+    15,
+    249,
+    115,
+    60,
+    166,
+    566,
+    385,
+    334,
+    572,
+    183,
+    173
+   ]
+  },
+  {
+   "gw": 25,
+   "ft": 1,
+   "moves": [
+    "Barry -> Isak"
+   ],
+   "out": [
+    "Barry"
+   ],
+   "in": [
+    "Isak LIV £9.3"
+   ],
+   "hits": 0,
+   "bank": 0.1,
+   "captain": "Groß",
+   "tc": false,
+   "xi_xp": 64.2,
+   "xi_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    115,
+    60,
+    166,
+    334,
+    572
+   ],
+   "cap_id": 124,
+   "squad_ids": [
+    411,
+    68,
+    480,
+    379,
+    124,
+    15,
+    115,
+    60,
+    166,
+    566,
+    385,
+    334,
+    572,
+    183,
+    173
+   ]
+  }
+ ]
+}

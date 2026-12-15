@@ -1,27 +1,135 @@
 {
- "updated": "2026-12-15T06:40:00Z",
- "source": "docs/outputs/gw16/h1-review-and-plan.md",
- "headline": "Spend 5-6 free transfers over GW16-19 without hits, start with Wirtz -> Gibbs-White and Hall -> Silva, and play the Triple Captain on Haaland v Hull in GW16.",
+ "updated": "2026-12-15T07:30:00Z",
+ "source": "docs/outputs/gw16/chess-plan.md (review and rivals: docs/outputs/gw16/h1-review-and-plan.md)",
+ "headline": "Our 15 is at 98% of the model's best squad: GW16 Wirtz -> Gibbs-White (+ Hall -> Silva), TC Haaland, keep 2-3 FT as options for the festive run; Isak stays with a written sell trigger.",
  "confidence": "medium",
  "chips_return": "Set 2 (WC, FH, BB, TC) opens at GW20, Tue 5 Jan 2027 18:00 UK / 19:00 NL; set 1 closes at the GW19 deadline, Fri 1 Jan 18:30 UK / 19:30 NL (FPL API chips[].start_event/stop_event, events[].deadline_time).",
  "weeks": [
-  {"gw": 16, "deadline": "Sat 19 Dec 11:00 UK / 12:00 NL", "transfers": "Wirtz -> Gibbs-White, Hall -> Silva", "ft_used": 2, "ft_after": 2, "captain": "Haaland HUL(H) (TC) · B Tavernier COV(H), level", "chip": "TC1", "watch": "Cup minutes: MCI-Bradford Tue, LIV-BOU Wed; BHA at Panathinaikos Thu"},
-  {"gw": 17, "deadline": "Sat 26 Dec 11:00 UK / 12:00 NL", "transfers": "Flags first; else Iwobi -> nailed starter (Rudoni, McGinn, Lewis-Potter)", "ft_used": 1, "ft_after": 2, "captain": "Haaland NEW(A)", "chip": "-", "watch": "Boxing Day: bench order; line-ups after the deadline"},
-  {"gw": 18, "deadline": "Tue 29 Dec 18:00 UK / 19:00 NL", "transfers": "Flags and rotation only", "ft_used": 1, "ft_after": 2, "captain": "Haaland EVE(A)", "chip": "-", "watch": "3 days' rest; Jason and Richard chips"},
-  {"gw": 19, "deadline": "Fri 1 Jan 18:30 UK / 19:30 NL", "transfers": "Flags; set up GW20+ with non-Jason players", "ft_used": 2, "ft_after": 1, "captain": "Haaland TOT(H) / Isak COV(H) / Groß MUN(H): level", "chip": "TC1 only as fallback", "watch": "Last week of set 1"},
-  {"gw": 20, "deadline": "Tue 5 Jan 18:00 UK / 19:00 NL", "transfers": "Normal week", "ft_used": null, "ft_after": null, "captain": "Rule 21", "chip": "Set 2 opens (WC2 default GW31)", "watch": "Rivals' chips reset"}
+  {
+   "gw": 16,
+   "deadline": "Sat 19 Dec 11:00 UK / 12:00 NL",
+   "transfers": "Wirtz -> Gibbs-White, Hall -> Silva (B: Wirtz -> Gibbs-White only)",
+   "ft_used": 2,
+   "ft_after": 2,
+   "captain": "Haaland HUL(H) (TC) · B Tavernier COV(H), level",
+   "chip": "TC1",
+   "watch": "Cup minutes: MCI-Bradford Tue, LIV-BOU Wed; BHA at Panathinaikos Thu"
+  },
+  {
+   "gw": 17,
+   "deadline": "Sat 26 Dec 11:00 UK / 12:00 NL",
+   "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
+   "ft_used": 1,
+   "ft_after": 2,
+   "captain": "Haaland NEW(A)",
+   "chip": "-",
+   "watch": "Boxing Day: bench order; line-ups after the deadline"
+  },
+  {
+   "gw": 18,
+   "deadline": "Tue 29 Dec 18:00 UK / 19:00 NL",
+   "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
+   "ft_used": 1,
+   "ft_after": 2,
+   "captain": "Haaland EVE(A)",
+   "chip": "-",
+   "watch": "3 days' rest; Jason and Richard chips"
+  },
+  {
+   "gw": 19,
+   "deadline": "Fri 1 Jan 18:30 UK / 19:30 NL",
+   "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
+   "ft_used": 2,
+   "ft_after": 1,
+   "captain": "Haaland TOT(H) / Isak COV(H) / Groß MUN(H): level",
+   "chip": "TC1 only as fallback",
+   "watch": "Last week of set 1"
+  },
+  {
+   "gw": 20,
+   "deadline": "Tue 5 Jan 18:00 UK / 19:00 NL",
+   "transfers": "Normal week",
+   "ft_used": null,
+   "ft_after": null,
+   "captain": "Rule 21",
+   "chip": "Set 2 opens (WC2 default GW31)",
+   "watch": "Rivals' chips reset"
+  }
  ],
  "options": [
-  {"label": "A", "moves": "Wirtz -> Gibbs-White + Hall -> Silva", "gain10": 5.3, "gain1": 1.7, "note": "Recommended. Gibbs-White is the sword (0 rivals); Silva is Jason-neutral but gains on Richard and Alex. Amber: BOU x3 after Anfield."},
-  {"label": "B", "moves": "Wirtz -> Gibbs-White", "gain10": 3.5, "gain1": 1.2, "note": "Keeps 3 FT; pick if Iraola rotates after the cup."},
-  {"label": "C", "moves": "A + Iwobi -> Rudoni", "gain10": 5.7, "gain1": 1.7, "note": "Third move is bench-only (+0.4); better kept for a GW17 flag."},
-  {"label": "Roll", "moves": "none", "gain10": 0, "gain1": 0, "note": "4 FT in GW17; risks hitting the 5-FT cap by GW19."}
+  {
+   "label": "A",
+   "moves": "Wirtz -> Gibbs-White + Hall -> Silva",
+   "gain10": 5.3,
+   "gain1": 1.7,
+   "sim4": 256.1,
+   "v_jason": 30.5,
+   "note": "Recommended; level with B in the simulation, uses an FT before the cap."
+  },
+  {
+   "label": "B",
+   "moves": "Wirtz -> Gibbs-White",
+   "gain10": 3.5,
+   "gain1": 1.2,
+   "sim4": 256.1,
+   "v_jason": 30.5,
+   "note": "Pick if Bournemouth rotate after Anfield (avoids BOU x3)."
+  },
+  {
+   "label": "C",
+   "moves": "Isak -> N.Jackson + Iwobi -> Gibbs-White + Hall -> Silva (Wirtz kept)",
+   "gain10": null,
+   "gain1": null,
+   "sim4": 254.7,
+   "v_jason": 29.1,
+   "note": "Budget play; -1.4 v A, and N.Jackson is Jason's player."
+  },
+  {
+   "label": "Roll",
+   "moves": "none",
+   "gain10": 0,
+   "gain1": 0,
+   "sim4": 253.3,
+   "v_jason": 27.7,
+   "note": "Hits the 5-FT cap by GW19."
+  },
+  {
+   "label": "Sword",
+   "moves": "Haaland -> Calvert-Lewin, Wirtz -> B.Fernandes, Groß -> Gibbs-White",
+   "gain10": null,
+   "gain1": null,
+   "sim4": 232.0,
+   "v_jason": 6.4,
+   "note": "Rejected: -22 expected, P(+20 on Jason) 0.37 v 0.64."
+  }
  ],
  "review": {
-  "right": ["Bench Boost GW10: 123 pts, +51 on the league mean, best chip week in the league", "Wildcard GW7: our XI now has the highest model xP in the league for GW16-19 (234 v Jason 219)", "Captaincy 198 pts: +8 on always-Haaland, +14 on Jason", "Transfers: zero hits, net +105"],
-  "wrong": ["GW1-5: four non-players (£24.7), two ten-man weeks, -30 on Jason in GW4", "GW6: Free Hit played instead of Wildcard (-10 v mean)", "GW8: plan not executed (deadline misread)", "GW12: defender captain after Thursday Europe (-8 v Tavernier)", "Fewest transfers in the league (10); transfer net 44 behind Jason"],
-  "knowable": ["Non-players in the squad", "Wrong chip clicked", "Missed deadline", "Europe rotation before a captaincy", "Same-day chips"],
-  "luck": ["BB bench 27 v 18 modelled (+9)", "Haaland 2, 2, 2 in GW9-11", "GW15 bench 29 with every XI choice within 0.4 xP", "Wirtz G+A 10 on xGI 5.6"],
+  "right": [
+   "Bench Boost GW10: 123 pts, +51 on the league mean, best chip week in the league",
+   "Wildcard GW7: our XI now has the highest model xP in the league for GW16-19 (234 v Jason 219)",
+   "Captaincy 198 pts: +8 on always-Haaland, +14 on Jason",
+   "Transfers: zero hits, net +105"
+  ],
+  "wrong": [
+   "GW1-5: four non-players (£24.7), two ten-man weeks, -30 on Jason in GW4",
+   "GW6: Free Hit played instead of Wildcard (-10 v mean)",
+   "GW8: plan not executed (deadline misread)",
+   "GW12: defender captain after Thursday Europe (-8 v Tavernier)",
+   "Fewest transfers in the league (10); transfer net 44 behind Jason"
+  ],
+  "knowable": [
+   "Non-players in the squad",
+   "Wrong chip clicked",
+   "Missed deadline",
+   "Europe rotation before a captaincy",
+   "Same-day chips"
+  ],
+  "luck": [
+   "BB bench 27 v 18 modelled (+9)",
+   "Haaland 2, 2, 2 in GW9-11",
+   "GW15 bench 29 with every XI choice within 0.4 xP",
+   "Wirtz G+A 10 on xGI 5.6"
+  ],
   "keep": "Decide with the model and write a deviation before acting (11 good/good decisions).",
   "prevent": "A plan that is not executed (GW6, 7, 8, 11): LOCKED at T-3h with a screenshot, also over Christmas."
  },
@@ -35,5 +143,18 @@
   "R.W.": "BB left (+15).",
   "Kelvin": "FH left (+10).",
   "Lawrence": "No set-1 chips left."
- }
+ },
+ "scenarios": {
+  "source": "data/plan/scenario_eval.json",
+  "note": "GW16-19, 20,000 simulated draws; rivals keep their current XI (no chips), so v-columns flatter us by their chip value (Jason ~20-25).",
+  "wildcard_test": "Current 15 scores 350.1 on GW16-25; the best possible squad 356.5 (+6.4)."
+ },
+ "isak": "7 G on 7.65 xG (on par), xGI/90 0.65, 8.0 pts per £m v 11-13 for cheaper strikers; sale is lateral (-1.7 planner, ~0 simulation). Trigger: under 60 min in two of three, benched, or Ekitiké preferred -> Isak -> N.Jackson/Calvert-Lewin + Iwobi upgrade.",
+ "triggers": [
+  "Isak trigger as above",
+  "Haaland flagged or rested: TC Tavernier GW16 if fit, else Haaland GW17",
+  "Starter out with 0 FT: -4 only if 4-GW gain > 4",
+  "Brighton rotate after Athens: start only with two predicted XIs"
+ ],
+ "headline_review": null
 }
