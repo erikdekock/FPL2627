@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FPL Decide Board</title>
-<meta name="claude:search" content="An interactive fantasy football decision board for one team: a pitch with the squad where you plan several transfers and set the line-up while expected points recalculate, a scout table with lenses, a fixture difficulty ticker, captain and chip checks, league rivals and a copyable locked team sheet. Deep purple match-day broadcast style with neon green and magenta accents.">
+<meta name="claude:search" content="An interactive fantasy football decision board for one team: a season road map to the chip deadline with a first-half review and rival chips and free transfers, a pitch with the squad where you plan several transfers and set the line-up while expected points recalculate, a scout table with lenses, a fixture difficulty ticker, captain and chip checks, league rivals and a copyable locked team sheet. Deep purple match-day broadcast style with neon green and magenta accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +122,18 @@ small{color:var(--mut);font-size:12px}
 .k0{background:var(--pu)}.k1{background:var(--pk)}.k2{background:#00b8c4}
 :root[data-theme=dark] .k0{background:var(--gr)}
 pre{background:var(--pu2);color:#fff;padding:14px;border-radius:8px;white-space:pre-wrap;font-size:14px;overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;border-top:5px solid var(--pu)}
+.wk.now{border-top-color:var(--gr)}.wk.x{border-top-color:var(--pk)}
+.wk h3{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0 0 2px}.wk .d{color:var(--mut);font-size:13px;margin-bottom:8px}
+.wk dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:3px 8px}.wk dt{color:var(--mut)}.wk dd{margin:0;font-weight:600}
+.cd{display:inline-block;background:var(--pk);color:#fff;border-radius:8px;padding:6px 12px;font:800 20px "Barlow Condensed",sans-serif}
+.dv{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr) 3em;gap:0 6px;align-items:center;font-size:13px;margin:2px 0}
+.dv .n{height:16px;display:flex;justify-content:flex-end}.dv .p{height:16px}.dv i{display:block;height:100%;border-radius:3px}
+.dv .n i{background:var(--pk)}.dv .p i{background:var(--ok)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:420px}.g2 div{border-radius:8px;padding:10px;font-size:13px;background:var(--bg)}.g2 b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif}
+.lst{margin:0;padding-left:1.1em;font-size:15px}.lst li{margin:3px 0}
+svg text{fill:var(--mut);font:12px Barlow,sans-serif}
 footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block:18px}
 @media(min-width:700px){nav{position:sticky;top:0}}
 @media(max-width:600px){.bar{grid-template-columns:5em minmax(0,1fr)}.bar>span:last-child{grid-column:1/-1}.hz>span{display:none}.seg button{min-width:30px}.tabs a{padding:10px 8px;font-size:15px}.pl .fs{display:none}.big b{font-size:26px}h2{font-size:23px}}
@@ -135,7 +147,7 @@ footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block
 </div></header>
 <nav><div class="w">
 <div class="tabs" role="tablist">
-<a href="#plan" data-t="plan">Plan</a><a href="#players" data-t="players">Players</a><a href="#fixtures" data-t="fixtures">Fixtures</a><a href="#captain" data-t="captain">Captain &amp; chip</a><a href="#rivals" data-t="rivals">Rivals</a><a href="#locked" data-t="locked">LOCKED</a>
+<a href="#plan" data-t="plan">This week</a><a href="#season" data-t="season">Road to GW19</a><a href="#players" data-t="players">Players</a><a href="#fixtures" data-t="fixtures">Fixtures</a><a href="#captain" data-t="captain">Captain &amp; chip</a><a href="#rivals" data-t="rivals">Rivals</a><a href="#locked" data-t="locked">LOCKED</a>
 </div>
 <div class="hz"><span>Horizon</span><div class="seg" id="hz"></div></div>
 </div></nav>
@@ -161,6 +173,22 @@ footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block
 </div>
 </div>
 <div class="drawer card" id="drawer" hidden></div>
+</section>
+
+<section id="s-season" hidden>
+<div id="seHead"></div>
+<div class="cal" id="cal"></div>
+<div class="grid">
+<div class="card"><h2>Transfer options from the plan</h2><div id="opts"></div></div>
+<div class="card"><h2>Projected with today's squads</h2><div id="projM"></div><div class="bars" id="proj"></div></div>
+</div>
+<h2 style="margin-top:28px" id="revH">First half: how we got here</h2>
+<div class="grid">
+<div class="card"><h3>Gap to Jason after each gameweek</h3><svg id="gapS" width="100%" height="220" role="img" aria-label="Gap to Jason per gameweek"></svg>
+<h3 style="margin-top:14px">Our points against the league mean</h3><div id="dv"></div></div>
+<div><div class="card" style="margin-bottom:14px"><h3>Decisions graded: process against outcome</h3><div id="grd"></div></div><div class="card" id="rev"></div></div>
+</div>
+<div class="card scroll" style="padding:0;margin-top:16px"><table id="logT"></table></div>
 </section>
 
 <section id="s-players" hidden>
@@ -201,6 +229,9 @@ footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block
 </section>
 
 <section id="s-rivals" hidden>
+<h2>Rivals: points, free transfers, chips and what they can still do</h2>
+<div class="card scroll" style="padding:0;margin-bottom:18px"><table id="rvT"></table></div>
+<p class="note" id="rvN" style="margin:-8px 0 18px"></p>
 <div class="grid">
 <div><h2>League</h2><div class="card" style="padding:12px 16px"><div class="bars" id="lg"></div></div></div>
 <div><h2 id="radH">Against Jason</h2><div class="card" id="radar"></div></div>
@@ -220,7 +251,7 @@ footer{background:var(--pu);color:#d9c6dc;font-size:13px}footer .w{padding-block
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1=x=>(+x).toFixed(1),sg=x=>(x>=-0.05?'+':'−')+Math.abs(x).toFixed(1),money=x=>'£'+(+x).toFixed(1);
-const ME=6756883,DEC=0.84,BANDX=1.0,TABS=['plan','players','fixtures','captain','rivals','locked'];
+const ME=6756883,DEC=0.84,BANDX=1.0,TABS=['plan','season','players','fixtures','captain','rivals','locked'];
 let D,P,G,GW,NOTES={};
 const st={H:5,mode:'tr',view:'gw',sel:null,tr:[],xi:[],bench:[],c:null,v:null,lens:'xp',pos:'ALL',sk:'h',sd:-1,cmp:[],fxs:'easy'};
 try{const s=JSON.parse(localStorage.getItem('decide-board')||'{}');if(s.H>=1&&s.H<=10)st.H=s.H;if(s.view)st.view=s.view}catch(e){}
@@ -461,6 +492,48 @@ function renderRiv(){
   <p class="note">${gap<-20?'Sword (rule 18): more than 20 behind, so differentials that he does not own earn more than shared picks.':'Shield (rule 18): within 20 or ahead, so covering his big picks limits the swing.'} His moves this week stay hidden until the deadline.</p>`;
 }
 
+
+/* season */
+let S=null;
+const dShort=d=>dlFmt(new Date(d),'Europe/London',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK · '+dlFmt(new Date(d),'Europe/Amsterdam',{hour:'2-digit',minute:'2-digit'})+' NL';
+function renderSeason(){
+  if(!S){$('#seHead').innerHTML='<div class="msg a">season.json is missing: run scripts/season_board_data.py.</div>';return}
+  const pl=S.plan||{},cal=S.calendar,last=cal.find(c=>c.gw===S.meta.set1_last),left=last?(new Date(last.deadline)-Date.now())/864e5:0;
+  $('#seHead').innerHTML=`<div class="row2" style="justify-content:space-between;align-items:flex-start"><div style="max-width:760px"><h2>${esc(pl.headline||'No plan written yet')}</h2><p class="note" style="margin:0">Plan from ${esc(pl.source||'—')} · updated ${esc(pl.updated?dlFmt(new Date(pl.updated),'Europe/Amsterdam',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—')} NL · confidence ${esc(pl.confidence||'—')}${pl.status?' · '+esc(pl.status):''}</p></div>${last?`<div><span class="cd">${left>0?Math.floor(left)+' days '+Math.round((left%1)*24)+' h':'expired'}</span><div class="note" style="margin-top:4px">until set 1 (our TC) expires, GW${S.meta.set1_last} deadline</div></div>`:''}</div>
+  ${pl.chips_return?`<p class="note">Chips back: ${esc(pl.chips_return)}</p>`:''}`;
+  const W=Object.fromEntries((pl.weeks||[]).map(w=>[w.gw,w]));
+  $('#cal').innerHTML=cal.map((c,k)=>{const w=W[c.gw]||{},gap=k?Math.round((new Date(c.deadline)-new Date(cal[k-1].deadline))/864e5):null;
+    return`<div class="wk ${c.gw===GW?'now':''} ${c.gw===S.meta.set1_last?'x':''}"><h3>GW${c.gw}</h3><div class="d">${esc(dShort(c.deadline))}${gap!==null?` · ${gap} days after GW${cal[k-1].gw}`:''}</div><dl>
+    <dt>Transfers</dt><dd>${esc(w.transfers||(c.gw>S.meta.set1_last?'set 2 opens':'—'))}</dd><dt>Captain</dt><dd>${esc(w.captain||'—')}</dd><dt>Chip</dt><dd>${esc(w.chip||'—')}</dd>${w.ft_after!=null?`<dt>FT after</dt><dd>${esc(w.ft_after)}</dd>`:''}${w.watch?`<dt>Watch</dt><dd style="font-weight:400">${esc(w.watch)}</dd>`:''}</dl></div>`}).join('');
+  const op=pl.options||[],mo=Math.max(1,...op.map(o=>+o.gain10||0));
+  $('#opts').innerHTML=op.length?`<div class="bars">${op.map(o=>`<div class="bar"><span><b>${esc(o.label)}</b></span><span class="t"><i style="width:${Math.max(0,+o.gain10||0)/mo*100}%"></i></span><span>${sg(+o.gain10||0)} over 10 GW · ${sg(+o.gain1||0)} GW${GW}</span></div><div class="note" style="margin:-2px 0 8px">${esc(o.moves)} · ${esc(o.note||'')}</div>`).join('')}</div>`:'<p class="note">No options written yet.</p>';
+  const gws=Object.keys(S.rivals[0].proj),R=S.rivals.map(r=>({...r,ps:gws.reduce((a,g)=>a+r.proj[g],0)})).map(r=>({...r,end:r.total+r.ps})).sort((a,b)=>b.end-a.end),mx=Math.max(...R.map(r=>r.end)),mn=Math.min(...R.map(r=>r.end))-20;
+  $('#projM').innerHTML=`<p class="note" style="margin:0 0 8px">Points after GW${gws[0]}-${gws.at(-1)} if every squad stays as it is: best XI + captain from the model, no transfers, no chips. Chips still in hand are listed; Jason's WC and FH must go before the GW${S.meta.set1_last} deadline.</p>`;
+  $('#proj').innerHTML=R.map(r=>`<div class="bar ${r.name==='Erik'?'hl':''}"><span>${esc(r.name)}</span><span class="t"><i style="width:${(r.end-mn)/(mx-mn)*100}%"></i></span><span>${Math.round(r.end)} <small>+${Math.round(r.ps)} · ${esc(r.chips_left.join(' ')||'no chips')}</small></span></div>`).join('');
+  // review
+  const se=S.series,lg=Object.fromEntries(S.log.map(l=>[l.gw,l]));
+  $('#revH').textContent=`First half: from P${se[0].rank} to P${se.at(-1).rank}, ${se.at(-1).gap_jason} on Jason${S.meta.live?` (GW${se.at(-1).gw} still in play: the live table differs)`:''}`;
+  const svg=$('#gapS');const draw=()=>{const w=svg.clientWidth||600,h=220,pad=30,vals=se.map(x=>x.gap_jason),lo=Math.min(0,...vals)-5,hi=Math.max(0,...vals)+5,X=k=>pad+k*(w-pad-10)/(se.length-1),Y=v=>10+(hi-v)*(h-40)/(hi-lo);
+    svg.innerHTML=`<line x1="${pad}" x2="${w-10}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/><line x1="${pad}" x2="${w-10}" y1="${Y(-20)}" y2="${Y(-20)}" stroke="#e90052" stroke-dasharray="4 4" opacity=".6"/><text x="${w-12}" y="${Y(-20)-4}" text-anchor="end">−20: sword below, shield above</text>`+
+    `<polyline fill="none" stroke="#e90052" stroke-width="3" points="${se.map((x,k)=>X(k)+','+Y(x.gap_jason)).join(' ')}"/>`+se.map((x,k)=>`<circle cx="${X(k)}" cy="${Y(x.gap_jason)}" r="4" fill="#e90052"><title>GW${x.gw}: ${x.gap_jason} on Jason, P${x.rank}</title></circle>`+(k%2===0||k===se.length-1?`<text x="${X(k)}" y="${h-6}" text-anchor="middle">${x.gw}</text>`:'')).join('')+`<text x="${X(se.length-1)}" y="${Y(se.at(-1).gap_jason)-8}" text-anchor="end">${se.at(-1).gap_jason}</text><text x="4" y="${Y(0)+4}">0</text>`;};
+  draw();if(!window._gapRO){window._gapRO=new ResizeObserver(draw);window._gapRO.observe(svg)}
+  const md=Math.max(...se.map(x=>Math.abs(x.pts-x.mean)));
+  $('#dv').innerHTML=se.map(x=>{const d=x.pts-x.mean;return`<div class="dv"><span>GW${x.gw}</span><span class="n">${d<0?`<i style="width:${-d/md*100}%"></i>`:''}</span><span class="p">${d>0?`<i style="width:${d/md*100}%"></i>`:''}</span><span>${d>=0?'+':''}${Math.round(d)}</span></div>`}).join('')+`<p class="note">League mean = average of the ten managers. Above the mean in ${se.filter(x=>x.pts>x.mean).length} of ${se.length} gameweeks.</p>`;
+  const g=Object.fromEntries(S.grades.map(x=>[x[0]+'|'+x[1],x[2]])),gv=(p,o)=>g[p+'|'+o]||0;
+  $('#grd').innerHTML=`<div class="g2"><div style="background:var(--okb)"><b>${gv('good','good')}</b>good process, good outcome: skill</div><div style="background:var(--amb)"><b>${gv('good','bad')}</b>good process, bad outcome: bad luck</div><div style="background:var(--amb)"><b>${gv('bad','good')}</b>bad process, good outcome: good luck</div><div style="background:var(--badb)"><b>${gv('bad','bad')}</b>bad process, bad outcome: our fault</div></div><p class="note">From data/decisions.csv. Also ${gv('mixed','good')+gv('mixed','bad')} mixed, ${gv('good','neutral')} neutral, ${gv('open','open')} still open (no review held for GW13-15).</p>`;
+  const rv=pl.review||{},L=(t,a)=>a&&a.length?`<h3>${t}</h3><ul class="lst">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  $('#rev').innerHTML=(rv.right||rv.wrong)?L('What went right',rv.right)+L('What went wrong',rv.wrong)+L('What we could have known',rv.knowable)+L('Luck, either way',rv.luck)+(rv.keep?`<div class="msg g"><b>Keep:</b> ${esc(rv.keep)}</div>`:'')+(rv.prevent?`<div class="msg r"><b>Prevent:</b> ${esc(rv.prevent)}</div>`:''):'<h3>The written review</h3><p class="note">The first-half review (what went right and wrong, what was knowable, what was luck) is being written in the planning chat and appears here when it lands.</p>';
+  $('#logT').innerHTML=`<thead><tr><th>GW</th><th>Pts</th><th>League mean</th><th>Jason</th><th>P</th><th>Gap J</th><th class="l">Captain</th><th>Field C pts</th><th class="l">Chip</th><th class="l">Moves</th><th class="l">Lesson</th></tr></thead><tbody>`+
+   se.map(x=>{const l=lg[x.gw]||{};return`<tr><td>${x.gw}</td><td class="${x.pts>=x.mean?'pos':'neg'}"><b>${x.pts}</b></td><td>${x.mean.toFixed(0)}</td><td>${x.jason}</td><td>${x.rank}</td><td>${x.gap_jason}</td><td class="l">${esc(l.cap||'')}</td><td>${esc(l.fcap?l.fcap+' '+l.fcap_pts:'')}</td><td class="l">${esc(l.chip||'')}</td><td class="l">${esc([l.out&&l.in?l.out+' → '+l.in:'',l.hit?'−'+l.hit:''].filter(Boolean).join(' '))}</td><td class="l" style="white-space:normal;min-width:320px;font-size:13px">${esc((l.lesson||'').slice(0,220))}${(l.lesson||'').length>220?'…':''}</td></tr>`}).join('')+'</tbody>';
+}
+function renderRvT(){
+  if(!S){$('#rvT').innerHTML='';return}
+  const me=S.rivals.find(r=>r.name==='Erik'),pl=(S.plan||{}).rivals||{};
+  $('#rvT').innerHTML=`<thead><tr><th class="l">Manager</th><th>Total</th><th>Gap</th><th>GW${GW-1}</th><th>FT (est.)</th><th class="l">Chips left</th><th>Bank</th><th>Value</th><th>Hits</th><th>Bench pts</th><th>Shares with us</th><th class="l">C last GW</th><th class="l">Flagged</th><th class="l">Note</th></tr></thead><tbody>`+
+  S.rivals.map(r=>`<tr class="${r.name==='Erik'?'on':''}"><td class="l"><b>${esc(r.name)}</b></td><td>${r.total}</td><td>${r.name==='Erik'?'':(r.total-me.total>0?'+':'')+(r.total-me.total)}</td><td>${r.last}</td><td><b>${r.ft}</b></td><td class="l">${r.chips_left.map(c=>`<span class="tg ${c==='WC'||c==='FH'?'j':'c'}">${c}</span>`).join('')||'<small>none</small>'}</td><td>${money(r.bank)}</td><td>${money(r.value)}</td><td>${r.hits?'−'+r.hits:0}</td><td>${r.bench}</td><td>${r.name==='Erik'?'':r.overlap+'/15'}</td><td class="l">${esc(r.captain||'')}</td><td class="l">${r.flagged.length?r.flagged.map(f=>`<span class="tg a">${esc(f)}</span>`).join(''):'<small>none</small>'}</td><td class="l" style="white-space:normal;min-width:220px">${esc(pl[r.name]||'')}</td></tr>`).join('')+'</tbody>';
+  $('#rvN').textContent=`Free transfers are estimated (${S.meta.ft_rule}); the API does not publish them. Chips are set 1, which expires at the GW${S.meta.set1_last} deadline. Data: ${S.meta.snapshot}.`;
+}
+
 /* locked */
 function renderLock(){
   const dl=new Date(D.meta.deadline_utc),uk=dlFmt(dl,'Europe/London',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),nl=dlFmt(dl,'Europe/Amsterdam',{hour:'2-digit',minute:'2-digit'});
@@ -476,7 +549,7 @@ Verify after deadline: picks + transfers from the API → briefs/GW${GW}.md`;
 }
 
 function render(){headline();renderPitch();renderPlan();renderDrawer();
-  const t=st.tab;if(t==='players')renderPlayers();if(t==='fixtures')renderFix();if(t==='captain')renderCap();if(t==='rivals')renderRiv();if(t==='locked')renderLock()}
+  const t=st.tab;if(t==='players')renderPlayers();if(t==='fixtures')renderFix();if(t==='captain')renderCap();if(t==='rivals'){renderRiv();renderRvT()}if(t==='season')renderSeason();if(t==='locked')renderLock()}
 function route(){const h=location.hash.slice(1);st.tab=TABS.includes(h)?h:'plan';TABS.forEach(t=>$('#s-'+t).hidden=t!==st.tab);$$('.tabs a').forEach(a=>{if(a.dataset.t===st.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});render()}
 function init(){
   P=Object.fromEntries(D.players.map(p=>[p.id,p]));G=D.meta.gws;GW=D.meta.gw;NOTES=D.notes||{};
@@ -500,5 +573,5 @@ function init(){
   st.tr=modelPlan().tr;resetXI();
   window.addEventListener('hashchange',route);route();
 }
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(e=>{$('#dl').textContent='Could not load data.json: '+e});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('season.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,se])=>{D=d;S=se;init()}).catch(e=>{$('#dl').textContent='Could not load data.json: '+e});
 }</script></body></html>
