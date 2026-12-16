@@ -7,3 +7,7 @@ gw,decision_id,signal,shown,acted_on,direction_correct,points_delta,note
 13,D3,club_stack_3,y,n,n,0,"BOU v BHA held four starters on opposite sides; 0-0; 17 pts on 19.5 xP"
 13,D3,unnamed_illness_report,y,n,y,-4.9,"pre-LOCKED check wrote Bournemouth knocks and illness without names; Tavernier benched ill, 28 min, 1 pt on 5.92 xP"
 13,D2,europe_within_3d,n,n,,,"nothing to show: no club of ours played in Europe in the three days before GW13"
+15,D2,edge_inside_band,y,n,y,+8,"edge 0.89; 21b agreed (Haaland); Haaland 6 v De Cuyper 2 as C; no conflict to resolve"
+15,D3,club_stack_3,y,n,n,0,"BHA x3 kept after UECL Thu; Groß 10, Vuskovic 4, De Cuyper 2 = 16 on 16.6 xP: no correlated loss"
+15,D3,europe_within_3d,y,n,y,-7.6,"LIV, BOU, BHA starters: Isak 2, Wirtz 3, Tavernier 2, BHA block 16 = 23 on 30.6 xP; LIV 0-0 LEE on 2.35 xG; one observation"
+15,D3,single_source_minutes,y,n,n,0,"Thursday rotation claims (De Cuyper, Tavernier, Hill rested) single-source; all started or were available in GW15; no effect on the choice"
