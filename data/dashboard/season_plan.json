@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-15T07:30:00Z",
+ "updated": "2026-12-19T07:45:00Z",
  "source": "docs/outputs/gw16/chess-plan.md (review and rivals: docs/outputs/gw16/h1-review-and-plan.md)",
- "headline": "Our 15 is at 98% of the model's best squad: GW16 Wirtz -> Gibbs-White (+ Hall -> Silva), TC Haaland, keep 2-3 FT as options for the festive run; Isak stays with a written sell trigger.",
+ "headline": "GW16 (19 Dec): Wirtz -> Gibbs-White (Wirtz is in 8 of 9 rival squads, Gibbs-White in none), TC1 Haaland v HUL (H), keep 2 FT for the three deadlines in seven days (GW17-19); Hall -> Silva dropped (Jason owns Silva, BOU x3). Isak keeps his written sell trigger.",
  "confidence": "medium",
  "chips_return": "Set 2 (WC, FH, BB, TC) opens at GW20, Tue 5 Jan 2027 18:00 UK / 19:00 NL; set 1 closes at the GW19 deadline, Fri 1 Jan 18:30 UK / 19:30 NL (FPL API chips[].start_event/stop_event, events[].deadline_time).",
  "weeks": [
   {
    "gw": 16,
    "deadline": "Sat 19 Dec 11:00 UK / 12:00 NL",
-   "transfers": "Wirtz -> Gibbs-White, Hall -> Silva (B: Wirtz -> Gibbs-White only)",
-   "ft_used": 2,
+   "transfers": "Wirtz -> Gibbs-White (B: Hall -> Silva, Jason owns Silva)",
+   "ft_used": 1,
    "ft_after": 2,
-   "captain": "Haaland HUL(H) (TC) · B Tavernier COV(H), level",
+   "captain": "Haaland HUL(H) (TC1, gate passed Sat 07:23 UTC) · VC Tavernier",
    "chip": "TC1",
-   "watch": "Cup minutes: MCI-Bradford Tue, LIV-BOU Wed; BHA at Panathinaikos Thu"
+   "watch": "BHA x3 three days after Athens; Barry ankle knock (bench 1)"
   },
   {
    "gw": 17,
    "deadline": "Sat 26 Dec 11:00 UK / 12:00 NL",
-   "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
+   "transfers": "3 FT available. Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
    "ft_used": 1,
-   "ft_after": 2,
+   "ft_after": null,
    "captain": "Haaland NEW(A)",
    "chip": "-",
    "watch": "Boxing Day: bench order; line-ups after the deadline"
@@ -30,7 +30,7 @@
    "deadline": "Tue 29 Dec 18:00 UK / 19:00 NL",
    "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
    "ft_used": 1,
-   "ft_after": 2,
+   "ft_after": null,
    "captain": "Haaland EVE(A)",
    "chip": "-",
    "watch": "3 days' rest; Jason and Richard chips"
@@ -40,7 +40,7 @@
    "deadline": "Fri 1 Jan 18:30 UK / 19:30 NL",
    "transfers": "Options in order: flagged starter, Isak trigger, Iwobi -> nailed starter before the FT cap",
    "ft_used": 2,
-   "ft_after": 1,
+   "ft_after": null,
    "captain": "Haaland TOT(H) / Isak COV(H) / Groß MUN(H): level",
    "chip": "TC1 only as fallback",
    "watch": "Last week of set 1"
