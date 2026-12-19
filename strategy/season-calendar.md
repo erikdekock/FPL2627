@@ -1,8 +1,8 @@
 # Season Calendar — FPL 2026/27
 
-Auto-generated from the FPL API on 2026-12-19 07:23 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
+Auto-generated from the FPL API on 2026-12-19 11:49 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
 
-**Next deadline — GW16: Sat 19 Dec 2026 12:00 CET** (UK: Sat 19 Dec 2026 11:00 GMT)
+**Next deadline — GW17: Sat 26 Dec 2026 12:00 CET** (UK: Sat 26 Dec 2026 11:00 GMT)
 
 Deadlines are 90 minutes before each round's first kickoff. No grace period.
 
@@ -38,8 +38,8 @@ Deadlines are 90 minutes before each round's first kickoff. No grace period.
 | 13 | Tue 01 Dec 2026 19:30 CET | Tue 01 Dec 2026 18:30 GMT | ✅ done |
 | 14 | Sat 05 Dec 2026 12:00 CET | Sat 05 Dec 2026 11:00 GMT | ✅ done |
 | 15 | Sat 12 Dec 2026 14:30 CET | Sat 12 Dec 2026 13:30 GMT | ✅ done |
-| 16 | Sat 19 Dec 2026 12:00 CET | Sat 19 Dec 2026 11:00 GMT | ▶️ current |
-| 17 | Sat 26 Dec 2026 12:00 CET | Sat 26 Dec 2026 11:00 GMT |  |
+| 16 | Sat 19 Dec 2026 12:00 CET | Sat 19 Dec 2026 11:00 GMT |  |
+| 17 | Sat 26 Dec 2026 12:00 CET | Sat 26 Dec 2026 11:00 GMT | ▶️ current |
 | 18 | Tue 29 Dec 2026 19:00 CET | Tue 29 Dec 2026 18:00 GMT |  |
 | 19 | Fri 01 Jan 2027 19:30 CET | Fri 01 Jan 2027 18:30 GMT |  |
 
