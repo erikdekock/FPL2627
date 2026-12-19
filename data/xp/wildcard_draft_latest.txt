@@ -1,25 +1,25 @@
-xp table xp_gw17-21.csv · snapshot fpl_2026-12-19T152547Z.json · horizon GW17-21 · team value £102.3
+xp table xp_gw17-21.csv · snapshot fpl_2026-12-19T193612Z.json · horizon GW17-21 · team value £102.3
 
-=== WILDCARD draft · min tag likely · cost £102.0 of £102.0 (bank £0.0) ===
+=== WILDCARD draft · min tag likely · cost £101.5 of £102.0 (bank £0.5) ===
 pos name          team £     tag      own%   gw17   gw18   gw19   gw20   gw21    dec
-GK  Tzolakis      HUL  4.7   nailed   14.6   5.00   5.22   5.07   4.81   4.86  18.23
-GK  Trafford      LEE  5.2   nailed   11.0   4.32   4.71   5.27   4.59   4.74  17.08
-DEF De Cuyper     BHA  5.7   nailed   54.2   4.96   4.63   6.35   5.50   4.26  18.71
-DEF Hill          BOU  5.9   nailed   13.0   4.70   4.84   4.98   4.07   5.62  17.49
-DEF Vuskovic      BHA  5.6   nailed   14.5   4.70   4.58   5.35   4.97   4.08  17.30
-DEF Muharemović   LEE  5.4   nailed   14.5   4.22   4.58   5.25   4.54   4.60  16.75
-DEF Ajayi         HUL  4.2   nailed   12.2   3.74   3.94   3.81   3.53   3.58  13.61
-MID Gibbs-White   NFO  8.0   nailed   15.8   5.52   4.93   5.53   5.24   4.66  18.99
-MID Ødegaard      ARS  6.7   nailed   19.3   5.33   4.83   5.86   5.14   4.63  18.87
-MID Groß          BHA  6.4   nailed   49.6   5.05   4.64   6.55   5.61   4.78  19.27
-MID Barnes        NEW  6.5   nailed   23.1   4.93   5.07   4.59   5.12   5.15  18.03
-MID Tavernier     BOU  6.9   nailed   37.8   4.74   5.72   5.75   4.64   6.32  19.50
-FWD Haaland       MCI  15.8  nailed   78.5   6.03   6.03   6.01   5.29   6.61  21.76
-FWD Barry         EVE  5.7   nailed   11.3   5.88   5.47   4.46   5.61   5.64  19.75
-FWD Isak          LIV  9.3   nailed   24.9   4.57   4.80   6.15   4.99   6.11  18.94
-GW17: XI xP 62.9 (3-5-2) · C Haaland · bench Trafford, Isak, Muharemović, Ajayi
-GW18: XI xP 62.1 (3-4-3) · C Haaland · bench Trafford, Groß, Vuskovic, Ajayi
-GW19: XI xP 69.6 (4-4-2) · C Groß · bench Tzolakis, Barnes, Barry, Ajayi
-GW20: XI xP 62.4 (3-4-3) · C Groß · bench Trafford, Tavernier, Hill, Ajayi
-GW21: XI xP 65.2 (3-4-3) · C Haaland · bench Trafford, Ødegaard, Vuskovic, Ajayi
-objective (decayed horizon xP incl. captain, bench x0.1): 240.0
+GK  Tzolakis      HUL  4.7   nailed   14.6   4.85   4.98   4.96   4.69   4.75  17.68
+GK  Trafford      LEE  5.2   nailed   11.0   4.36   4.74   5.31   4.58   4.74  17.16
+DEF De Cuyper     BHA  5.7   nailed   54.2   5.08   4.63   6.35   5.50   4.25  18.83
+DEF Vuskovic      BHA  5.6   nailed   14.5   4.75   4.55   5.35   4.94   4.08  17.31
+DEF Hill          BOU  5.9   nailed   13.0   4.72   4.92   5.06   4.12   5.71  17.71
+DEF Silva         BOU  5.2   nailed    7.4   4.71   5.10   5.24   4.10   6.00  18.11
+DEF O'Shea        IPS  3.9   nailed    2.3   3.50   3.62   2.96   4.34   3.10  12.75
+MID Gibbs-White   NFO  8.0   nailed   15.8   5.52   4.93   5.71   5.32   4.67  19.17
+MID Ødegaard      ARS  6.7   nailed   19.4   5.33   4.96   5.86   5.14   4.69  19.01
+MID Groß          BHA  6.4   nailed   49.6   5.20   4.69   6.55   5.66   4.78  19.50
+MID Barnes        NEW  6.5   nailed   23.4   4.98   5.13   4.64   5.18   5.36  18.30
+MID Tavernier     BOU  6.9   nailed   37.6   4.82   5.77   5.79   4.68   6.37  19.70
+FWD Haaland       MCI  15.8  nailed   78.6   6.47   6.46   6.56   5.66   7.11  23.42
+FWD Barry         EVE  5.7   nailed   11.4   5.88   5.48   4.47   5.61   5.71  19.81
+FWD Isak          LIV  9.3   nailed   24.7   4.89   5.06   6.57   5.26   6.44  20.10
+GW17: XI xP 64.1 (3-4-3) · C Haaland · bench Trafford, Tavernier, Silva, O'Shea
+GW18: XI xP 63.9 (3-4-3) · C Haaland · bench Trafford, Groß, Vuskovic, O'Shea
+GW19: XI xP 70.9 (4-4-2) · C Isak · bench Tzolakis, Barnes, Barry, O'Shea
+GW20: XI xP 63.0 (3-4-3) · C Groß · bench Trafford, Tavernier, Hill, Silva
+GW21: XI xP 68.3 (3-4-3) · C Haaland · bench Trafford, Gibbs-White, Vuskovic, O'Shea
+objective (decayed horizon xP incl. captain, bench x0.1): 245.4
