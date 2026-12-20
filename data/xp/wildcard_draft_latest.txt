@@ -1,25 +1,25 @@
-xp table xp_gw17-21.csv · snapshot fpl_2026-12-20T153718Z.json · horizon GW17-21 · team value £102.3
+xp table xp_gw17-21.csv · snapshot fpl_2026-12-20T184540Z.json · horizon GW17-21 · team value £102.3
 
 === WILDCARD draft · min tag likely · cost £102.0 of £102.0 (bank £0.0) ===
 pos name          team £     tag      own%   gw17   gw18   gw19   gw20   gw21    dec
-GK  Tzolakis      HUL  4.7   nailed   14.7   4.84   4.98   4.93   4.61   4.74  17.59
-GK  Verbruggen    BHA  4.9   nailed   28.1   4.49   4.41   4.79   4.58   3.90  16.23
-DEF De Cuyper     BHA  5.8   nailed   54.2   5.02   4.58   6.30   5.45   4.20  18.63
-DEF Van Hecke     TOT  5.2   nailed   20.5   4.81   4.36   3.71   4.57   4.70  16.14
-DEF Silva         BOU  5.3   nailed    7.4   4.71   5.09   5.24   4.05   6.01  18.08
-DEF Hill          BOU  5.9   nailed   13.1   4.68   4.83   4.99   4.03   5.62  17.44
-DEF Bogle         LEE  4.9   nailed   12.2   3.90   4.20   5.25   4.36   4.10  15.76
-MID Gibbs-White   NFO  8.0   nailed   15.7   5.87   5.24   6.08   5.67   4.97  20.40
-MID Ødegaard      ARS  6.7   nailed   19.6   5.35   4.96   5.95   5.14   4.69  19.10
-MID Groß          BHA  6.4   nailed   49.6   5.02   4.54   6.33   5.47   4.63  18.85
-MID Barnes        NEW  6.5   nailed   23.7   4.99   5.12   4.64   5.18   5.36  18.30
-MID Tavernier     BOU  6.9   nailed   37.3   4.82   5.79   5.79   4.70   6.47  19.78
-FWD Haaland       MCI  15.9  nailed   78.6   6.51   6.64   6.60   5.69   7.16  23.68
-FWD Barry         EVE  5.7   nailed   11.4   5.67   5.27   4.31   5.38   5.48  19.06
-FWD Isak          LIV  9.2   nailed   24.2   4.90   5.06   6.56   5.29   6.48  20.14
-GW17: XI xP 64.2 (3-4-3) · C Haaland · bench Verbruggen, Tavernier, Hill, Bogle
-GW18: XI xP 64.2 (3-4-3) · C Haaland · bench Verbruggen, Groß, Van Hecke, Bogle
-GW19: XI xP 70.6 (4-4-2) · C Haaland · bench Verbruggen, Barnes, Barry, Van Hecke
-GW20: XI xP 62.5 (3-4-3) · C Haaland · bench Verbruggen, Tavernier, Silva, Hill
-GW21: XI xP 68.8 (3-4-3) · C Haaland · bench Verbruggen, Groß, De Cuyper, Bogle
-objective (decayed horizon xP incl. captain, bench x0.1): 245.6
+GK  Tzolakis      HUL  4.7   nailed   14.7   4.84   4.98   4.92   4.61   4.73  17.58
+GK  Trafford      LEE  5.2   nailed   11.1   4.36   4.74   5.28   4.58   4.74  17.14
+DEF De Cuyper     BHA  5.8   nailed   54.4   5.21   4.74   6.51   5.65   4.37  19.31
+DEF Van Hecke     TOT  5.2   nailed   20.5   4.81   4.33   3.71   4.57   4.70  16.11
+DEF Silva         BOU  5.3   nailed    7.5   4.71   5.10   5.24   4.02   6.04  18.08
+DEF Hill          BOU  5.9   nailed   13.2   4.68   4.84   4.99   4.00   5.63  17.44
+DEF O'Shea        IPS  3.9   nailed    2.3   3.37   3.49   2.83   4.19   2.98  12.27
+MID B.Fernandes   MUN  11.7  nailed   19.7   6.12   6.54   4.81   6.27   5.30  21.36
+MID Gibbs-White   NFO  8.0   nailed   15.6   5.96   5.29   6.13   5.72   5.02  20.62
+MID Groß          BHA  6.4   nailed   49.7   5.08   4.59   6.44   5.53   4.67  19.08
+MID Tavernier     BOU  6.9   nailed   37.0   4.82   5.80   5.79   4.71   6.53  19.82
+MID Gomez         BHA  5.0   nailed    5.0   4.49   4.17   5.37   4.79   4.20  16.71
+FWD Haaland       MCI  15.9  nailed   78.7   6.51   6.64   6.60   5.69   7.24  23.72
+FWD Barry         EVE  5.7   nailed   11.3   5.67   5.27   4.31   5.38   5.48  19.06
+FWD Calvert-Lewin LEE  6.4   nailed   27.5   5.07   4.89   6.01   5.63   4.66  19.08
+GW17: XI xP 65.3 (3-4-3) · C Haaland · bench Trafford, Hill, Gomez, O'Shea
+GW18: XI xP 65.3 (3-4-3) · C Haaland · bench Trafford, Van Hecke, Gomez, O'Shea
+GW19: XI xP 69.8 (3-5-2) · C Haaland · bench Tzolakis, Barry, Van Hecke, O'Shea
+GW20: XI xP 64.3 (3-4-3) · C B.Fernandes · bench Trafford, Tavernier, Silva, Hill
+GW21: XI xP 67.2 (3-4-3) · C Haaland · bench Tzolakis, De Cuyper, Gomez, O'Shea
+objective (decayed horizon xP incl. captain, bench x0.1): 247.0
