@@ -41,3 +41,6 @@ gw,forecast,n,snapshot,mae,bias,spearman,top10_actual,top_pick,top_pick_actual
 15,model,244,fpl_2026-12-12T113116Z.json,2.392,-0.476,0.317,4.3,Haaland,6
 15,ep_next,244,fpl_2026-12-12T113116Z.json,2.606,0.046,0.275,3.5,Barnes,3
 15,form,244,fpl_2026-12-12T113116Z.json,2.753,0.193,0.18,3.5,Barnes,3
+16,model,235,fpl_2026-12-19T072331Z.json,2.183,-0.437,0.37,6.5,Haaland,13
+16,ep_next,235,fpl_2026-12-19T072331Z.json,2.349,-0.026,0.325,5.1,Wirtz,6
+16,form,235,fpl_2026-12-19T072331Z.json,2.528,0.191,0.2,4.7,Wirtz,6

@@ -14,6 +14,13 @@ SET1 = {"wildcard", "freehit", "bboost", "3xc"}
 CHIP_NL = {"wildcard": "WC", "freehit": "FH", "bboost": "BB", "3xc": "TC"}
 SHORT = {"6756883": "Erik", "41757": "Alex", "6913443": "Jason", "888210": "Thomas", "8205933": "Richard",
          "2826110": "Billy", "6376934": "Kelvin", "2107617": "Lawrence", "2171229": "Robert", "1218083": "R.W."}
+# Kept by the review chat (one entry per reviewed gameweek): was the app equal to the final team at the deadline?
+# GW11 and GW13 had no final-team block (rule 4a). Source: briefs/GWxx.md, section "Verification".
+ROUGH = {"BB": 15, "FH": 10, "WC": 15, "TC": 9}   # rough value of a chip in points, for the catch-up row only
+EXECUTION = {11: False, 12: True, 13: False, 14: True, 15: True, 16: True}
+# Kept by the review chat: Brier score of our forecast lines and the chip line (docs/audits/2026-12-gw16.md).
+BRIER = ("0.152", "15 forecasts, GW13–16")
+CHIP_LINE = ("8 days", "TC1, GW16", "green")
 
 
 def p(*a): return os.path.join(ROOT, *a)
@@ -188,18 +195,46 @@ def main():
         season.append(dict(gw=g, points=c["points"], field_avg=evs[g]["average_entry_score"],
                            league_avg=round(sum(lp) / len(lp), 1), overall_rank=c["overall_rank"]))
 
-    # ---------- indicators (D-G3); values from the Q2 audit, refreshed by the review chat
+    # ---------- indicators (strategy section 10, D-G3). Bench and captain are computed here over the last four finished
+    # gameweeks; execution, the Brier score and the chip line come from the latest review (constants at the top).
+    fin = [e["id"] for e in b["events"] if e["finished"]]
+    last4 = fin[-4:]
+    span = f"GW{last4[0]}–{last4[-1]}" if last4 else "no finished gameweek"
+    bench = {e: sum(c["points_on_bench"] for c in h.get("current", []) if c["event"] in last4) for e, h in hist.items()}
+    b_riv = [v for e, v in bench.items() if e != ME]
+    b_mean = sum(b_riv) / len(b_riv) if b_riv else 0
+    cap = {}
+    if os.path.exists(p("data/audit/captains.csv")):
+        for r in csv.DictReader(open(p("data/audit/captains.csv"), encoding="utf-8")):
+            if int(r["gw"]) in last4: cap.setdefault(str(r["entry"]), {})[int(r["gw"])] = int(r["captain_pts"])
+    c_full = {e: sum(v.values()) for e, v in cap.items() if len(v) == len(last4)}
+    if ME in c_full and len(c_full) > 1:
+        c_mean = sum(v for e, v in c_full.items() if e != ME) / (len(c_full) - 1)
+        cap_row = dict(indicator="Captain vs league", value=f"{c_full[ME]} vs avg {c_mean:.0f}", target="≥ league average",
+                       state="green" if c_full[ME] >= c_mean else ("red" if c_full[ME] < c_mean - 10 else "amber"), basis=span)
+    else:
+        cap_row = dict(indicator="Captain vs league", value="n/a", target="≥ league average", state="info", basis="run scripts/league_analysis.py first")
+    ex_keys = sorted(EXECUTION); ex4 = [EXECUTION[g] for g in ex_keys[-4:]]; ex_share = sum(ex4) / len(ex4)
+    ex_run = 0
+    for g in reversed(ex_keys):
+        if not EXECUTION[g]: break
+        ex_run += 1
+    tc_gw = next((c["event"] for c in hist[ME].get("chips", []) if c["name"] == "3xc" and c["event"] <= 19), None)
     indicators = [
-        dict(indicator="Execution: app = LOCKED", value="0 of 5 weeks", target="≥ 90%", state="red", basis="GW6–10"),
-        dict(indicator="Captain vs league", value="90 vs avg 55", target="≥ league average", state="green", basis="GW6–10"),
-        dict(indicator="Bench points (4 weeks)", value="36 vs avg 43", target="≤ league average", state="green", basis="GW6–9"),
-        dict(indicator="Forecast Brier score", value="0.218", target="≤ 0.22", state="green", basis="22 forecasts"),
-        dict(indicator="Chip rationale written ahead", value="0 of 3", target="≥ 1 day", state="red", basis="FH1, WC1, BB1"),
+        dict(indicator="Execution: app = the final team", value=f"{sum(ex4)} of {len(ex4)} weeks", target="≥ 90%",
+             state="green" if ex_share >= .9 else ("red" if ex_share < .7 else "amber"), basis=f"GW{ex_keys[-4]}–{ex_keys[-1]}; in a row now: {ex_run}"),
+        cap_row,
+        dict(indicator="Bench points (4 weeks)", value=f"{bench[ME]} vs avg {b_mean:.0f}", target="≤ league average",
+             state="green" if bench[ME] <= b_mean else "red", basis=span),
+        dict(indicator="Forecast Brier score", value=BRIER[0], target="≤ 0.22", state="green" if float(BRIER[0]) <= 0.22 else "red", basis=BRIER[1]),
+        dict(indicator="Chip rationale written ahead", value=CHIP_LINE[0], target="≥ 1 day", state=CHIP_LINE[2], basis=CHIP_LINE[1]),
         dict(indicator="Gap to leader / Alex", value=f"{me['gap_leader']} / {me['total']-alex['total']:+d}", target="trend", state="info", basis=f"after GW{cur['id']}"),
     ]
     phase = [
-        dict(criterion="TC1 played before the GW19 deadline", status="open", note="windows GW11 / GW16 / GW19 (D-S1)"),
-        dict(criterion="Execution score ≥ 90%", status="open", note="measured from GW11 (rules 4a/4b)"),
+        dict(criterion="TC1 played before the GW19 deadline", status="on track" if tc_gw else "open",
+             note=f"done: played in GW{tc_gw}" if tc_gw else "windows GW16 / GW19 (D-S1)"),
+        dict(criterion="Execution score ≥ 90%", status="on track" if sum(EXECUTION.values()) / len(EXECUTION) >= .9 else "behind",
+             note=f"since GW{ex_keys[0]}: {sum(EXECUTION.values())} of {len(EXECUTION)} weeks app = final team; in a row now: {ex_run} (rules 4a/4b)"),
         dict(criterion="At least P2 in the league at GW19", status="on track" if me["rank"] <= 2 else "behind", note=f"now P{me['rank']}"),
     ]
 
@@ -295,6 +330,8 @@ def main():
             close = bestx - r["haaland_xp"] < 0.5
             r["verdict"] = "play here (earliest window within 0.5 of the best)" if close and first else ("level with the best" if close else "weaker window")
             if close and first: first = False
+    if tc_gw:   # the chip is gone: the windows stay for reference, the verdict says so
+        for r in tc_plan: r["verdict"] = f"TC1 was played in GW{tc_gw}: nothing to decide"; r["note"] = "set 2 opens in GW20"
     # execution: LOCKED block and verification from the brief of the next / last GW
     def brief(g):
         f = p("briefs", f"GW{g:02d}.md")
@@ -302,10 +339,10 @@ def main():
     bn, bl = brief(nxt["id"]), brief(cur["id"])
     lk = re.search(r"^LOCKED GW.*$", bn, re.M)
     ver = re.search(r"Verification[^\n]*\n(.{0,400})", bl, re.S)
-    execution = [dict(item=f"GW{nxt['id']} LOCKED", state="posted" if lk else "not yet", detail=lk.group(0)[:200] if lk else f"due by {locked_by} NL on deadline day (rule 4a)"),
-                 dict(item="Screenshot check at T-3h", state="open", detail="one app screenshot, compared line by line with LOCKED"),
-                 dict(item=f"GW{cur['id']} app vs LOCKED", state="1 difference", detail="GW10: captain swapped to Barry after the screenshot, not announced (rule 4b). Weeks fully matching in a row: 0."),
-                 dict(item="Captain default (rule 21)", state="model", detail=f"highest xP in our XI: {captains[0]['name']} ({captains[0]['xp']}); deviation needs a written reason")]
+    execution = [dict(item=f"GW{nxt['id']} final team", state="posted" if lk else "not yet", detail=lk.group(0)[:200] if lk else f"due by {locked_by} NL on deadline day (rule 4a)"),
+                 dict(item="Screenshot check at T-3h", state="open", detail="one app screenshot, compared line by line with the final team"),
+                 dict(item=f"GW{ex_keys[-1]} app v the final team", state="matches" if EXECUTION[ex_keys[-1]] else "differs", detail=f"Weeks fully matching in a row: {ex_run}. Since GW{ex_keys[0]}: {sum(EXECUTION.values())} of {len(EXECUTION)} (the final team is posted three hours before the deadline and checked on a screenshot)."),
+                 dict(item="Captain default (rule 21)", state="model", detail=f"highest expected points in our XI: {captains[0]['name']} ({captains[0]['xp']}); deviation needs a written reason")]
 
     # catch-up math vs the leader
     lh = {c["event"]: c["total_points"] for c in hist[leader["entry"]]["current"]}
@@ -320,8 +357,8 @@ def main():
     gap = -me["gap_leader"]
     catchup = [dict(target="Level by the GW19 deadline (set-1 chips expire)", weeks=19 - lastg, per_week=round(gap / max(1, 19 - lastg), 1)),
                dict(target="Level by GW38", weeks=38 - lastg, per_week=round(gap / (38 - lastg), 1)),
-               dict(target=f"{leader['manager']}'s open chips (rough: BB ~15, FH ~10, WC ~15)", weeks=38 - lastg,
-                    per_week=round((gap + sum({"BB": 15, "FH": 10, "WC": 15, "TC": 9}.get(c, 0) for c in leader["chips_left"].split()) - 9) / (38 - lastg), 1))]
+               dict(target=f"{leader['manager']}'s open chips (rough: " + (", ".join(f"{c} ~{ROUGH[c]}" for c in leader["chips_left"].split() if c in ROUGH) or "none") + ")", weeks=38 - lastg,
+                    per_week=round((gap + sum(ROUGH.get(c, 0) for c in leader["chips_left"].split()) - sum(ROUGH.get(c, 0) for c in me["chips_left"].split())) / (38 - lastg), 1))]
 
     allout = dict(radar=radar, radar_sum=radar_sum, tc_plan=tc_plan, execution=execution, gaprows=gaprows, catchup=catchup, captains_league=captains_league, tc_used=tc_used, transfers_league=transfers_league, managers=managers, meta=meta, league=league, team=teamrows, captains=captains, transfers=transfers,
                   potential=potential, fixtures=fixtures, lastweek=lastweek, decisions=decisions,

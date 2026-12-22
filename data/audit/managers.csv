@@ -1,11 +1,11 @@
 manager,captain_total,haaland_weeks,weeks,vs_always_haaland,missed_vs_best,tc_gw,tc_captain,tc_extra,transfers,wc_transfers,transfer_net,hits,best_transfer,best_net,worst_transfer,worst_net
-R.W.,143,6,14,-56,182,3,Haaland,9,11,6,132,0,Calvert-Lewin,69,Cherki,-12
-Lawrence,119,4,14,-84,228,7,Haaland,13,11,19,46,0,Evanilson,35,João Pedro,-12
-Robert,201,8,14,-2,120,7,Haaland,13,17,16,78,20,Verbruggen,36,Pedro Porro,-9
-Billy,236,4,14,44,102,11,Van Hecke,6,10,10,97,0,Tzolakis,54,N.Jackson,-15
-Alex,207,7,14,8,142,3,Haaland,9,15,0,163,8,De Cuyper,55,Cherki,-5
-Kelvin,161,6,14,-38,144,3,Haaland,9,11,8,129,0,De Cuyper,42,Madueke,-1
-Erik,198,10,14,8,164,,,,10,13,105,0,João Pedro,36,Iwobi,-11
-Jason,184,7,14,-8,177,10,Gabriel,8,12,0,149,0,De Cuyper,55,Evanilson,-7
-Richard,216,11,14,26,130,,,,12,0,120,8,De Cuyper,55,Yarmoliuk,-27
-Thomas,150,8,14,-40,164,,,,12,3,-41,0,Evanilson,26,Dubravka,-43
+R.W.,151,6,16,-86,242,3,Haaland,9,13,6,177,0,Calvert-Lewin,82,Cherki,-12
+Lawrence,151,5,16,-90,238,7,Haaland,13,11,19,41,0,Evanilson,38,Isak,-17
+Robert,267,9,16,26,122,7,Haaland,13,19,16,138,20,Verbruggen,43,Pedro Porro,-9
+Billy,274,6,16,44,132,11,Van Hecke,6,13,10,139,0,Tzolakis,64,N.Jackson,-6
+Alex,247,8,16,10,150,3,Haaland,9,16,0,232,8,De Cuyper,69,Cherki,-5
+Kelvin,199,8,16,-38,174,3,Haaland,9,11,8,169,0,De Cuyper,57,Madueke,-9
+Erik,249,12,16,8,185,16,Haaland,13,12,13,115,0,João Pedro,36,Iwobi,-11
+Jason,222,9,16,-8,207,10,Gabriel,8,12,0,207,0,De Cuyper,69,Evanilson,-16
+Richard,254,13,16,26,164,,,,13,0,184,8,De Cuyper,69,Yarmoliuk,-27
+Thomas,201,10,16,-40,195,16,Haaland,13,12,3,2,0,Evanilson,29,Dubravka,-45

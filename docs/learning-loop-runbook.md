@@ -70,6 +70,8 @@ rests on a snapshot older than 24 hours.
   zero; a minutes table for the 15; open warnings, red first (a starter below likely, a captain candidate with a minutes
   doubt) then amber (captain edge inside the band, three or more starters from one club, Europe within 3 days, single-source
   claims). Show rule 21 and shadow rule 21b side by side; do not recommend against rule 21.
+  Where two options are level (closer than one expected point), write "level" and name what breaks the tie; do not present
+  one of them as the better option. Add one line with the tally of Erik's deviations from the latest audit in docs/audits/.
 - Commit "GWnn decide prep (auto)" and push.
 - Message, six lines: the deadline in NL time and the time by which the final team must stand (three hours earlier); who is
   not fit to start; the best transfer against making no transfer; the captain the model picks and who is level with him; what
@@ -80,6 +82,9 @@ Condition: the next deadline is within 9 hours and the brief has a LOCKED block 
 - Recheck flags, press conferences and predicted line-ups for the chosen XI and captain. Write
   "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item. If a starter drops below likely or the
   captain has a minutes doubt, say exactly which change the rules ask for. Commit and push.
+- If the final team or the chosen XI holds a transfer that the snapshot's picks do not show yet, run
+  `python3 scripts/learn.py prereg --plan "Out>In" ["Out>In" ...]` (Name:CLUB when a name is not unique) and put its block
+  under the check, so the model line-up, the level band, the shadow pick and the club count describe the squad that plays.
 - Message: "alles groen" or the change, the reason and the source.
 
 ## Rules

@@ -5,3 +5,6 @@ challenger,2026-12-01,"team strength from xG only, or 75% xG (champion already b
 challenger,2026-12-01,"more weight on this season against the FPL prior","XP_WEV=0.85","GW2-12: MAE 2.24","rejected for now: no gain"
 challenger,2026-12-01,"credit a quarter of finishing above xG","XP_FIN=0.25;XP_AST=0.25","GW2-12: MAE 2.24; top pick 3.64 v 5.55","rejected: worse top pick"
 challenger,2026-12-01,"start probability capped at 0.90 (nailed players started 90% in GW2-12)","XP_PSTART_CAP=0.90","GW2-12: MAE 2.17 (-0.07) but bias -0.31 and rank correlation unchanged 0.32","open: MAE gain comes from lowering all forecasts; revisit with a ranking-improving minutes model"
+challenger,2026-12-22,"home factor 1.05 (4-GW audit after GW16)","XP_HOME=1.05","GW2-16: MAE 2.23 (champion 2.23); top pick 5.40 v 5.60","rejected: no gain"
+challenger,2026-12-22,"team strength from xG only (4-GW audit after GW16)","XP_XGW=1.0","GW2-16: MAE 2.23; bias -0.18 v -0.16; top pick 5.33 v 5.60","rejected: no gain"
+challenger,2026-12-22,"start probability capped at 0.90 (4-GW audit after GW16)","XP_PSTART_CAP=0.90","GW2-16: MAE 2.17 (-0.06) but bias -0.36 v -0.16; rank correlation 0.31 unchanged; top pick 5.13 v 5.60","rejected again: the gain comes from lowering all forecasts"

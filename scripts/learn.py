@@ -2,6 +2,7 @@
 """The learning loop: pre-register before the deadline, evaluate after the gameweek, backtest rules.
 
   python3 scripts/learn.py prereg            # before LOCKED: forecast log, rule 21 vs 21b (shadow), warnings
+  python3 scripts/learn.py prereg --plan "Isak>Calvert-Lewin" "Hall:NEW>Silva:BOU"   # the same on the squad after planned transfers
   python3 scripts/learn.py eval [--gw N]     # after scores are final: per-decision outcome, model error, scoreboard
   python3 scripts/learn.py captain-backtest  # rule 21 vs 21b on every finished GW we have a pre-deadline xP file for
 
@@ -105,6 +106,18 @@ def prereg(a):
             for t in (f["team_h"], f["team_a"]): kick.setdefault(T[t], f["kickoff_time"])
     eur = europe_clubs(kick)
     squad = [p["element"] for p in s["picks"]["picks"]]
+    planned = []
+    for mv in getattr(a, "plan", None) or []:      # display-only: describe the squad after transfers that are planned or just made
+        o, i = [x.strip() for x in mv.split(">")]
+        def find(q, pool):
+            nm, _, tm = q.partition(":")
+            hit = [k for k in pool if k in X and X[k]["name"] == nm and (not tm or X[k]["team"] == tm.upper())]
+            if not hit: raise SystemExit(f"--plan {mv}: '{q}' not found (the player sold must be in our squad, the player bought in the xP file and not in the squad)")
+            if len(hit) > 1: raise SystemExit(f"--plan {mv}: '{q}' matches {len(hit)} players; write Name:CLUB (" + ", ".join(f"{X[k]['name']}:{X[k]['team']}" for k in hit[:6]) + ")")
+            return hit[0]
+        oid = find(o, squad); iid = find(i, [k for k in X if k not in squad])
+        if X[oid]["pos"] != X[iid]["pos"]: raise SystemExit(f"--plan {mv}: {X[oid]['pos']} out, {X[iid]['pos']} in")
+        squad[squad.index(oid)] = iid; planned.append(f"{X[oid]['name']} -> {X[iid]['name']}")
     # forecast log: our 15 + rivals' players + top 100 by xP
     keep = set(squad) | {p["element"] for r in s["rivals"].values() for p in r["picks"]["picks"]}
     keep |= set(sorted(xp, key=lambda i: -xp[i])[:100])
@@ -137,7 +150,7 @@ def prereg(a):
     c21 = rule21(xi, xp); c21b, why, band = rule21b(xi, xp, pos, team, pen, eur, jc)   # haul chance is display-only: it does not separate top candidates (docs/audits/calibration.md)
     clubs = Counter(team[i] for i in xi)
     n = lambda i: X[i]["name"]
-    L = [f"### Pre-registration (auto) GW{gw} · model {MODEL_VERSION} · {xf} · snapshot {stamp(snaps()[-1])}Z",
+    L = [f"### Pre-registration (auto) GW{gw} · model {MODEL_VERSION} · {xf} · snapshot {stamp(snaps()[-1])}Z" + (f" · squad after planned transfers: {', '.join(planned)}" if planned else ""),
          f"- Model XI ({form}, {tot:.1f} xP, minutes gate applied): " + ", ".join(f"{n(i)} {xp[i]:.2f}" for i in xi),
          "- Out of the gate: " + (", ".join(f"{n(i)} ({E[i]['status']}/{X[i]['tag']}: {E[i]['news'] or 'no news'})" for i in squad if i not in ok) or "nobody"),
          f"- Captain rule 21 (highest xP): **{n(c21)}** {xp[c21]:.2f}",
@@ -371,5 +384,6 @@ def calibration(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("prereg"); e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest"); sub.add_parser("calibration")
+    pr = sub.add_parser("prereg"); pr.add_argument("--plan", nargs="*", default=[], help='planned transfers, each "Out>In" (web names; Name:CLUB when a name is not unique); applied to the squad before the model XI, the captain rules and the warnings')
+    e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest"); sub.add_parser("calibration")
     a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest, "calibration": calibration}[a.cmd](a)

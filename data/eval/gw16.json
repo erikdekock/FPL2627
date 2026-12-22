@@ -1,0 +1,369 @@
+{
+ "gw": 16,
+ "snapshot": "fpl_2026-12-22T170057Z.json",
+ "xp_file": "xp_gw16-25.csv",
+ "model_version": "xp-1.0",
+ "points": 101,
+ "average": 68,
+ "league_mean": 83,
+ "gw_rank": 470428,
+ "overall_rank": 324555,
+ "bench_points": 7,
+ "xi_raw": 75,
+ "xi_best_possible": 76,
+ "xi_left": 1,
+ "captain": "Haaland",
+ "captain_pts": 13,
+ "vice": "Tavernier",
+ "vice_pts": 3,
+ "best_captain_in_xi": "De Cuyper",
+ "best_captain_pts": 14,
+ "captain_loss_vs_best": 1,
+ "leader_captain": "Haaland",
+ "leader_captain_pts": 13,
+ "captain_vs_leader": 0,
+ "field_captain": "Haaland",
+ "field_captain_pts": 13,
+ "shadow_captain": {
+  "rule21": "Haaland",
+  "rule21_pts": 13,
+  "rule21b": "Gibbs-White",
+  "rule21b_pts": 2,
+  "why": "band of 8; decided by: no club stack, no Europe within 3 days > first penalty taker > not the leader's captain"
+ },
+ "transfers": [
+  [
+   "Wirtz",
+   6,
+   "Gibbs-White",
+   2
+  ],
+  [
+   "Hall",
+   7,
+   "Silva",
+   10
+  ]
+ ],
+ "hit": 0,
+ "mae_model_own15": 2.95,
+ "mae_ep_own15": 3.49,
+ "mae_model_top": 2.81,
+ "mae_ep_top": 2.77,
+ "bias_model_top": -0.16,
+ "n_top": 93,
+ "by_position": {
+  "GK": [
+   2.57,
+   1.55,
+   14
+  ],
+  "DEF": [
+   2.37,
+   -0.31,
+   32
+  ],
+  "MID": [
+   3.03,
+   -0.41,
+   37
+  ],
+  "FWD": [
+   3.76,
+   -1.12,
+   10
+  ]
+ },
+ "club_bias_top3_over": [
+  [
+   1.89,
+   "BRE"
+  ],
+  [
+   1.58,
+   "ARS"
+  ],
+  [
+   1.53,
+   "LIV"
+  ]
+ ],
+ "club_bias_top3_under": [
+  [
+   -1.46,
+   "MCI"
+  ],
+  [
+   -1.9,
+   "LEE"
+  ],
+  [
+   -3.22,
+   "BHA"
+  ]
+ ],
+ "players": [
+  {
+   "name": "Trafford",
+   "team": "LEE",
+   "pos": "GK",
+   "role": "XI",
+   "xp": 5.42,
+   "ep_next": 4.6,
+   "pts": 6,
+   "miss": 0.58
+  },
+  {
+   "name": "Vuskovic",
+   "team": "BHA",
+   "pos": "DEF",
+   "role": "XI",
+   "xp": 5.57,
+   "ep_next": 3.8,
+   "pts": 6,
+   "miss": 0.43
+  },
+  {
+   "name": "De Cuyper",
+   "team": "BHA",
+   "pos": "DEF",
+   "role": "XI",
+   "xp": 6.36,
+   "ep_next": 3.2,
+   "pts": 14,
+   "miss": 7.64
+  },
+  {
+   "name": "Silva",
+   "team": "BOU",
+   "pos": "DEF",
+   "role": "XI",
+   "xp": 5.82,
+   "ep_next": 4.8,
+   "pts": 10,
+   "miss": 4.18
+  },
+  {
+   "name": "Hill",
+   "team": "BOU",
+   "pos": "DEF",
+   "role": "XI",
+   "xp": 6.02,
+   "ep_next": 7.0,
+   "pts": 5,
+   "miss": -1.02
+  },
+  {
+   "name": "Muharemović",
+   "team": "LEE",
+   "pos": "DEF",
+   "role": "XI",
+   "xp": 5.43,
+   "ep_next": 4.6,
+   "pts": 6,
+   "miss": 0.57
+  },
+  {
+   "name": "Groß",
+   "team": "BHA",
+   "pos": "MID",
+   "role": "XI",
+   "xp": 6.22,
+   "ep_next": 4.4,
+   "pts": 8,
+   "miss": 1.78
+  },
+  {
+   "name": "Tavernier",
+   "team": "BOU",
+   "pos": "MID",
+   "role": "V",
+   "xp": 6.39,
+   "ep_next": 4.6,
+   "pts": 3,
+   "miss": -3.39
+  },
+  {
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "pos": "MID",
+   "role": "XI",
+   "xp": 5.63,
+   "ep_next": 5.6,
+   "pts": 2,
+   "miss": -3.63
+  },
+  {
+   "name": "Ødegaard",
+   "team": "ARS",
+   "pos": "MID",
+   "role": "XI",
+   "xp": 6.15,
+   "ep_next": 5.0,
+   "pts": 2,
+   "miss": -4.15
+  },
+  {
+   "name": "Haaland",
+   "team": "MCI",
+   "pos": "FWD",
+   "role": "C",
+   "xp": 6.59,
+   "ep_next": 6.2,
+   "pts": 13,
+   "miss": 6.41
+  },
+  {
+   "name": "Tzolakis",
+   "team": "HUL",
+   "pos": "GK",
+   "role": "bench",
+   "xp": 4.33,
+   "ep_next": 7.0,
+   "pts": 0,
+   "miss": -4.33
+  },
+  {
+   "name": "Barry",
+   "team": "EVE",
+   "pos": "FWD",
+   "role": "bench",
+   "xp": 4.9,
+   "ep_next": 3.8,
+   "pts": 2,
+   "miss": -2.9
+  },
+  {
+   "name": "Isak",
+   "team": "LIV",
+   "pos": "FWD",
+   "role": "bench",
+   "xp": 4.87,
+   "ep_next": 2.6,
+   "pts": 2,
+   "miss": -2.87
+  },
+  {
+   "name": "Iwobi",
+   "team": "FUL",
+   "pos": "MID",
+   "role": "bench",
+   "xp": 3.33,
+   "ep_next": 1.6,
+   "pts": 3,
+   "miss": -0.33
+  }
+ ],
+ "rivals": [
+  {
+   "id": "6913443",
+   "pts": 84,
+   "total": 1032,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 0,
+   "hit": 0,
+   "bench": 10
+  },
+  {
+   "id": "6756883",
+   "pts": 101,
+   "total": 1021,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": "3xc",
+   "transfers": 2,
+   "hit": 0,
+   "bench": 7
+  },
+  {
+   "id": "8205933",
+   "pts": 90,
+   "total": 1002,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 0,
+   "hit": 0,
+   "bench": 14
+  },
+  {
+   "id": "41757",
+   "pts": 94,
+   "total": 997,
+   "captain": "De Cuyper",
+   "captain_pts": 14,
+   "chip": null,
+   "transfers": 1,
+   "hit": 0,
+   "bench": 27
+  },
+  {
+   "id": "2826110",
+   "pts": 81,
+   "total": 972,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 1,
+   "hit": 0,
+   "bench": 4
+  },
+  {
+   "id": "6376934",
+   "pts": 84,
+   "total": 967,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 0,
+   "hit": 0,
+   "bench": 13
+  },
+  {
+   "id": "888210",
+   "pts": 91,
+   "total": 944,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": "3xc",
+   "transfers": 0,
+   "hit": 0,
+   "bench": 4
+  },
+  {
+   "id": "2171229",
+   "pts": 85,
+   "total": 922,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 1,
+   "hit": 0,
+   "bench": 22
+  },
+  {
+   "id": "1218083",
+   "pts": 59,
+   "total": 891,
+   "captain": "Kluivert",
+   "captain_pts": 2,
+   "chip": null,
+   "transfers": 1,
+   "hit": 0,
+   "bench": 7
+  },
+  {
+   "id": "2107617",
+   "pts": 61,
+   "total": 857,
+   "captain": "Haaland",
+   "captain_pts": 13,
+   "chip": null,
+   "transfers": 0,
+   "hit": 0,
+   "bench": 8
+  }
+ ]
+}
