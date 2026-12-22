@@ -1,20 +1,36 @@
 # Runbook for the scheduled task "FPL learning loop"
 
-The task runs twice a day and does whichever step is due. It never changes the team: transfers, captain, XI and chips are
-Erik's. Messages to Erik are in Dutch, short and in plain language (see Rules); every file is in English. Work silently and
-ask no questions.
+The task runs three times a day (06:47, 12:47 and 18:47 Dutch time) and does whichever step is due. It never changes the
+team: transfers, captain, XI and chips are Erik's. Messages to Erik are in Dutch, short and in plain language (see Rules);
+every file is in English. Work silently and ask no questions.
 If no step is due, end without a message.
+The evening run was added on 22 Dec 2026. The FPL closes a round in the afternoon of the day after its last match, so the
+evening run is the one that finds the round closed and evaluates it the same day; it also verifies an afternoon deadline on
+the day itself. The two older runs are unchanged.
 
 ## Setup
-1. Read CLAUDE.md, strategy/learning-loop.md, strategy/rules.md and the newest briefs/GWxx.md.
-2. State of the game: the newest file in data/snapshots/ (bootstrap events: is_current, is_next, deadline_time, finished,
-   data_checked). If it is older than 12 hours, dispatch a fresh one
-   (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/snapshot.yml/dispatches -f ref=main`), wait a few minutes, git pull.
-   The FPL API can also be read by web fetch (https://fantasy.premierleague.com/api/bootstrap-static/); the shell cannot reach it.
-3. `pip install "pulp<4" highspy numpy --break-system-packages` when a script needs it.
+1. State of the game: `python3 scripts/learn.py due`. It reads the newest file in data/snapshots/ (bootstrap events:
+   deadline_time, finished, data_checked; the fixtures of the round), the briefs and the clock, and prints which steps are
+   due and whether a fresh snapshot is needed. It writes nothing and needs no extra package.
+   - "Fresh snapshot needed: YES": dispatch one
+     (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/snapshot.yml/dispatches -f ref=main`), wait a few minutes,
+     git pull and run it again. It asks for one when the newest is older than 12 hours, when it was taken before a deadline
+     that has passed since, and when a round has been played but still shows as open after 16:30 UTC on the day after its
+     last match (the daily 10:00 UTC snapshot never shows a round closed on that day).
+   - One dispatch per run. If no new snapshot arrives (the FPL API fails for 30 to 40 minutes after a deadline), steps A and
+     B wait for the next run; steps C and D run on the snapshot at hand and say in the brief how old it is.
+   - "Due now: nothing": end here, without a message.
+   - The conditions written under each step decide. If the output and a condition disagree, follow the condition and say so
+     in the commit message.
+2. When a step is due, read CLAUDE.md, strategy/learning-loop.md, strategy/rules.md and the newest briefs/GWxx.md first.
+3. The FPL API can also be read by web fetch (https://fantasy.premierleague.com/api/bootstrap-static/); the shell cannot
+   reach it.
+4. `pip install "pulp<4" highspy numpy --break-system-packages` when a script needs it.
 
 ## Step A — evaluation
 Condition: the most recent gameweek is finished and data_checked, and docs/outputs/gwNN/eval.md does not exist for it.
+The FPL sets those two flags in the afternoon of the day after the round's last match (GW5-16: still open in every snapshot
+up to 14:53 UTC, closed in every one from 16:22 UTC), so this step normally falls to the 18:47 run of that day.
 - `python3 scripts/season_audit.py extract ; python3 scripts/learn.py eval ; python3 scripts/backtest_xp.py`
 - For each open decision row of that gameweek in data/decisions.csv write a proposed outcome (points of A against the named B)
   into outcome, pts_a, pts_b and delta. Leave process_grade empty for the review chat.
@@ -48,8 +64,11 @@ Condition: the deadline of the current gameweek has passed and its brief has no 
 - Commit and push. Message only on a difference or a missing LOCKED block.
 
 ## Step C — decide prep
-Condition: the next deadline is within 60 hours and briefs/GWnn.md has no "### Pre-registration (auto)" block, or that block
-rests on a snapshot older than 24 hours.
+Condition: the next deadline is between 60 and 3 hours away (the final team is due three hours before it, so a later prep
+comes too late), and briefs/GWnn.md has no "### Pre-registration (auto)" block, or its newest block rests on a snapshot that is
+(a) older than 23 hours (a day, less the minutes a run takes); or (b) taken before the FPL closed the previous round, while the
+newest snapshot shows that round closed (the block was built on provisional numbers: redo it on the final ones); or (c) older
+than 11 hours when the deadline is within 9 hours (the last prep, on deadline day).
 - `python3 scripts/xp_model.py --horizon 10 ; python3 scripts/one_transfer.py --xp <new file> --show 15 ; python3 scripts/learn.py prereg`
 - Team news for our 15 from two independent sources (Fantasy Football Scout team news, Fantasy Football Pundit or RotoWire
   predicted line-ups) plus the API flags. A minutes claim needs two sources or an official flag.
@@ -78,7 +97,8 @@ rests on a snapshot older than 24 hours.
   the leader and the closest rivals did this week (transfers, chips); "open de chat 'GWnn'".
 
 ## Step D — pre-LOCKED check
-Condition: the next deadline is within 9 hours and the brief has a LOCKED block or a chosen XI.
+Condition: the next deadline is between 9 hours and 1 hour away and the brief has a LOCKED block or a chosen XI. Inside the
+last hour a finding comes too late to act on: skip the step and write nothing.
 - Recheck flags, press conferences and predicted line-ups for the chosen XI and captain. Write
   "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item. If a starter drops below likely or the
   captain has a minutes doubt, say exactly which change the rules ask for. Commit and push.

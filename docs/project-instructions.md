@@ -49,7 +49,7 @@ LEARNING LOOP (strategy/learning-loop.md, scripts/learn.py):
   audit or a Strategy review. Display-only warnings may be added at any time.
 - Erik's weekly load: the decide screen, the LOCKED check and a five-line review. Everything else Claude logs and commits.
 
-SCHEDULED TASK: "FPL learning loop" runs twice a day and does whichever step is due (decide prep, pre-LOCKED check,
+SCHEDULED TASK: "FPL learning loop" runs three times a day (06:47, 12:47 and 18:47 NL) and does whichever step is due (decide prep, pre-LOCKED check,
 verification, post-gameweek evaluation with a board audit, 4-GW audit). Its output is in briefs/GWxx.md and
 docs/outputs/gwNN/. It never changes the team. Check in every review that it is still enabled.
 

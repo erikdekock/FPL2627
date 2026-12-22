@@ -5,6 +5,7 @@
   python3 scripts/learn.py prereg --plan "Isak>Calvert-Lewin" "Hall:NEW>Silva:BOU"   # the same on the squad after planned transfers
   python3 scripts/learn.py eval [--gw N]     # after scores are final: per-decision outcome, model error, scoreboard
   python3 scripts/learn.py captain-backtest  # rule 21 vs 21b on every finished GW we have a pre-deadline xP file for
+  python3 scripts/learn.py due               # for the scheduled task: which step is due now, and is a fresh snapshot needed (reads only)
 
 Definitions and thresholds: strategy/learning-loop.md. Nothing here changes a decision by itself:
 21b is a shadow rule until the thresholds are met. Inputs are the daily snapshots and data/xp files only.
@@ -12,6 +13,7 @@ Definitions and thresholds: strategy/learning-loop.md. Nothing here changes a de
 import argparse, csv, glob, json, os, re, sys, statistics as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 MODEL_VERSION = "xp-1.0"      # bump in data/model_versions.csv when xp_model.py changes a computed number
@@ -382,8 +384,127 @@ def calibration(a):
     os.makedirs(P("docs/audits"), exist_ok=True); open(P("docs/audits/calibration.md"), "w").write("\n".join(M) + "\n"); print("\n".join(M))
 
 
+# --- the scheduled task: which step is due (docs/learning-loop-runbook.md) --------------------------------
+CLOSE_FROM = (16, 30)   # UTC on the day after a round's last kickoff. GW5-16: open in every snapshot up to 14:53, closed in every one from 16:22
+MAX_AGE_H = 12          # a snapshot older than this is refreshed before a step runs
+API_DOWN_MIN = 45       # the FPL API fails for 30 to 40 minutes after a deadline (GW16)
+PREP_H = 60             # step C starts this many hours before a deadline
+STALE_H = 23            # ... and is redone when its block rests on a snapshot older than a day, less the minutes a run takes
+PREP_MIN_H = 3          # ... and stops here: the final team is due three hours before the deadline
+DAY_OF_H = 11           # on deadline day (inside CHECK_H) a block older than this is redone once more
+CHECK_H, TOO_LATE_H = 9, 1   # step D runs between nine hours and one hour before a deadline
+
+
+def _utc(t):
+    return datetime.strptime(t[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+
+def _snap_time(f):
+    return datetime.strptime(stamp(f), "%Y-%m-%dT%H%M%S").replace(tzinfo=timezone.utc)
+
+def _brief(gw):
+    f = P(f"briefs/GW{gw:02d}.md")
+    return open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+
+def due(a):
+    """What the scheduled task has to do now. Reads the newest snapshot, the briefs and the clock; writes nothing."""
+    now = _utc(a.now) if a.now else datetime.now(timezone.utc)
+    fs = snaps(); f = a.snapshot or (fs[-1] if fs else None)
+    if not f:
+        print("No snapshot in data/snapshots. Fresh snapshot needed: YES. Dispatch one, git pull, run this again."); return
+    s = load(f); taken = _snap_time(f); age = (now - taken).total_seconds() / 3600
+    fmt = lambda t: t.strftime("%a %d %b %H:%M UTC")
+    ev = sorted(s["bootstrap"]["events"], key=lambda e: e["id"])
+    past = [e for e in ev if _utc(e["deadline_time"]) <= now]
+    last = past[-1] if past else None
+    nxt = next((e for e in ev if _utc(e["deadline_time"]) > now), None)
+    out = [f"Scheduled task, what is due · now {fmt(now)} · newest snapshot {os.path.basename(f)} ({age:.1f} hours old)"]
+    fresh, steps, lines = [], [], []
+    if age > MAX_AGE_H: fresh.append(f"it is older than {MAX_AGE_H} hours")
+
+    # the round whose deadline passed most recently: in play, played or closed
+    closed = False
+    if last:
+        n = last["id"]; dl = _utc(last["deadline_time"])
+        fx = [x for x in s["fixtures"] if x["event"] == n and x["kickoff_time"]]
+        kick = max(_utc(x["kickoff_time"]) for x in fx) if fx else None
+        played = bool(fx) and all(x["finished_provisional"] for x in fx)
+        closed = bool(last["finished"] and last["data_checked"])
+        expect = kick.replace(hour=CLOSE_FROM[0], minute=CLOSE_FROM[1], second=0) + timedelta(days=1) if kick else None
+        evaluated = os.path.exists(P(f"docs/outputs/gw{n:02d}/eval.md"))
+        verified = bool(re.search(r"^## Verification", _brief(n), re.M))
+        out.append(f"Last deadline: GW{n}, {fmt(dl)} · last kickoff {fmt(kick) if kick else 'unknown'} · all matches played: {'yes' if played else 'no'}"
+                   f" · closed by the FPL (finished and data_checked): {'yes' if closed else 'no'}")
+        if not closed and not evaluated and expect and now >= expect and age > 1:
+            fresh.append(f"GW{n} has been played and the FPL closes a round in the afternoon after its last match, but this snapshot still shows it open")
+        too_soon = taken < dl and now < dl + timedelta(minutes=API_DOWN_MIN)
+        if taken < dl and not verified and not too_soon: fresh.append(f"it was taken before the GW{n} deadline")
+
+    # A: evaluation of the newest closed round
+    fin = [e["id"] for e in ev if e["finished"] and e["data_checked"]]
+    g = fin[-1] if fin else None
+    if g and not os.path.exists(P(f"docs/outputs/gw{g:02d}/eval.md")):
+        steps.append("A"); lines.append(f"A evaluation: DUE for GW{g} (closed by the FPL, no docs/outputs/gw{g:02d}/eval.md)")
+    elif last and not closed and kick and now > kick + timedelta(hours=3):
+        lines.append(f"A evaluation: not due. GW{n} is played but this snapshot shows it open; the FPL closes a round from about {fmt(expect)}")
+    elif last and not closed:
+        lines.append(f"A evaluation: not due. GW{n} is in play" + (f" (last kickoff {fmt(kick)})" if kick else ""))
+    else:
+        lines.append("A evaluation: not due" + (f" (docs/outputs/gw{g:02d}/eval.md exists)" if g else " (no closed gameweek)"))
+
+    # B: verification of the team that played against the final team in the brief
+    if last and not verified and too_soon:
+        lines.append(f"B verification: not yet. The FPL API fails for about {API_DOWN_MIN} minutes after a deadline; the next run verifies GW{n}")
+    elif last and not verified:
+        steps.append("B"); lines.append(f"B verification: DUE for GW{n} (deadline passed, briefs/GW{n:02d}.md has no verification section)")
+    else:
+        lines.append("B verification: not due" + (f" (briefs/GW{n:02d}.md has a verification section)" if last else ""))
+
+    # C and D: the next deadline
+    if nxt:
+        m = nxt["id"]; dln = _utc(nxt["deadline_time"]); hrs = (dln - now).total_seconds() / 3600; bn = _brief(m)
+        out.append(f"Next deadline: GW{m}, {fmt(dln)} · in {hrs:.1f} hours")
+        blocks = re.findall(r"^### Pre-registration \(auto\).*?snapshot (\d{4}-\d\d-\d\dT\d{6})Z", bn, re.M)
+        if hrs > PREP_H:
+            lines.append(f"C decide prep: not due (starts {PREP_H} hours before the deadline: {fmt(dln - timedelta(hours=PREP_H))})")
+        elif hrs < PREP_MIN_H:
+            lines.append(f"C decide prep: not due (the deadline is {hrs:.1f} hours away and the final team is due {PREP_MIN_H} hours before it: a new prep comes too late)")
+        elif not blocks:
+            steps.append("C"); lines.append(f"C decide prep: DUE for GW{m} (briefs/GW{m:02d}.md has no pre-registration block)")
+        else:
+            blk = max(blocks); bage = (now - datetime.strptime(blk, "%Y-%m-%dT%H%M%S").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+            bf = P(f"data/snapshots/fpl_{blk}Z.json"); before_close = False
+            if last and closed and os.path.exists(bf):
+                be = next((e for e in load(bf)["bootstrap"]["events"] if e["id"] == last["id"]), None)
+                before_close = bool(be) and not (be["finished"] and be["data_checked"])
+            if bage > STALE_H:
+                steps.append("C"); lines.append(f"C decide prep: DUE for GW{m} (its pre-registration block rests on a snapshot {bage:.0f} hours old)")
+            elif before_close:
+                steps.append("C"); lines.append(f"C decide prep: DUE for GW{m} (its pre-registration block rests on a snapshot taken before the FPL closed GW{last['id']}: redo it on the final numbers)")
+            elif hrs <= CHECK_H and bage > DAY_OF_H:
+                steps.append("C"); lines.append(f"C decide prep: DUE for GW{m} (deadline day, and its pre-registration block rests on a snapshot {bage:.0f} hours old)")
+            else:
+                lines.append(f"C decide prep: not due (the pre-registration block rests on a snapshot {bage:.0f} hours old)")
+        if hrs > CHECK_H:
+            lines.append(f"D pre-LOCKED check: not due (starts {CHECK_H} hours before the deadline: {fmt(dln - timedelta(hours=CHECK_H))})")
+        elif hrs < TOO_LATE_H:
+            lines.append(f"D pre-LOCKED check: not due (the deadline is {hrs * 60:.0f} minutes away, too late to act on a check)")
+        elif re.search(r"^LOCKED GW", bn, re.M):
+            steps.append("D"); lines.append(f"D pre-LOCKED check: DUE for GW{m} (briefs/GW{m:02d}.md has a LOCKED block)")
+        else:
+            steps.append("D?"); lines.append(f"D pre-LOCKED check: only if briefs/GW{m:02d}.md names a chosen XI (it has no line that starts with 'LOCKED GW'); read it")
+    else:
+        out.append("Next deadline: none in this snapshot (the season is over)")
+        lines += ["C decide prep: not due", "D pre-LOCKED check: not due"]
+
+    out.append("Fresh snapshot needed: " + ("YES, because " + "; ".join(fresh) + ". Dispatch one, git pull, run this again: the lines below come from the old snapshot." if fresh else "no"))
+    out += lines
+    out.append("Due now: " + (", ".join(steps) if steps else "nothing") + (" (on the old snapshot; decide after the fresh one)" if fresh else "" if steps else ". End without a message."))
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("prereg"); pr.add_argument("--plan", nargs="*", default=[], help='planned transfers, each "Out>In" (web names; Name:CLUB when a name is not unique); applied to the squad before the model XI, the captain rules and the warnings')
     e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest"); sub.add_parser("calibration")
-    a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest, "calibration": calibration}[a.cmd](a)
+    d = sub.add_parser("due"); d.add_argument("--now", help="UTC time to test with, 2026-12-28T17:47:00Z; default: the clock"); d.add_argument("--snapshot", help="snapshot file to test with; default: the newest")
+    a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest, "calibration": calibration, "due": due}[a.cmd](a)
