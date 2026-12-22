@@ -1,7 +1,8 @@
 # Runbook for the scheduled task "FPL learning loop"
 
 The task runs twice a day and does whichever step is due. It never changes the team: transfers, captain, XI and chips are
-Erik's. Messages to Erik are in Dutch and short; every file is in English. Work silently and ask no questions.
+Erik's. Messages to Erik are in Dutch, short and in plain language (see Rules); every file is in English. Work silently and
+ask no questions.
 If no step is due, end without a message.
 
 ## Setup
@@ -24,6 +25,9 @@ Condition: the most recent gameweek is finished and data_checked, and docs/outpu
   whether they were answered and whether they pointed the right way: append to data/signals_log.csv; (3) any number that was
   wrong or inconsistent between the brief, the board and data/forecasts; (4) at most one proposal, with its evidence count,
   appended to strategy/lessons.md as a proposal.
+- Research pack for the next gameweek (read-only tables for the review and for a research round, `strategy/research-method.md`):
+  `python3 scripts/research.py all --out docs/outputs/gw<next>/research-pack.md`. If its last table ("Our season per
+  gameweek") shows a finished gameweek without a log entry, say in the message that this review is still owed.
 - Never change strategy/rules.md, a model parameter or the strategy files in this task.
 - If the gameweek number is divisible by 4, also run the audit: `python3 scripts/learn.py calibration`;
   `python3 scripts/learn.py captain-backtest`; the challengers
@@ -33,7 +37,8 @@ Condition: the most recent gameweek is finished and data_checked, and docs/outpu
   Erik's deviations won and lost, and each open proposal against the thresholds with "meets" or "not yet (n = ...)".
 - Commit "GWnn eval (auto)" and push.
 - Message, five lines: points against the average and against Jason; best and worst decision with the alternative; one signal
-  that worked and one that failed; rule 21 against 21b this week and running; "open de chat 'GWnn review'".
+  that worked and one that failed; the model's captain against the second method's captain (rule 21 against shadow rule 21b),
+  this week and so far, in words; "open de chat 'GWnn review'".
 
 ## Step B — verification
 Condition: the deadline of the current gameweek has passed and its brief has no "## Verification (auto" section.
@@ -50,6 +55,14 @@ rests on a snapshot older than 24 hours.
   predicted line-ups) plus the API flags. A minutes claim needs two sources or an official flag.
 - Add every European fixture of a club in our 15 in the last or next 4 days to data/europe_calendar.csv
   (club short name, competition, date, opponent, venue, source) and rerun prereg.
+- Rivals and research pack: dispatch the history workflow
+  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), wait a few minutes, git pull,
+  then `python3 scripts/research.py all --xp <new file> --out docs/outputs/gwNN/research-pack.md` (read-only). From its league
+  table write "### Rivals this week (auto)" into the brief: for the leader and every manager within 30 points of us the
+  transfers made for this gameweek, a chip played if the data shows one, the chips left with what each is worth on the model,
+  and the free transfers saved. One sentence on what it means for protecting against or attacking the leader (rule 18).
+- If the brief has a "## Research" section: check each of its open points and selling conditions against the new data and
+  write one line per item under "### Research follow-up (auto)". Never rewrite its Choice A or Choice B: say what moved.
 - Board data: `python3 scripts/decide_board_data.py --xp <new file>` and copy the result to docs/dashboard/decide/data.json
   (docs/dashboard/REFRESH-decide.md). Republish the artifact only if artifact tools are available; otherwise the decide chat does.
 - Create or update briefs/GWnn.md: line 1 the deadline from the API in UK and NL time and the LOCKED-by time (deadline minus
@@ -58,8 +71,9 @@ rests on a snapshot older than 24 hours.
   doubt) then amber (captain edge inside the band, three or more starters from one club, Europe within 3 days, single-source
   claims). Show rule 21 and shadow rule 21b side by side; do not recommend against rule 21.
 - Commit "GWnn decide prep (auto)" and push.
-- Message, five lines: the deadline in NL time and LOCKED-by; who is out of the gate; the best transfer against rolling; the
-  captain by rule 21 and who is level with him; "open de chat 'GWnn'".
+- Message, six lines: the deadline in NL time and the time by which the final team must stand (three hours earlier); who is
+  not fit to start; the best transfer against making no transfer; the captain the model picks and who is level with him; what
+  the leader and the closest rivals did this week (transfers, chips); "open de chat 'GWnn'".
 
 ## Step D — pre-LOCKED check
 Condition: the next deadline is within 9 hours and the brief has a LOCKED block or a chosen XI.
@@ -70,6 +84,13 @@ Condition: the next deadline is within 9 hours and the brief has a LOCKED block 
 
 ## Rules
 - One gameweek is one observation: write proposals, never rule changes.
+- Plain language in every message to Erik (`strategy/research-method.md` §2, his request of 22 Dec 2026): "het definitieve
+  team" (not LOCKED), "verwachte punten" (not xP), "geen transfer" (not roll), "gelijk" (not inside the band), "beschermen"
+  and "aanvallen" (not shield and sword), "betaalde transfer" (not hit), a rule by what it says. Chat names stay as they
+  are. Headings, column names and the LOCKED block in the files do not change: scripts read them.
+- `scripts/research.py` only reads. A gameweek that is played but not yet confirmed by the FPL is called provisional in
+  every table and message, and nothing provisional is written under data/.
+- A link comes only from a page fetched in this run. Counts of rivals leave out our own entry.
 - Never state a price, flag, score or squad from memory.
 - If a push is refused, put the text you would have committed in the message to Erik.
 - No betting content; odds are information only.

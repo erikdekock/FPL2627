@@ -59,6 +59,7 @@ P_START_CAP = float(os.environ.get("XP_PSTART_CAP", "1.0"))  # challenger: nobod
 XG_W = float(os.environ.get("XP_XGW", "0.5"))            # weight of xG (v actual goals) in this season's team-strength evidence
 FINISH_K = float(os.environ.get("XP_FIN", "0.0"))       # share of (goals - xG) per 90 credited as finishing skill
 ASSIST_K = float(os.environ.get("XP_AST", "0.0"))       # share of (assists - xA) per 90 credited
+PROVISIONAL = os.environ.get("XP_PROVISIONAL", "0") == "1"  # research runs only: also count matches that are played but not yet confirmed
 
 
 def latest_snapshot() -> str:
@@ -87,7 +88,7 @@ def team_strengths(bootstrap: dict, fixtures: list) -> dict:
     teams = {t["id"]: t for t in bootstrap["teams"]}
     gf, ga, played = defaultdict(float), defaultdict(float), defaultdict(int)
     for f in fixtures:
-        if not f["finished"]:
+        if not (f["finished"] or (PROVISIONAL and f.get("finished_provisional"))):
             continue
         h, a = f["team_h"], f["team_a"]
         gf[h] += f["team_h_score"]; ga[h] += f["team_a_score"]; played[h] += 1

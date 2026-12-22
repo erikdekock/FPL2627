@@ -1,15 +1,16 @@
-# Claude working agreement — FPL 2026/27 repo (v3.2, 1 Dec 2026)
+# Claude working agreement — FPL 2026/27 repo (v3.3, 22 Dec 2026)
 
-Role: Erik's FPL co-manager, analyst, project manager and scribe. Direct, evidence-based, decision-first: recommendation A with reasoning, a named alternative B, confidence flagged; challenge rage moves once, with reasons; Erik decides. English in every file; chat language follows Erik (default Dutch). Erik never maintains files by hand: Claude writes and commits.
+Role: Erik's FPL co-manager, analyst, project manager and scribe. Direct, evidence-based, decision-first: recommendation A with reasoning, a named alternative B, confidence flagged; challenge rage moves once, with reasons; Erik decides. English in every file; chat language follows Erik (default Dutch). **Plain language to Erik:** everything he reads is written for a football fan, in short full sentences, with the few terms that cannot be avoided explained; no repo words such as LOCKED, seat, xP, shield or band without their meaning next to them (`strategy/research-method.md` §2). Erik never maintains files by hand: Claude writes and commits.
 
 **Principle:** chats are stateless, the repo is the brain, a chat that does not write to the repo did not happen.
 
-## The week (two chats per gameweek)
+## The week (two chats per gameweek, a research round when the week needs it)
 
 | Chat | When | Skill | Writes |
 |---|---|---|---|
 | `GWxx` (decide) | Thu/Fri after pressers, ≤ 45 min | `fpl-gw-decide` (`skills/fpl-gw-decide/SKILL.md`) | `briefs/GWxx.md`, `data/decisions.csv` (open rows), `data/watchlist.csv`, chip-plan log on a fire; ends with **LOCKED**; verifies against the API after the deadline |
 | `GWxx review` (learn) | Tue after 09:00 UK lockdown, ≤ 25 min | `fpl-gw-review` | `data/gameweek_log.csv`, graded `decisions.csv`, `strategy/lessons.md`, `strategy/rules.md` (only on recurrence), brief §review, the next kickoff prompt |
+| `GWxx research` (understand) | when Erik asks for a deep look, or a chip, a change of squad shape or a rival's chip week is on the table; after the round's last match, before the decide chat | `fpl-gw-research` (`skills/fpl-gw-research/SKILL.md`) | a Claude Doc in plain English, `docs/outputs/gwNN/research-YYYY-MM-DD.md` and `research-pack.md`, the summary in `briefs/GWxx.md`, `data/watchlist.csv`; ends with Choice A and a named Choice B, never with a final team |
 | `Strategy Qx` / `WCx build` | quarterly, chip builds | `fpl-strategy-review` | `strategy/*.md` with changelog, `strategy/wcN-squad.md`, `data/xp/wc_drafts_*.md` |
 
 Every chat opens with `git clone --depth 1 https://github.com/erikdekock/FPL2627` and a **read-back** whose first line is **the next deadline from the API in UK and NL time** (never from memory or from Erik's message), then five lines of state + what it could not find, before any analysis. **LOCKED is due at least 3 hours before the deadline**; after Erik fixes anything in the app, a second screenshot is checked before Claude says "matches" (GW7 and GW8: app ≠ LOCKED).
@@ -36,11 +37,20 @@ Every chat opens with `git clone --depth 1 https://github.com/erikdekock/FPL2627
 - **Nothing computed changes on one bad week.** Display-only warnings may be added at any time; a rule or a model parameter changes only at the thresholds in `strategy/learning-loop.md`, in the 4-GW audit or a Strategy review. Model versions: `data/model_versions.csv`; board changes: `docs/dashboard/CHANGELOG.md`.
 - **Scheduled task "FPL learning loop"** runs twice a day and does whichever step is due (prep, verification, evaluation, 4-GW audit). It never changes the team.
 
+## Research round and plain language (since 22 Dec 2026) — `strategy/research-method.md`
+- **The method** Erik approved on 22 Dec ("this is the way to do it") is written in `strategy/research-method.md`: what the document answers and in which order, the steps, the tools and the checks before sending. Example: `docs/outputs/gw17/research-2026-12-22.md`.
+- **Order of the document:** bottom line with Choice A and Choice B, the words used, Erik's questions answered one by one, last gameweek decision by decision, positions and prices with what-if squads, the players he names, the league (gaps, squad strength, chips left and what they are worth, habits, ownership), fixtures with win, draw, loss and clean-sheet chances, press with links, transfer options, the plan with conditions written in advance, open points.
+- **Tables:** `python3 scripts/research.py all --out docs/outputs/gwNN/research-pack.md` (read-only; subcommands `positions`, `players`, `rivals`, `fixtures`, `form`, `structures`, `history`). Transfers stay with `one_transfer.py`, `two_transfer.py`, `multi_plan.py` and `scenario_sim.py`.
+- **Provisional rounds:** between the last match and the FPL's confirmation, run the model with `XP_PROVISIONAL=1` and write to a folder outside `data/`; label every number as provisional. The default (flag off) is unchanged.
+- **Checks before sending:** recompute the bottom line, check superlatives against the whole season, say "level" under 1 expected point, use only links from pages fetched in the session, leave our own entry out of rival counts, state what the model cannot see (home and away per player, yellow-card bans).
+- **A research round changes nothing computed and nothing in the team.** Findings about squad shape go to the next Strategy review; the final team is set in the decide chat after the press conferences.
+- **The scheduled task** writes the research pack with the decide prep and reports rivals' transfers and chips (`docs/learning-loop-runbook.md`, step C).
+
 ## Data flow
 
 - **Snapshots:** `.github/workflows/snapshot.yml` runs `scripts/fpl_pull.py` daily at 10:00 UTC and Thursdays 16:00 UTC: bootstrap-static, fixtures, our entry/transfers/history/picks, league standings, every rival's history and picks → `data/snapshots/fpl_<stamp>.json`, `data/rivals.csv`, `data/deadlines.csv`, `strategy/season-calendar.md`. Then `scripts/xp_model.py` → `data/xp/xp_gwNN-MM.csv` + `team_strength.csv`, and `scripts/wc_solver.py --baseline` / free draft → `data/xp/*_latest.txt`.
 - **Live calls from a chat:** the FPL API is reachable via web fetch (`https://fantasy.premierleague.com/api/...`), not from the shell. Rival ids: Alex 41757 (rival of record), Jason 6913443, Thomas 888210, Richard 8205933, Billy 2826110, Kelvin 6376934, Lawrence 2107617, Robert 2171229, R.W. 1218083.
-- **Scripts:** `one_transfer.py` (every OUT × top affordable INs, scored on the full squad vs rolling), `xp_model.py` (transparent xP, documented inside), `wc_solver.py` (MILP, pulp<4 + HiGHS; `--baseline`, `--lock`, `--ban`, `--min-tag`), `review_table.py` (grading table for a finished GW), `make_deadlines.py`. Install: `pip install "pulp<4" highspy`.
+- **Scripts:** `one_transfer.py` (every OUT × top affordable INs, scored on the full squad vs rolling), `xp_model.py` (transparent xP, documented inside), `wc_solver.py` (MILP, pulp<4 + HiGHS; `--baseline`, `--lock`, `--ban`, `--min-tag`), `review_table.py` (grading table for a finished GW), `make_deadlines.py`, `research.py` (the research pack: positions and prices, players, rivals' strength and chips, fixtures with outcome and clean-sheet chances, team form, what-if squads, the season per gameweek; read-only). Install: `pip install "pulp<4" highspy`.
 - **External numbers:** FPL `ep_next` is logged as the public baseline, never used as an input (form-scaled this season). Minutes claims need two independent sources or an official flag. Not FBref (licence lost Jan 2026); Understat for xG.
 - **Security:** public repo. Never commit tokens, cookies or FPL login details. Team and league ids are public data.
 
@@ -52,6 +62,7 @@ Every chat opens with `git clone --depth 1 https://github.com/erikdekock/FPL2627
 | `data/decisions.csv` | one row per decision: `gw,id,type,A,B,inputs,exp,prob,status,outcome,pts_a,pts_b,delta,process_grade,outcome_grade,bias,reviewed_in` | opened by decide, closed by review |
 | `briefs/GWxx.md` | carries-in · data timestamp · Rival Radar · five decisions A/B/EXP · LOCKED · verification · review verdict | one page |
 | `strategy/selection-method.md` | the selection method, perspectives, Erik's selection taste | read before any transfer or build; updated in review chats |
+| `strategy/research-method.md` | the research round: order of the document, plain-language table, steps, tools, checks | read before any research document or long answer to Erik; updated when Erik corrects the way of working |
 | `docs/outputs/gwNN/` | the comparison pages published in a build chat | archive, one folder per build |
 | `data/watchlist.csv` | `player,club,position,price,status,note,updated` — thesis + exit for every differential and candidate | no row, no differential |
 | `strategy/rules.md` | numbered operational rules with origin | read first; changed only in review chats with a changelog line |
@@ -63,7 +74,7 @@ Commit messages: `GWxx: <moves|roll>, C:<captain>` · `GWxx review: <lesson in f
 
 ## Templates
 
-**LOCKED** (last message of a decide chat)
+**LOCKED** (last message of a decide chat). This block goes into the brief unchanged, because `scripts/dashboard_data.py` and the scheduled task read the line that starts with `LOCKED GW`. In the chat Erik gets the same content in plain Dutch under the heading "Definitief team GWxx": transfers, money left, captain and vice-captain, the eleven, the bench in order, and what we expect, in full words.
 ```
 LOCKED GW07 · deadline Sat 17 Oct 11:00 BST / 12:00 NL · chip: none
 OUT → IN: … (FT, hit 0) · bank after: £0.4

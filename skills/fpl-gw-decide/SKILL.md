@@ -74,3 +74,12 @@ Read `docs/11-process-review-q2.md` and `strategy/rules.md` (v3.2+) first. The a
 4. Rule 21 stays binding. Show 21b next to it; inside the band Erik chooses freely and the choice is logged, outside it a deviation needs the written reason.
 5. Give ranges, not two-decimal point estimates, when two options are closer than 1.0 xP: say they are level and name what breaks the tie.
 6. Add a European fixture of any club in our 15 to `data/europe_calendar.csv` when you see it in the team news.
+
+## Since the research round (22 Dec 2026) — `strategy/research-method.md`
+1. **Plain language to Erik.** He asked on 22 Dec: "What does locked mean? Normal people language, please." Everything he reads is written for a football fan: expected points (not xP), the final team (not LOCKED), protect or attack (not shield or sword), level (not inside the band), make no transfer (not roll), a paid transfer (not a hit), a player few rivals own (not a differential), selling condition (not trigger). A rule is quoted by what it says, with its number in brackets. Full table: `strategy/research-method.md` §2.
+2. **The closing block has two forms.** In the chat: "Definitief team GWxx" in plain Dutch, with the deadline, the transfers, the money left, captain and vice-captain, the eleven, the bench in order and what we expect, in full words. In `briefs/GWxx.md`: the `LOCKED GWxx` block from the template, unchanged, because the scheduled task and the board read it.
+3. **Start from the research when there is one.** If `briefs/GWxx.md` has a "Research" section or `docs/outputs/gwNN/research-*.md` exists, open with its Choice A and Choice B and its open points. Do not redo it. Check only what changed since: press conferences, flags, prices, and what the rivals did.
+4. **What the rivals did this week:** `python3 scripts/research.py rivals` (after a fresh `history.yml` run and `git pull`): transfers made, chips played, chips left and what they are worth, free transfers saved. Say in one sentence what it means for protecting against or attacking the leader.
+5. **Line-up:** show `python3 scripts/research.py fixtures --rounds 1` next to the choice for the last place in the eleven (win, draw, loss and clean-sheet chances from our model). Players less than 1 expected point apart are level: name what breaks the tie.
+6. **Every "keep" from the research carries its selling condition** into `data/watchlist.csv`, and the decide round checks whether the condition was met.
+7. A link comes only from a page fetched in this session. Counts of rivals leave out our own entry.

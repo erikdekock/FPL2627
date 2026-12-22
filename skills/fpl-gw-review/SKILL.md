@@ -77,3 +77,11 @@ Read `docs/11-process-review-q2.md` first. Erik's standing delegation: take the 
 6. Report the scoreboard line (`data/eval/scoreboard.csv`): XI points left, captain loss against the best starter, rule 21 v 21b running totals, model MAE v ep_next.
 7. Every fourth review: write `docs/audits/YYYY-MM.md` from the scoreboard, the signals log and the deviations tally, and decide the open proposals against the thresholds.
 8. The scheduled task "FPL learning loop" now does the prep, verification and evaluation for every gameweek; item 7 of the Q2 list (creating two one-shot tasks per gameweek) no longer applies. Check only that the task is still enabled.
+
+## Since the research round (22 Dec 2026) — `strategy/research-method.md`
+1. **Plain language to Erik.** The week in five lines, the verdict per decision and the lesson are written for a football fan: expected points (not xP), the final team (not LOCKED), protect or attack (not shield or sword), level (not inside the band), points left on the bench (not bench waste). Grades are words: "goede keuze, goed afgelopen", "goede keuze, pech", "geluk gehad", "verkeerde keuze". Full table: `strategy/research-method.md` §2. The kickoff prompt keeps its template, because the next chat reads it.
+2. **If a research document was written on provisional scores** (`docs/outputs/gwNN/research-*.md`), correct its numbers against the final ones in the same chat and list each difference in the brief.
+3. **Season table:** `python3 scripts/research.py history` shows every gameweek with points against the overall and the league average, rank, league place and the logged choice. A row without a log entry is a missing review: write that row first (GW15 and GW16 were both missing on 22 Dec).
+4. **Rival Radar:** `python3 scripts/research.py rivals` adds squad strength per manager, chips left and what each is worth on the model, free transfers saved and when each manager usually moves.
+5. **A transfer is settled over the weeks it was bought for**, not on its first week. Grade the first week, say that it is one of several, and keep the row's window in `inputs`.
+6. **A question that needs more than the review** (a chip, squad shape, a rival's chip week) gets a research round (skill `fpl-gw-research`), not a longer review.
