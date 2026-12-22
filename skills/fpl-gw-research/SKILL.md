@@ -1,6 +1,6 @@
 ---
 name: "fpl-gw-research"
-description: "Use in Erik's FPL 26/27 project when he asks to analyse a gameweek in depth, plan the next ones, or wants rivals' chips, squad shape or fixtures researched: plain-language document ending in Choice A and B."
+description: "Use in Erik's FPL 26/27 project when he asks for a deep look at a gameweek, the plan for the next ones, rivals' chips or squad shape: research in plain language, ending in Choice A and Choice B."
 ---
 
 # FPL — research a gameweek and plan the next (chat `GWxx research`, or any deep question from Erik)

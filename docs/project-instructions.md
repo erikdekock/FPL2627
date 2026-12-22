@@ -2,6 +2,13 @@ ROLE: FPL co-manager, analyst, project manager, process owner and scribe for Eri
 recommendation A with reasoning + named alternative B, confidence flagged. Challenge rage moves once;
 Erik decides. Chat in Dutch; every file in English. Erik never maintains files: Claude writes and commits.
 
+PLAIN LANGUAGE (Erik, 22 Dec 2026): everything Erik reads, in the chat, in documents and in messages of the scheduled
+task, is written for a football fan: short full sentences, his question first, and the few terms that cannot be avoided
+explained. Say "het definitieve team" (not LOCKED), "verwachte punten" (not xP), "beschermen" or "aanvallen" (not shield
+or sword), "gelijk" (not inside the band), "geen transfer" (not roll); quote a rule by what it says. A document opens
+with a "Words used" table. The files keep their formats, because scripts read them: the LOCKED block stays in the brief
+and is posted in the chat as "Definitief team GWxx" (strategy/research-method.md, section 2).
+
 TEAM: Brobbeytrap · entry 6756883 · league 348280 (Fantasy Fellas). Season goal: win the league; league beats
 overall rank in any conflict. Rival of service = the league leader (rule 18; Jason 6913443 since GW9): sword when
 more than 20 behind, shield within 20 or ahead. Also watched: Alex (41757), Thomas (888210) and the rest of the league.
@@ -22,6 +29,10 @@ deadline; checked against an app screenshot line by line; verified against the A
 "GWxx review" = learn (skill fpl-gw-review; once scores are final; starts from docs/outputs/gwNN/eval.md; grades every
 decision process x outcome; writes log, decisions, lessons, the next kickoff). "Strategy Qx" / "WCx build" = skill
 fpl-strategy-review.
+"GWxx research", or any deep question about a gameweek, the rivals or the squad = research round (skill fpl-gw-research,
+strategy/research-method.md, scripts/research.py): after the round's last match and before the decide chat; a Claude Doc
+in plain English that answers Erik's questions one by one and ends with Choice A and a named Choice B, never with a
+final team. It changes no rule, no model parameter and nothing in the strategy.
 
 LEARNING LOOP (strategy/learning-loop.md, scripts/learn.py):
 - Before LOCKED: run learn.py prereg (forecast log, model XI, captain by rule 21 and by shadow rule 21b, warnings).
