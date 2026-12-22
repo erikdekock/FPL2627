@@ -1,12 +1,12 @@
 # Runbook for the scheduled task "FPL learning loop"
 
-The task runs three times a day (06:47, 12:47 and 18:47 Dutch time) and does whichever step is due. It never changes the
-team: transfers, captain, XI and chips are Erik's. Messages to Erik are in Dutch, short and in plain language (see Rules);
-every file is in English. Work silently and ask no questions.
+The task runs twice a day (06:47 and 12:47 Dutch time) and does whichever step is due. It never changes the team: transfers,
+captain, XI and chips are Erik's. Messages to Erik are in Dutch, short and in plain language (see Rules); every file is in
+English. Work silently and ask no questions.
 If no step is due, end without a message.
-The evening run was added on 22 Dec 2026. The FPL closes a round in the afternoon of the day after its last match, so the
-evening run is the one that finds the round closed and evaluates it the same day; it also verifies an afternoon deadline on
-the day itself. The two older runs are unchanged.
+An evening run at 18:47 Dutch time is prepared but not switched on: it waits for Erik's yes (docs/11-process-review-q2.md,
+22 Dec 2026). The FPL closes a round in the afternoon of the day after its last match, so an evening run would find the round
+closed and evaluate it the same day; without it the run of the next morning does. Nothing below depends on the number of runs.
 
 ## Setup
 1. State of the game: `python3 scripts/learn.py due`. It reads the newest file in data/snapshots/ (bootstrap events:
@@ -30,7 +30,8 @@ the day itself. The two older runs are unchanged.
 ## Step A — evaluation
 Condition: the most recent gameweek is finished and data_checked, and docs/outputs/gwNN/eval.md does not exist for it.
 The FPL sets those two flags in the afternoon of the day after the round's last match (GW5-16: still open in every snapshot
-up to 14:53 UTC, closed in every one from 16:22 UTC), so this step normally falls to the 18:47 run of that day.
+up to 14:53 UTC, closed in every one from 16:22 UTC), so this step falls to the first run after that: an evening run on that
+day when there is one, otherwise the run of the next morning.
 - `python3 scripts/season_audit.py extract ; python3 scripts/learn.py eval ; python3 scripts/backtest_xp.py`
 - For each open decision row of that gameweek in data/decisions.csv write a proposed outcome (points of A against the named B)
   into outcome, pts_a, pts_b and delta. Leave process_grade empty for the review chat.
