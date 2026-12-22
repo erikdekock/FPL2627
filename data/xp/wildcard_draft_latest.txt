@@ -1,25 +1,26 @@
-xp table xp_gw17-21.csv · snapshot fpl_2026-12-22T170057Z.json · horizon GW17-21 · team value £102.3
+xp table xp_gw17-22.csv · snapshot fpl_2026-12-22T172826Z.json · horizon GW17-22 · team value £102.3
 
 === WILDCARD draft · min tag likely · cost £101.8 of £102.0 (bank £0.2) ===
-pos name          team £     tag      own%   gw17   gw18   gw19   gw20   gw21    dec
-GK  Tzolakis      HUL  4.7   nailed   14.8   4.91   5.00   4.95   4.65   4.77  17.73
-GK  Trafford      LEE  5.2   nailed   11.2   4.44   4.86   5.41   4.71   4.87  17.56
-DEF De Cuyper     BHA  5.8   nailed   54.9   5.42   4.91   6.64   5.78   4.62  19.96
-DEF Silva         BOU  5.3   nailed    7.6   4.83   5.15   5.28   4.07   6.18  18.37
-DEF Hill          BOU  5.9   nailed   13.3   4.79   4.90   5.03   4.05   5.77  17.73
-DEF Vuskovic      BHA  5.6   nailed   14.8   4.74   4.52   5.17   4.87   4.09  17.11
-DEF Muharemović   LEE  5.4   nailed   15.3   4.33   4.75   5.39   4.65   4.73  17.23
-MID Gibbs-White   NFO  8.0   nailed   15.2   5.36   4.73   5.57   5.18   4.51  18.58
-MID Groß          BHA  6.4   nailed   49.8   5.10   4.61   6.40   5.48   4.75  19.10
-MID Barnes        NEW  6.5   nailed   24.6   4.93   5.08   4.65   5.16   5.36  18.21
-MID Wirtz         LIV  8.1   nailed   37.3   4.54   4.57   5.84   4.85   5.77  18.25
-MID Tavernier     BOU  6.8   nailed   35.3   4.50   5.35   5.34   4.32   6.09  18.35
-FWD Haaland       MCI  15.9  nailed   78.8   6.37   6.55   6.56   5.57   7.05  23.31
-FWD Barry         EVE  5.7   nailed   11.4   5.59   5.17   4.23   5.29   5.34  18.71
-FWD Calvert-Lewin LEE  6.5   nailed   28.7   5.00   4.86   5.94   5.53   4.65  18.87
+pos name          team £     tag      own%   gw17   gw18   gw19   gw20   gw21   gw22    dec
+GK  Tzolakis      HUL  4.7   nailed   14.8   4.91   5.00   4.95   4.65   4.77   4.97  19.81
+GK  Trafford      LEE  5.2   nailed   11.2   4.44   4.86   5.41   4.71   4.87   5.00  19.65
+DEF De Cuyper     BHA  5.8   nailed   54.9   5.42   4.91   6.64   5.78   4.62   5.35  22.19
+DEF Silva         BOU  5.3   nailed    7.6   4.83   5.15   5.28   4.07   6.18   4.80  20.38
+DEF Hill          BOU  5.9   nailed   13.3   4.79   4.90   5.03   4.05   5.77   4.69  19.69
+DEF Vuskovic      BHA  5.6   nailed   14.8   4.74   4.52   5.17   4.87   4.09   4.52  19.00
+DEF Muharemović   LEE  5.4   nailed   15.3   4.33   4.75   5.39   4.65   4.73   4.98  19.32
+MID Gibbs-White   NFO  8.0   nailed   15.2   5.36   4.73   5.57   5.18   4.51   5.26  20.78
+MID Groß          BHA  6.4   nailed   49.8   5.10   4.61   6.40   5.48   4.75   5.30  21.32
+MID Barnes        NEW  6.5   nailed   24.6   4.93   5.08   4.65   5.16   5.36   4.14  19.94
+MID Wirtz         LIV  8.1   nailed   37.3   4.54   4.57   5.84   4.85   5.77   5.18  20.41
+MID Tavernier     BOU  6.8   nailed   35.3   4.50   5.35   5.34   4.32   6.09   4.73  20.33
+FWD Haaland       MCI  15.9  nailed   78.8   6.37   6.55   6.56   5.57   7.05   5.69  25.69
+FWD Barry         EVE  5.7   nailed   11.4   5.59   5.17   4.23   5.29   5.34   5.20  20.89
+FWD Calvert-Lewin LEE  6.5   nailed   28.7   5.00   4.86   5.94   5.53   4.65   5.90  21.33
 GW17: XI xP 63.4 (4-3-3) · C Haaland · bench Trafford, Wirtz, Tavernier, Muharemović
 GW18: XI xP 63.0 (4-3-3) · C Haaland · bench Trafford, Groß, Wirtz, Vuskovic
 GW19: XI xP 70.2 (4-4-2) · C De Cuyper · bench Tzolakis, Hill, Barnes, Barry
 GW20: XI xP 62.9 (3-4-3) · C De Cuyper · bench Tzolakis, Tavernier, Silva, Hill
 GW21: XI xP 67.6 (3-4-3) · C Haaland · bench Tzolakis, De Cuyper, Gibbs-White, Vuskovic
-objective (decayed horizon xP incl. captain, bench x0.1): 243.3
+GW22: XI xP 63.3 (3-4-3) · C Calvert-Lewin · bench Tzolakis, Hill, Vuskovic, Barnes
+objective (decayed horizon xP incl. captain, bench x0.1): 270.6

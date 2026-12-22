@@ -1,6 +1,6 @@
 # Season Calendar — FPL 2026/27
 
-Auto-generated from the FPL API on 2026-12-22 17:01 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
+Auto-generated from the FPL API on 2026-12-22 17:28 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
 
 **Next deadline — GW17: Sat 26 Dec 2026 12:00 CET** (UK: Sat 26 Dec 2026 11:00 GMT)
 
@@ -52,16 +52,16 @@ Deadlines are 90 minutes before each round's first kickoff. No grace period.
 | 21 | Sat 16 Jan 2027 12:00 CET | Sat 16 Jan 2027 11:00 GMT |  |
 | 22 | Sat 23 Jan 2027 14:30 CET | Sat 23 Jan 2027 13:30 GMT |  |
 | 23 | Sat 30 Jan 2027 12:00 CET | Sat 30 Jan 2027 11:00 GMT |  |
-| 24 | Sat 06 Feb 2027 14:30 CET | Sat 06 Feb 2027 13:30 GMT |  |
-| 25 | Wed 10 Feb 2027 19:30 CET | Wed 10 Feb 2027 18:30 GMT |  |
-| 26 | Sat 20 Feb 2027 14:30 CET | Sat 20 Feb 2027 13:30 GMT |  |
+| 24 | Fri 05 Feb 2027 19:30 CET | Fri 05 Feb 2027 18:30 GMT |  |
+| 25 | Tue 09 Feb 2027 19:00 CET | Tue 09 Feb 2027 18:00 GMT |  |
+| 26 | Sat 20 Feb 2027 12:00 CET | Sat 20 Feb 2027 11:00 GMT |  |
 
 ## Phase 5 Spring block — GW27–33
 *FH2/BB2/TC2 on blanks & doubles*
 
 | GW | Deadline (NL) | Deadline (UK) | Status |
 |---|---|---|---|
-| 27 | Sat 27 Feb 2027 14:30 CET | Sat 27 Feb 2027 13:30 GMT |  |
+| 27 | Fri 26 Feb 2027 19:30 CET | Fri 26 Feb 2027 18:30 GMT |  |
 | 28 | Wed 03 Mar 2027 19:30 CET | Wed 03 Mar 2027 18:30 GMT |  |
 | 29 | Sat 13 Mar 2027 14:30 CET | Sat 13 Mar 2027 13:30 GMT |  |
 | 30 | Sat 20 Mar 2027 14:30 CET | Sat 20 Mar 2027 13:30 GMT |  |
