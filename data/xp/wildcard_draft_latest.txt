@@ -1,4 +1,4 @@
-xp table xp_gw17-21.csv · snapshot fpl_2026-12-22T062643Z.json · horizon GW17-21 · team value £102.3
+xp table xp_gw17-21.csv · snapshot fpl_2026-12-22T070246Z.json · horizon GW17-21 · team value £102.3
 
 === WILDCARD draft · min tag likely · cost £102.0 of £102.0 (bank £0.0) ===
 pos name          team £     tag      own%   gw17   gw18   gw19   gw20   gw21    dec
@@ -16,7 +16,7 @@ MID Tavernier     BOU  6.8   nailed   35.8   4.82   5.81   5.85   4.71   6.52  1
 MID Gomez         BHA  5.0   nailed    5.5   4.45   4.14   5.31   4.73   4.16  16.55
 FWD Haaland       MCI  15.9  nailed   78.8   6.51   6.65   6.60   5.69   7.21  23.72
 FWD Barry         EVE  5.7   nailed   11.3   5.68   5.27   4.31   5.45   5.48  19.11
-FWD Calvert-Lewin LEE  6.5   nailed   28.4   5.13   4.89   6.02   5.63   4.66  19.14
+FWD Calvert-Lewin LEE  6.5   nailed   28.5   5.13   4.89   6.02   5.63   4.66  19.14
 GW17: XI xP 65.2 (3-4-3) · C Haaland · bench Trafford, Hill, Gomez, Thomas
 GW18: XI xP 65.2 (3-4-3) · C Haaland · bench Trafford, Van Hecke, Gomez, Thomas
 GW19: XI xP 69.7 (3-5-2) · C Haaland · bench Tzolakis, Barry, Van Hecke, Thomas
