@@ -15,8 +15,11 @@ closed and evaluate it the same day; without it the run of the next morning does
    - "Fresh snapshot needed: YES": dispatch one
      (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/snapshot.yml/dispatches -f ref=main`), wait a few minutes,
      git pull and run it again. It asks for one when the newest is older than 12 hours, when it was taken before a deadline
-     that has passed since, and when a round has been played but still shows as open after 16:30 UTC on the day after its
-     last match (the daily 10:00 UTC snapshot never shows a round closed on that day).
+     that has passed since, when a round has been played but still shows as open after 16:30 UTC on the day after its last
+     match, and when step C or D is due on a snapshot older than 3 hours (they read flags and prices).
+   - Do not count on the daily snapshot for any of this. It is scheduled for 10:00 UTC, but GitHub starts it hours late:
+     between 15:25 and 20:13 UTC on 16-23 Dec, and on 9-15 Dec not until the following night or morning. Read the stamp,
+     not the schedule.
    - One dispatch per run. If no new snapshot arrives (the FPL API fails for 30 to 40 minutes after a deadline), steps A and
      B wait for the next run; steps C and D run on the snapshot at hand and say in the brief how old it is.
    - "Due now: nothing": end here, without a message.

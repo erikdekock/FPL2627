@@ -386,7 +386,8 @@ def calibration(a):
 
 # --- the scheduled task: which step is due (docs/learning-loop-runbook.md) --------------------------------
 CLOSE_FROM = (16, 30)   # UTC on the day after a round's last kickoff. GW5-16: open in every snapshot up to 14:53, closed in every one from 16:22
-MAX_AGE_H = 12          # a snapshot older than this is refreshed before a step runs
+MAX_AGE_H = 12          # a snapshot older than this is refreshed, whatever is due
+STEP_AGE_H = 3          # steps C and D read flags and prices: they run on a snapshot no older than this
 API_DOWN_MIN = 45       # the FPL API fails for 30 to 40 minutes after a deadline (GW16)
 PREP_H = 60             # step C starts this many hours before a deadline
 STALE_H = 23            # ... and is redone when its block rests on a snapshot older than a day, less the minutes a run takes
@@ -496,6 +497,8 @@ def due(a):
         out.append("Next deadline: none in this snapshot (the season is over)")
         lines += ["C decide prep: not due", "D pre-LOCKED check: not due"]
 
+    if not fresh and age > STEP_AGE_H and any(x in steps for x in ("C", "D", "D?")):
+        fresh.append(f"a decide prep or a pre-LOCKED check is due and they read flags and prices: they run on a snapshot at most {STEP_AGE_H} hours old")
     out.append("Fresh snapshot needed: " + ("YES, because " + "; ".join(fresh) + ". Dispatch one, git pull, run this again: the lines below come from the old snapshot." if fresh else "no"))
     out += lines
     out.append("Due now: " + (", ".join(steps) if steps else "nothing") + (" (on the old snapshot; decide after the fresh one)" if fresh else "" if steps else ". End without a message."))
