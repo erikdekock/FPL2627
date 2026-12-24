@@ -498,7 +498,7 @@ id,name,team,pos,price,status,chance,news,own_pct,pts_so_far,starts,minutes,tag,
 219,J.Rak-Sakyi,CRY,MID,4.9,u,0,has joined  Kasimpasa on loan for the rest of the seaon.,0.0,0,0,0,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 220,Cardines,CRY,DEF,4.5,u,0,Has joined Bristol City on loan for the rest of the season,0.0,0,0,0,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 221,Drakes-Thomas,CRY,MID,4.3,a,,,0.1,0,0,0,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-223,Mateta,CRY,FWD,6.4,i,0,Hamstring injury - Unknown return date,3.2,38,7,489,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+223,Mateta,CRY,FWD,6.4,i,0,Hamstring injury - Unknown return date,3.1,38,7,489,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 225,Uche,CRY,FWD,5.0,u,0,has returned to Getafe CF,0.0,0,0,0,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 555,Matthews,CRY,GK,3.9,a,,,1.4,0,0,0,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 633,Ahanor,CRY,DEF,4.5,i,0,Hamstring injury - Expected back 6 Jan,0.0,3,2,160,out,0.0,0.0,0.0,ARS(H) BOU(H) BRE(A) CHE(H) LIV(A),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -654,7 +654,7 @@ id,name,team,pos,price,status,chance,news,own_pct,pts_so_far,starts,minutes,tag,
 403,Sávio,TOT,MID,6.4,i,0,Hamstring injury - Unknown return date,0.2,11,4,355,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 494,Vicario,TOT,GK,4.5,u,0,Has joined Juventus on loan for the rest of the season,0.1,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 495,Austin,TOT,GK,4.0,a,,,0.9,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-497,Dubravka,TOT,GK,3.8,a,,,12.9,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+497,Dubravka,TOT,GK,3.8,a,,,13.0,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 500,Romero,TOT,DEF,5.0,u,0,Has joined Atletico Madrid permanently,0.1,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 505,Spence,TOT,DEF,4.5,u,0,Has joined Internazionale permanently,0.2,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 507,Phillips,TOT,DEF,4.5,u,0,Has joined Middlesbrough permanently,0.0,0,0,0,out,0.0,0.0,0.0,BOU(H) BHA(H) MCI(A) FUL(A) LEE(H),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
