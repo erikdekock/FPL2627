@@ -4,7 +4,7 @@ Made by `scripts/research.py all`. Evidence for the research document, not a dec
 
 ## Points by position and price
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 **Points per match started, by the player's price at the time** (number of starts in brackets):
 
@@ -38,7 +38,7 @@ Caution: prices follow points, so a player who scored well now costs more. The t
 
 ## Our 15 and the candidates
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 | Player | Price | Points GW11-16 | Goals / xG | Assists / xA | Minutes, last five | Expected points GW17-19 | Fixtures | Yellow cards | Rivals who own him (* = bench) | News |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -62,22 +62,22 @@ The model has no home and away difference per player and does not price a ban fo
 
 ## The league: squad strength and chips
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
-| Manager | Total | Gap to us | Squad strength a week (GW17-24) | Chips left | What they are worth on the model | Free transfers (estimate) | Bank | Transfers this season | Usual hours before the deadline | Transfers made for GW17 |
+| Manager | Total | Gap to us | Squad strength a week (GW17-24) | Chips left | What they are worth on the model | Free transfers (estimate) | Bank | Transfers this season | Usual hours before the deadline | Transfers made for GW16 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Us | 1021 |  | 64.5 | none |  | 2 | £0.4m | 12 (0 points paid) | 2 | none yet |
-| Jason | 1032 | +11 | 62.4 | Wildcard, Free Hit | Wildcard +23 over 8 gameweeks; Free Hit +3 to +4 in its week | 4 | £2.5m | 12 (0 points paid) | 6 | none yet |
-| Richard | 1002 | -19 | 58.7 | Wildcard, Free Hit, Bench Boost, Triple Captain | Wildcard +51 over 8 gameweeks; Free Hit +8 to +9 in its week; Bench Boost +9; Triple Captain +6 | 5 | £3.9m | 13 (8 points paid) | 1 | none yet |
-| Alex | 997 | -24 | 62.9 | Wildcard, Free Hit | Wildcard +19 over 8 gameweeks; Free Hit +3 to +4 in its week | 2 | £1.6m | 16 (8 points paid) | 68 | none yet |
-| Billy | 972 | -49 | 59.6 | Bench Boost | Bench Boost +14 | 1 | £4.9m | 13 (0 points paid) | 76 | none yet |
-| Kelvin | 967 | -54 | 61.9 | Free Hit | Free Hit +4 to +5 in its week | 4 | £3.2m | 11 (0 points paid) | 24 | none yet |
-| Thomas | 944 | -77 | 59.5 | Free Hit | Free Hit +6 to +7 in its week | 3 | £1.3m | 12 (0 points paid) | 117 | none yet |
-| Robert | 922 | -99 | 59.8 | Free Hit, Bench Boost | Free Hit +6 to +8 in its week; Bench Boost +11 | 1 | £1.2m | 19 (20 points paid) | 22 | none yet |
-| R.W. | 891 | -130 | 57.8 | Bench Boost | Bench Boost +11 | 1 | £5.3m | 13 (0 points paid) | 140 | none yet |
-| Lawrence | 857 | -164 | 57.1 | none |  | 2 | £2.2m | 11 (0 points paid) | 7 | none yet |
+| Us | 1021 |  | 64.5 | none |  | 2 | £0.4m | 12 (0 points paid) | 2 | Wirtz out, Gibbs-White in; Hall out, Silva in |
+| Jason | 1032 | +11 | 62.4 | Wildcard, Free Hit | Wildcard +23 over 8 gameweeks; Free Hit +3 to +4 in its week | 4 | £2.5m | 12 (0 points paid) | 6 | none |
+| Richard | 1002 | -19 | 58.7 | Wildcard, Free Hit, Bench Boost, Triple Captain | Wildcard +51 over 8 gameweeks; Free Hit +8 to +9 in its week; Bench Boost +9; Triple Captain +6 | 5 | £3.9m | 13 (8 points paid) | 1 | none |
+| Alex | 997 | -24 | 62.9 | Wildcard, Free Hit | Wildcard +19 over 8 gameweeks; Free Hit +3 to +4 in its week | 2 | £1.6m | 16 (8 points paid) | 68 | Van Hecke out, Silva in |
+| Billy | 972 | -49 | 59.6 | Bench Boost | Bench Boost +14 | 1 | £4.9m | 13 (0 points paid) | 76 | Van Hecke out, Hill in |
+| Kelvin | 967 | -54 | 61.9 | Free Hit | Free Hit +4 to +5 in its week | 4 | £3.2m | 11 (0 points paid) | 24 | none |
+| Thomas | 944 | -77 | 59.5 | Free Hit | Free Hit +6 to +7 in its week | 3 | £1.3m | 12 (0 points paid) | 117 | none |
+| Robert | 922 | -99 | 59.8 | Free Hit, Bench Boost | Free Hit +6 to +8 in its week; Bench Boost +11 | 1 | £1.2m | 19 (20 points paid) | 22 | King out, Palmer in |
+| R.W. | 891 | -130 | 57.8 | Bench Boost | Bench Boost +11 | 1 | £5.3m | 13 (0 points paid) | 140 | Maddison out, Neto in |
+| Lawrence | 857 | -164 | 57.3 | none |  | 2 | £2.2m | 11 (0 points paid) | 7 | none |
 
-Squad strength is the expected points of the best eleven plus captain per gameweek. Chip values assume the manager picks exactly the model's squad: an upper bound. A chip itself shows in the data only after the deadline; transfers show as soon as they are made.
+Squad strength is the expected points of the best eleven plus captain per gameweek. Chip values assume the manager picks exactly the model's squad: an upper bound. The FPL publishes a gameweek's transfers, chips and picks only once its deadline has passed, so nothing here says what a manager has done for GW17: that is read after the deadline. Never write that a rival has not moved yet.
 
 - **Jason's wildcard on the model:** in Calvert-Lewin, Gibbs-White, Barry, Hill, Trafford, Tzolakis, Muharemović, Vuskovic; out Verbruggen, Gabriel, N.Jackson, Evanilson, Kinsky, Jacquet, Slater, Van Hecke.
 - **Richard's wildcard on the model:** in Calvert-Lewin, Groß, Gibbs-White, Barry, Silva, Tavernier, Ødegaard, Hill, Trafford, Tzolakis, O'Shea; out Verbruggen, O'Nien, O.Dango, Gomez, Rogers, N.Jackson, Evanilson, Dubravka, Manzambi, Calafiori, Van Hecke.
@@ -85,7 +85,7 @@ Squad strength is the expected points of the best eleven plus captain per gamewe
 
 ## Fixtures on the model
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 **GW17**, deadline Sat 26 Dec 11:00 UK / 12:00 NL
 
@@ -136,7 +136,7 @@ Team strengths blend goals, chances and the FPL's ratings (scripts/xp_model.py).
 
 ## Team form
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 | Team | Last six league matches (oldest first) | Points | Goals for-against | Chances for-against (xG) | Clean sheets | Season at home | Season away |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ League matches only. A press line such as 'winless in six' may count cup and Eur
 
 ## What-if squads for our money
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 Budget £100.9m (what our 15 fetch when sold, plus the bank). Expected points of the best eleven plus captain. Differences under about 1 point a week are level.
 
@@ -171,7 +171,7 @@ Budget £100.9m (what our 15 fetch when sold, plus the bank). Expected points of
 
 ## Our season per gameweek, next to the logged choices
 
-Snapshot `fpl_2026-12-24T055231Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
+Snapshot `fpl_2026-12-25T193626Z.json` · xP `xp_gw17-26.csv` · next deadline GW17 · GW16 is final.
 
 | GW | Points (average) | Against the average | League average | World rank after | League place (gap to the leader) | Transfers | Points on the bench | Chip | Captain | What the log says |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

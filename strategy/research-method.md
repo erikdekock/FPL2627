@@ -70,6 +70,7 @@ Each of these caught a real slip on 22 Dec 2026.
 - "Level" when the gap is under 1 expected point. No two decimals in running text.
 - Every link comes from a page fetched in this session. A link is never typed from memory.
 - Counts of rivals leave out our own entry (the snapshot's `rivals` block includes it).
+- A gameweek's transfers, chips and picks are public only after its deadline. Never write that a rival has, or has not, moved for the coming gameweek, and promise no check of it before the deadline (the document of 22 Dec did both; corrected 25 Dec). What can be said: chips left, free transfers saved, when he usually moves, what he did last week.
 - Provisional numbers are labelled, and nothing provisional is committed under `data/`.
 - Home and away: the model has no split per player. Say so when a pick depends on it.
 - Yellow cards: a player one card from a ban carries a risk the model does not price.

@@ -45,7 +45,8 @@ Every chat opens with `git clone --depth 1 https://github.com/erikdekock/FPL2627
 - **Provisional rounds:** between the last match and the FPL's confirmation, run the model with `XP_PROVISIONAL=1` and write to a folder outside `data/`; label every number as provisional. The default (flag off) is unchanged.
 - **Checks before sending:** recompute the bottom line, check superlatives against the whole season, say "level" under 1 expected point, use only links from pages fetched in the session, leave our own entry out of rival counts, state what the model cannot see (home and away per player, yellow-card bans).
 - **A research round changes nothing computed and nothing in the team.** Findings about squad shape go to the next Strategy review; the final team is set in the decide chat after the press conferences.
-- **The scheduled task** writes the research pack with the decide prep and reports rivals' transfers and chips (`docs/learning-loop-runbook.md`, step C).
+- **The scheduled task** writes the research pack with the decide prep (`docs/learning-loop-runbook.md`, step C) and reports what the rivals did with the verification after the deadline (step B).
+- **Nobody's moves are public before a deadline.** The FPL publishes a gameweek's transfers, chips and picks only once its deadline has passed: rivals' and, in our own public data, ours (measured 25 Dec 2026: 47 league transfers made more than three hours before a deadline, none visible before it). Never write that a rival "has not moved yet". Before the deadline Erik's app screenshot is the only evidence of our own transfers, and every model run on the new squad needs `learn.py prereg --plan`.
 
 ## Data flow
 

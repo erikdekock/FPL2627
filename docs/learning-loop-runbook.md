@@ -63,9 +63,17 @@ day when there is one, otherwise the run of the next morning.
 ## Step B — verification
 Condition: the deadline of the current gameweek has passed and its brief has no "## Verification (auto" section.
 - From the newest snapshot taken after the deadline (dispatch one if needed): picks, captain, vice, bench order, chip,
-  transfers. Compare line by line with the LOCKED block in the brief. Write "## Verification (auto, <UTC time>)" with a table
-  and the verdict "app = LOCKED" or the differences. A difference is a lesson, never fixed. No LOCKED block: say so.
-- Commit and push. Message only on a difference or a missing LOCKED block.
+  transfers and the bank. Compare line by line with the LOCKED block in the brief. Write "## Verification (auto, <UTC time>)"
+  with a table and the verdict "app = LOCKED" or the differences. A difference is a lesson, never fixed. No LOCKED block:
+  say so, and compare with the draft or the chosen XI in the brief instead.
+- What the rivals did: this is the first moment it can be read. The FPL publishes a gameweek's transfers, chips and picks only
+  once its deadline has passed. Dispatch the history workflow
+  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), git pull, and write
+  "### What the rivals did (auto)" under the verification: for the leader and every manager within 30 points of us the
+  transfers made, a chip played, the captain, and the players in his eleven that we do not have. One sentence on what it
+  means for protecting against or attacking the leader (rule 18).
+- Commit and push. Message, three lines at most: "je team staat erin zoals afgesproken" or the differences; what the leader
+  and the closest rivals did (transfers, chip, captain).
 
 ## Step C — decide prep
 Condition: the next deadline is between 60 and 3 hours away (the final team is due three hours before it, so a later prep
@@ -74,6 +82,10 @@ comes too late), and briefs/GWnn.md has no "### Pre-registration (auto)" block, 
 newest snapshot shows that round closed (the block was built on provisional numbers: redo it on the final ones); or (c) older
 than 11 hours when the deadline is within 9 hours (the last prep, on deadline day).
 - `python3 scripts/xp_model.py --horizon 10 ; python3 scripts/one_transfer.py --xp <new file> --show 15 ; python3 scripts/learn.py prereg`
+- If the brief records transfers Erik has already made for this gameweek (a "## Decide" section, a draft or a LOCKED block),
+  the snapshot does not show them: its picks stay last gameweek's squad until the deadline. Run
+  `python3 scripts/learn.py prereg --plan "Out>In" ["Out>In" ...]` instead of the plain prereg, skip the transfer table and
+  say in the brief that the transfers are made. A plain run would rebuild the line-up on the old fifteen.
 - Team news for our 15 from two independent sources (Fantasy Football Scout team news, Fantasy Football Pundit or RotoWire
   predicted line-ups) plus the API flags. A minutes claim needs two sources or an official flag.
 - Add every European fixture of a club in our 15 in the last or next 4 days to data/europe_calendar.csv
@@ -82,8 +94,11 @@ than 11 hours when the deadline is within 9 hours (the last prep, on deadline da
   (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), wait a few minutes, git pull,
   then `python3 scripts/research.py all --xp <new file> --out docs/outputs/gwNN/research-pack.md` (read-only). From its league
   table write "### Rivals this week (auto)" into the brief: for the leader and every manager within 30 points of us the
-  transfers made for this gameweek, a chip played if the data shows one, the chips left with what each is worth on the model,
-  and the free transfers saved. One sentence on what it means for protecting against or attacking the leader (rule 18).
+  chips left with what each is worth on the model, the free transfers saved, when he usually moves, and what he did last
+  gameweek. Their transfers and chips for the coming gameweek are not public before its deadline (measured 25 Dec 2026:
+  of 47 league transfers made more than three hours before a deadline, none was visible before it): never write that a
+  rival has made no transfer yet. Step B reads their moves. One sentence on what it means for protecting against or
+  attacking the leader (rule 18).
 - If the brief has a "## Research" section: check each of its open points and selling conditions against the new data and
   write one line per item under "### Research follow-up (auto)". Never rewrite its Choice A or Choice B: say what moved.
 - Board data: `python3 scripts/decide_board_data.py --xp <new file>` and copy the result to docs/dashboard/decide/data.json
@@ -97,8 +112,9 @@ than 11 hours when the deadline is within 9 hours (the last prep, on deadline da
   one of them as the better option. Add one line with the tally of Erik's deviations from the latest audit in docs/audits/.
 - Commit "GWnn decide prep (auto)" and push.
 - Message, six lines: the deadline in NL time and the time by which the final team must stand (three hours earlier); who is
-  not fit to start; the best transfer against making no transfer; the captain the model picks and who is level with him; what
-  the leader and the closest rivals did this week (transfers, chips); "open de chat 'GWnn'".
+  not fit to start; the best transfer against making no transfer; the captain the model picks and who is level with him; which
+  chips the leader and the closest rivals still hold (what they do this week shows only after the deadline); "open de chat
+  'GWnn'".
 
 ## Step D — pre-LOCKED check
 Condition: the next deadline is between 9 hours and 1 hour away and the brief has a LOCKED block or a chosen XI. Inside the

@@ -42,7 +42,7 @@ In Dutch the same: "het definitieve team", "verwachte punten", "geen transfer de
 - Model: `python3 scripts/xp_model.py --horizon 10`. In a provisional round: `XP_PROVISIONAL=1 python3 scripts/xp_model.py --horizon 10 --out /tmp/xp` and pass that file with `--xp`. Nothing provisional is written under `data/`.
 - Research pack: `python3 scripts/season_audit.py extract`, then
   `python3 scripts/research.py all --names <candidates> --teams <clubs> --plan "Out>In" "Out>In" --force <names> --out docs/outputs/gwNN/research-pack.md`
-  (add `--provisional --xp <file>` in a provisional round; revert `data/audit/` before committing in that case). Subcommands: `positions` (points per start by position and price), `players` (last six, goals against chances, next three), `rivals` (squad strength, chips left and their worth, free transfers saved, habits, moves made), `fixtures` (win, draw, loss and clean-sheet chances), `form` (six-match team form, home and away), `structures` (what-if squads for our money), `history` (the season per gameweek next to the logged choices).
+  (add `--provisional --xp <file>` in a provisional round; revert `data/audit/` before committing in that case). Subcommands: `positions` (points per start by position and price), `players` (last six, goals against chances, next three), `rivals` (squad strength, chips left and their worth, free transfers saved, habits, last gameweek's moves), `fixtures` (win, draw, loss and clean-sheet chances), `form` (six-match team form, home and away), `structures` (what-if squads for our money), `history` (the season per gameweek next to the logged choices).
 - Transfers: `one_transfer.py`, `two_transfer.py`, `multi_plan.py` (cautious: it charges for every move), `scenario_sim.py`. Making no transfer is always one of the options. Less than 1 point a week apart is level: say so and name what breaks the tie.
 - Press and FPL sites: search with the season and the month in the query, fetch the page, check its date. A minutes claim needs two sources or an official flag. No betting content; chances come from our own model.
 
@@ -78,7 +78,7 @@ In Dutch the same: "het definitieve team", "verwachte punten", "geen transfer de
 - `data/watchlist.csv`: a row with thesis and selling condition for every candidate and every "keep on condition" (edit line by line; the file has mixed line endings).
 - A new way of working that Erik confirms goes into `strategy/research-method.md` and the changelog of `docs/11-process-review-q2.md`. A finding about squad shape or chips goes to `strategy/research-method.md` §6 for the next Strategy review.
 - Commit `GWxx research: <A in five words>` and push.
-- Reply in Dutch, under 150 words unless he asked questions: Choice A, Choice B, what decides between them, the link. Promise a re-check of rivals' moves before the deadline only if you schedule it.
+- Reply in Dutch, under 150 words unless he asked questions: Choice A, Choice B, what decides between them, the link. Never promise a look at rivals' moves before the deadline: a gameweek's transfers and chips are public only after it.
 
 ## Anti-patterns
 - Repo words in what Erik reads.

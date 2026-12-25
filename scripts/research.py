@@ -344,7 +344,7 @@ def cmd_rivals(ctx: Ctx, a) -> str:
         for t in (json.load(open(path)) if os.path.exists(path) else []):
             if t["event"] in ctx.events:
                 hours.append((parse_time(ctx.events[t["event"]]["deadline_time"]) - parse_time(t["time"])).total_seconds() / 3600)
-            if t["event"] == ctx.next_gw:
+            if t["event"] == ctx.last_gw:  # the newest gameweek the public data can show (see the note under the table)
                 moves.append(f"{ctx.els[t['element_out']]['web_name']} out, {ctx.els[t['element_in']]['web_name']} in")
         total = ctx.standings[rid]["total"]
         table.append([
@@ -352,16 +352,17 @@ def cmd_rivals(ctx: Ctx, a) -> str:
             f"{strength[rid]:.1f}", ", ".join(CHIP[c] for c in left) or "none", "; ".join(worth),
             free_transfers(hist, chips), f"£{hist[-1]['bank'] / 10:.1f}m",
             f"{sum(h['event_transfers'] for h in hist)} ({sum(h['event_transfers_cost'] for h in hist)} points paid)",
-            f"{st.median(hours):.0f}" if hours else "", "; ".join(moves) or "none yet",
+            f"{st.median(hours):.0f}" if hours else "", "; ".join(moves) or "none",
         ])
     head = ["Manager", "Total", "Gap to us", f"Squad strength a week (GW{gws[0]}-{gws[-1]})", "Chips left",
             "What they are worth on the model", "Free transfers (estimate)", "Bank", "Transfers this season",
-            "Usual hours before the deadline", f"Transfers made for GW{ctx.next_gw}"]
+            "Usual hours before the deadline", f"Transfers made for GW{ctx.last_gw}"]
     return "\n".join([
         "## The league: squad strength and chips", "", ctx.stamp(), "", md_table(head, table), "",
         "Squad strength is the expected points of the best eleven plus captain per gameweek. Chip values assume the "
-        "manager picks exactly the model's squad: an upper bound. A chip itself shows in the data only after the "
-        "deadline; transfers show as soon as they are made.", ""] + notes)
+        "manager picks exactly the model's squad: an upper bound. The FPL publishes a gameweek's transfers, chips and "
+        f"picks only once its deadline has passed, so nothing here says what a manager has done for GW{ctx.next_gw}: "
+        "that is read after the deadline. Never write that a rival has not moved yet.", ""] + notes)
 
 
 # --- fixtures -------------------------------------------------------------------------------------------------

@@ -8,7 +8,7 @@ Regel 18: we staan binnen 20 punten van de koploper, dus beschermen: houden wat 
 
 Draagt over (max 3):
 1. De keuze uit het onderzoek van 22 dec: A = Isak eruit voor Calvert-Lewin en Iwobi eruit voor Barnes; B = geen transfer. Erik neigt naar A; beslissen na de persconferenties. Daarna `python3 scripts/learn.py prereg --plan "Isak>Calvert-Lewin" "Iwobi>Barnes"` draaien, zodat opstelling, aanvoerder en waarschuwingen over de nieuwe selectie gaan.
-2. De chips van de rivalen vervallen bij de GW19-deadline (Jason en Alex: Wildcard en Free Hit; Richard: alle vier). Kijk wat ze deze week doen; controles staan ingepland voor do 24 dec 09:00 en za 26 dec 07:45 NL.
+2. De chips van de rivalen vervallen bij de GW19-deadline (Jason en Alex: Wildcard en Free Hit; Richard: alle vier). Wat ze deze week doen is pas na de deadline te zien: de FPL toont transfers en chips van een speelronde pas als de deadline voorbij is (rechtgezet op 25 dec; de eerdere zin over controles vooraf klopte niet). Lees het af bij de controle na de deadline.
 3. Verkoopvoorwaarden laten bevestigen door Erik: Gibbs-White (geen goal of assist t/m GW19), Tavernier (geen goal of assist in GW17-19). Gele kaarten: De Cuyper, Silva, Groß en Tavernier staan op 4.
 
 Regel die deze week niet mag breken: wijkt Erik af van optie A, vraag dan in hetzelfde bericht "hoe zeker ben je, 1 tot 5?" en schrijf het cijfer in decisions.csv (0 van de 17 afwijkingen heeft er een). Zijn twee opties gelijk (minder dan 1 verwacht punt verschil), zeg dan "gelijk, jouw keuze" en noem wat de doorslag kan geven.
