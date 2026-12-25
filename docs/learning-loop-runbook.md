@@ -68,12 +68,15 @@ Condition: the deadline of the current gameweek has passed and its brief has no 
   say so, and compare with the draft or the chosen XI in the brief instead.
 - What the rivals did: this is the first moment it can be read. The FPL publishes a gameweek's transfers, chips and picks only
   once its deadline has passed. Dispatch the history workflow
-  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), git pull, and write
-  "### What the rivals did (auto)" under the verification: for the leader and every manager within 30 points of us the
-  transfers made, a chip played, the captain, and the players in his eleven that we do not have. One sentence on what it
+  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), git pull, run
+  `python3 scripts/research.py rivals` (after a deadline its last column holds the transfers made for the gameweek that has
+  just locked) and read the snapshot's `rivals` block (captain, chip, eleven). Write "### What the rivals did (auto)" under
+  the verification: for the leader and every manager within 30 points of us the transfers made, a chip played, the
+  captain, and the players in his eleven that we do not have. One sentence on what it
   means for protecting against or attacking the leader (rule 18).
-- Commit and push. Message, three lines at most: "je team staat erin zoals afgesproken" or the differences; what the leader
-  and the closest rivals did (transfers, chip, captain).
+- Commit and push. Message only on a difference, on a missing LOCKED block, or on news from the rivals that changes how to
+  read the league: a chip played by the leader or by a manager within 30 points of us, or four or more transfers by one of
+  them. Three lines at most, in plain language. Otherwise the brief holds it and no message goes out.
 
 ## Step C — decide prep
 Condition: the next deadline is between 60 and 3 hours away (the final team is due three hours before it, so a later prep
