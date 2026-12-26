@@ -74,9 +74,20 @@ Condition: the deadline of the current gameweek has passed and its brief has no 
   the verification: for the leader and every manager within 30 points of us the transfers made, a chip played, the
   captain, and the players in his eleven that we do not have. One sentence on what it
   means for protecting against or attacking the leader (rule 18).
-- Commit and push. Message only on a difference, on a missing LOCKED block, or on news from the rivals that changes how to
-  read the league: a chip played by the leader or by a manager within 30 points of us, or four or more transfers by one of
-  them. Three lines at most, in plain language. Otherwise the brief holds it and no message goes out.
+- What to expect and what to watch: `python3 scripts/league_sim.py --out docs/outputs/gwNN/league-after-deadline.md`
+  (every team in the league as saved, played out on the model's draws for this gameweek; it finds the last snapshot from
+  before the deadline by itself and refuses a snapshot taken before the deadline). Write "### What to expect and what to
+  watch (auto)" under the rivals: for us, the leader and every manager within 30 points the expected score, the range, "we
+  minus him" and how often we score more; our place after the round; the match-by-match table against the leader. Copy the
+  script's lines on what the model cannot see, and for every player it names there (somebody back from an injury) read the
+  news on a page fetched in this run and say what it does to the comparison. Write the edge as small or large, never as
+  points in the bank: over GW7-16 the model had us ahead of the leader in 8 rounds of 10 and we scored more in 4.
+- Commit and push. Message after every deadline (since 26 Dec 2026, when Erik asked for exactly this within the hour): at
+  most eight short lines in plain Dutch. Our team is in as agreed, or what differs. What the leader and each manager
+  within 30 points did: transfers, chip, captain; "nothing, the same team as last week" when that is what the picks show.
+  What the model expects for us and for them, with the one thing it cannot see. The two or three matches that move the gap
+  most, with kick-off in Dutch time and what to look for in each. The time of the team sheet of our captain's match.
+  When this run comes after the first matches of the round, say so and leave out the matches already played.
 
 ## Step C — decide prep
 Condition: the next deadline is between 60 and 3 hours away (the final team is due three hours before it, so a later prep
