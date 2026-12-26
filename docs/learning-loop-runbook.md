@@ -128,6 +128,8 @@ last hour a finding comes too late to act on: skip the step and write nothing.
 - If the final team or the chosen XI holds a transfer that the snapshot's picks do not show yet, run
   `python3 scripts/learn.py prereg --plan "Out>In" ["Out>In" ...]` (Name:CLUB when a name is not unique) and put its block
   under the check, so the model line-up, the level band, the shadow pick and the club count describe the squad that plays.
+  Paste the block whole, with its first line ("### Pre-registration (auto) ..."): `learn.py due` reads that line to see how
+  fresh the pre-registration is.
 - Message: "alles groen" or the change, the reason and the source.
 
 ## Rules
@@ -140,5 +142,7 @@ last hour a finding comes too late to act on: skip the step and write nothing.
   every table and message, and nothing provisional is written under data/.
 - A link comes only from a page fetched in this run. Counts of rivals leave out our own entry.
 - Never state a price, flag, score or squad from memory.
+- The time in a heading comes from `date -u` at the moment of writing, never from an estimate (24 and 26 Dec 2026: a heading
+  was dated after its own commit).
 - If a push is refused, put the text you would have committed in the message to Erik.
 - No betting content; odds are information only.
