@@ -122,15 +122,20 @@ than 11 hours when the deadline is within 9 hours (the last prep, on deadline da
 ## Step D — pre-LOCKED check
 Condition: the next deadline is between 9 hours and 1 hour away and the brief has a LOCKED block or a chosen XI. Inside the
 last hour a finding comes too late to act on: skip the step and write nothing.
-- Recheck flags, press conferences and predicted line-ups for the chosen XI and captain. Write
-  "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item. If a starter drops below likely or the
-  captain has a minutes doubt, say exactly which change the rules ask for. Commit and push.
+- Recheck flags, press conferences and predicted line-ups for all 15, not only for the captain and the new players: one
+  predicted line-up per club in the squad, named with its link and its date, and a second one for the captain and for every
+  player bought this week. Write "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item, and
+  under it a table of the 15 (player, club, starts this season, in the predicted line-up or not, source), so that "is
+  everyone playing?" is answered before Erik asks (26 Dec 2026: he asked 40 minutes before the deadline and the line-ups
+  of five of our clubs had not been read that day). If a starter drops below likely or the captain has a minutes doubt,
+  say exactly which change the rules ask for. Commit and push.
 - If the final team or the chosen XI holds a transfer that the snapshot's picks do not show yet, run
   `python3 scripts/learn.py prereg --plan "Out>In" ["Out>In" ...]` (Name:CLUB when a name is not unique) and put its block
   under the check, so the model line-up, the level band, the shadow pick and the club count describe the squad that plays.
   Paste the block whole, with its first line ("### Pre-registration (auto) ..."): `learn.py due` reads that line to see how
   fresh the pre-registration is.
-- Message: "alles groen" or the change, the reason and the source.
+- Message: "alles groen" or the change, the reason and the source; one line on how many of the 15 stand in a predicted
+  line-up of their club and who does not; and that the team sheets come only after the deadline, so nobody is certain.
 
 ## Rules
 - One gameweek is one observation: write proposals, never rule changes.
