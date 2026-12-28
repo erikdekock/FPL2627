@@ -1,21 +1,21 @@
-xp table xp_gw18-27.csv · snapshot fpl_2026-12-28T172052Z.json · horizon GW18-27 · team value £102.6
+xp table xp_gw18-27.csv · snapshot fpl_2026-12-28T204255Z.json · horizon GW18-27 · team value £102.6
 
 === WILDCARD draft · min tag likely · cost £100.7 of £102.3 (bank £1.6) ===
 pos name          team £     tag      own%   gw18   gw19   gw20   gw21   gw22   gw23   gw24   gw25   gw26   gw27    dec
 GK  Tzolakis      HUL  4.7   nailed   15.2   5.01   4.86   4.64   4.74   4.95   5.30   3.93   5.38   4.31   4.56  24.84
 GK  Trafford      LEE  5.2   nailed   11.5   4.78   5.36   4.61   4.79   4.89   5.01   5.00   4.86   4.87   4.97  25.34
 DEF Silva         BOU  5.3   nailed    7.8   5.18   5.17   3.85   6.14   4.72   5.94   4.43   4.41   6.04   5.33  26.18
-DEF Hill          BOU  6.0   nailed   13.5   4.98   5.01   3.92   5.82   4.71   5.71   4.50   4.38   5.66   5.17  25.49
+DEF Hill          BOU  6.0   nailed   13.6   4.98   5.01   3.92   5.82   4.71   5.71   4.50   4.38   5.66   5.17  25.49
 DEF De Cuyper     BHA  5.8   nailed   56.2   4.93   6.58   5.87   4.74   5.37   5.15   6.08   5.46   5.80   5.96  28.66
 DEF Vuskovic      BHA  5.6   nailed   15.3   4.63   5.27   5.04   4.27   4.62   4.59   5.30   4.58   5.22   5.06  24.92
 DEF Muharemović   LEE  5.5   nailed   16.2   4.59   5.26   4.47   4.57   4.81   4.90   4.88   4.69   4.75   4.83  24.60
-MID Tavernier     BOU  6.7   nailed   29.9   5.53   5.35   4.22   6.19   4.69   5.77   4.32   4.73   6.35   5.39  27.03
-MID Barnes        NEW  6.7   nailed   27.1   5.13   4.83   5.13   5.58   4.16   4.57   4.78   5.48   4.41   5.05  25.54
-MID Gibbs-White   NFO  7.9   nailed   13.4   4.91   5.94   5.38   4.60   5.42   5.09   5.33   5.19   6.27   5.02  27.25
-MID Ødegaard      ARS  6.8   nailed   20.9   4.89   5.87   5.00   4.53   5.22   4.38   4.82   5.18   5.51   5.06  26.11
-MID Groß          BHA  6.4   nailed   49.8   4.62   6.39   5.55   4.82   5.35   5.04   5.52   5.56   5.19   5.68  27.58
+MID Tavernier     BOU  6.7   nailed   29.6   5.53   5.35   4.22   6.19   4.69   5.77   4.32   4.73   6.35   5.39  27.03
+MID Barnes        NEW  6.7   nailed   27.4   5.13   4.83   5.13   5.58   4.16   4.57   4.78   5.48   4.41   5.05  25.54
+MID Gibbs-White   NFO  7.9   nailed   13.3   4.91   5.94   5.38   4.60   5.42   5.09   5.33   5.19   6.27   5.02  27.25
+MID Ødegaard      ARS  6.8   nailed   21.1   4.89   5.87   5.00   4.53   5.22   4.38   4.82   5.18   5.51   5.06  26.11
+MID Groß          BHA  6.4   nailed   49.6   4.62   6.39   5.55   4.82   5.35   5.04   5.52   5.56   5.19   5.68  27.58
 FWD Haaland       MCI  15.9  nailed   79.1   6.71   6.64   5.79   7.22   5.74   6.48   6.93   5.90   7.50   6.30  33.57
-FWD Barry         EVE  5.7   nailed   10.6   5.14   4.27   5.37   5.38   5.21   4.46   5.43   4.75   4.89   5.24  25.78
+FWD Barry         EVE  5.7   nailed   10.4   5.14   4.27   5.37   5.38   5.21   4.46   5.43   4.75   4.89   5.24  25.78
 FWD Calvert-Lewin LEE  6.5   nailed   30.4   4.77   5.75   5.33   4.47   5.94   5.58   5.47   5.06   5.57   5.22  27.18
 GW18: XI xP 63.9 (3-4-3) · C Haaland · bench Trafford, Vuskovic, Groß, Muharemović
 GW19: XI xP 70.2 (4-4-2) · C Haaland · bench Tzolakis, Hill, Barnes, Barry
