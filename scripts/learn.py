@@ -49,7 +49,7 @@ def europe_clubs(kick):
     import datetime as dt
     for r in csv.DictReader(open(f)):
         k = kick.get(r["club"])
-        if not k: continue
+        if not k or r["competition"] == "League Cup": continue   # the calendar also holds the League Cup (situation.py)
         d = (dt.date.fromisoformat(k[:10]) - dt.date.fromisoformat(r["date"])).days
         if 0 <= d <= 3: out[r["club"]] = f"{r['competition']} {r['date']} ({d}d before)"
     return out

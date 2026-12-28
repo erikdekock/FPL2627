@@ -1,9 +1,119 @@
 club,competition,date,opponent,venue,source
-BHA,UECL,2026-11-26,Universitatea Craiova,H,uefa.com
-BOU,UEL,2026-11-26,Celta Vigo,?,FFScout team news 25 Nov
-MCI,UCL,2026-12-08,Barcelona,A,si.com 2026-27 UCL league-phase fixtures (read 3 Dec)
-ARS,UCL,2026-12-09,Real Madrid,H,si.com 2026-27 UCL league-phase fixtures (read 3 Dec)
-LIV,UCL,2026-12-09,Porto,H,si.com 2026-27 UCL league-phase fixtures (read 3 Dec)
-BOU,UEL,2026-12-10,Viktoria Plzen,H,footballwebpages.co.uk UEL 10 Dec (read 3 Dec)
-BHA,UECL,2026-12-10,Monaco,H,uefa.com Conference League matchday 5 briefing (read 9 Dec)
-BHA,UECL,2026-12-17,Panathinaikos,A,foresportia.com UECL MD6 (read 17 Dec); 21:00 local per page
+BRE,League Cup,2026-08-25,Birmingham,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+COV,League Cup,2026-08-25,Plymouth,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+HUL,League Cup,2026-08-25,Stoke,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+IPS,League Cup,2026-08-25,Leicester,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LEE,League Cup,2026-08-25,NFO,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+NFO,League Cup,2026-08-25,LEE,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+EVE,League Cup,2026-08-26,Preston,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+NEW,League Cup,2026-08-26,WestBrom,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+TOT,League Cup,2026-08-26,Charlton,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CHE,League Cup,2026-08-27,Luton,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+FUL,League Cup,2026-08-27,Wimbledon,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+AVL,UCL,2026-09-08,Club Brugge,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BOU,League Cup,2026-09-08,Lincoln,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CRY,League Cup,2026-09-08,Middlesbrough,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+HUL,League Cup,2026-09-08,SUN,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+MCI,UCL,2026-09-08,Porto,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+NEW,League Cup,2026-09-08,Millwall,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+SUN,League Cup,2026-09-08,HUL,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+ARS,UCL,2026-09-09,Napoli,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+CHE,League Cup,2026-09-09,LEE,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LEE,League Cup,2026-09-09,CHE,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LIV,UCL,2026-09-09,Atletico Madrid,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-09-10,Sabah,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+ARS,League Cup,2026-09-15,IPS,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BRE,League Cup,2026-09-15,Reading,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+FUL,League Cup,2026-09-15,WestHam,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+IPS,League Cup,2026-09-15,ARS,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LIV,League Cup,2026-09-15,TOT,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+TOT,League Cup,2026-09-15,LIV,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+AVL,League Cup,2026-09-16,COV,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BHA,League Cup,2026-09-16,MUN,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BOU,UEL,2026-09-16,Real Sociedad,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+COV,League Cup,2026-09-16,AVL,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CRY,UEL,2026-09-16,Lech Poznan,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+EVE,League Cup,2026-09-16,Wolves,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+MUN,League Cup,2026-09-16,BHA,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+SUN,UEL,2026-09-16,AZ,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+MCI,League Cup,2026-09-17,Norwich,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+ARS,UCL,2026-10-13,Lille,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-10-13,Atletico Madrid,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+AVL,UCL,2026-10-14,Fenerbahce,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2026-10-14,LASK,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2026-10-14,PSG,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BOU,UEL,2026-10-15,Sturm Graz,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2026-10-15,Lyon,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2026-10-15,Torreense,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+LIV,UCL,2026-10-20,Villarreal,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2026-10-20,AEK Athens,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+ARS,UCL,2026-10-21,Bayern,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+AVL,UCL,2026-10-21,Viking,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-10-21,Como,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BHA,UECL,2026-10-22,Jablonec,A,Wikipedia 2026-27 Conference League (read 28 Dec)
+BOU,UEL,2026-10-22,Milan,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2026-10-22,Besiktas,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2026-10-22,Lech Poznan,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+ARS,League Cup,2026-10-27,Fleetwood,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+AVL,League Cup,2026-10-28,BOU,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BHA,League Cup,2026-10-28,MCI,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BOU,League Cup,2026-10-28,AVL,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BRE,League Cup,2026-10-28,SUN,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CHE,League Cup,2026-10-28,LIV,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CRY,League Cup,2026-10-28,FUL,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+FUL,League Cup,2026-10-28,CRY,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LIV,League Cup,2026-10-28,CHE,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+MCI,League Cup,2026-10-28,BHA,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+SUN,League Cup,2026-10-28,BRE,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+EVE,League Cup,2026-10-29,NEW,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+NEW,League Cup,2026-10-29,EVE,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+AVL,UCL,2026-11-03,Barcelona,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-11-03,Roma,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+ARS,UCL,2026-11-04,Slavia Praha,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2026-11-04,Fenerbahce,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2026-11-04,RB Leipzig,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BHA,UECL,2026-11-05,Getafe,A,Wikipedia 2026-27 Conference League (read 28 Dec)
+BOU,UEL,2026-11-05,Sparta Prague,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2026-11-05,Hoffenheim,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2026-11-05,Dinamo Zagreb,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+ARS,UCL,2026-11-24,Dortmund,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+AVL,UCL,2026-11-24,Galatasaray,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2026-11-24,Napoli,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2026-11-25,Club Brugge,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-11-25,Sporting CP,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BHA,UECL,2026-11-26,Universitatea Craiova,H,Wikipedia 2026-27 Conference League (read 28 Dec)
+BOU,UEL,2026-11-26,Celta Vigo,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2026-11-26,Real Sociedad,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2026-11-26,Jagiellonia,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+AVL,UCL,2026-12-08,PSG,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2026-12-08,Barcelona,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2026-12-08,RB Leipzig,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+ARS,UCL,2026-12-09,Real Madrid,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2026-12-09,Porto,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BHA,UECL,2026-12-10,Monaco,H,Wikipedia 2026-27 Conference League (read 28 Dec)
+BOU,UEL,2026-12-10,Viktoria Plzen,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2026-12-10,Jagiellonia,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2026-12-10,Milan,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+MCI,League Cup,2026-12-15,Bradford,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BOU,League Cup,2026-12-16,LIV,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+CRY,League Cup,2026-12-16,SUN,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+LIV,League Cup,2026-12-16,BOU,H,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+SUN,League Cup,2026-12-16,CRY,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+BHA,UECL,2026-12-17,Panathinaikos,A,Wikipedia 2026-27 Conference League (read 28 Dec)
+EVE,League Cup,2026-12-17,Fleetwood,A,givemesport.com and nbcsports.com League Cup 2026-27 (read 28 Dec)
+AVL,UCL,2027-01-19,Dortmund,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2027-01-19,Inter,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+ARS,UCL,2027-01-20,Real Betis,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2027-01-20,Lens,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2027-01-20,Bayern,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BOU,UEL,2027-01-21,Lillestrom,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2027-01-21,Sparta Prague,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2027-01-21,Anderlecht,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+ARS,UCL,2027-01-27,Sabah,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+AVL,UCL,2027-01-27,Slavia Praha,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+LIV,UCL,2027-01-27,Lens,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MCI,UCL,2027-01-27,Sporting CP,H,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+MUN,UCL,2027-01-27,Villarreal,A,si.com 2026-27 UCL league-phase fixtures (read 28 Dec)
+BOU,UEL,2027-01-28,Hapoel Beer Sheva,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+CRY,UEL,2027-01-28,Salzburg,A,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep
+SUN,UEL,2027-01-28,Levski Sofia,H,Wikipedia 2026-27 Europa League (read 28 Dec); matchday 1 was 16 or 17 Sep

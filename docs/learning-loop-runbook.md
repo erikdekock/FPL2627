@@ -104,6 +104,10 @@ than 11 hours when the deadline is within 9 hours (the last prep, on deadline da
   predicted line-ups) plus the API flags. A minutes claim needs two sources or an official flag.
 - Add every European fixture of a club in our 15 in the last or next 4 days to data/europe_calendar.csv
   (club short name, competition, date, opponent, venue, source) and rerun prereg.
+- Whole-picture check: add this week's press lines to data/press_notes.csv (gw, club, player or empty, tone + or -, note, link,
+  date read) and any manager change to data/managers.csv, then
+  `python3 scripts/situation.py sheet --names "<candidates>" --out docs/outputs/gwNN/whole-picture.md`. Copy the players whose
+  order changes against the model into the brief. It is advice for level players; it never moves the captain.
 - Rivals and research pack: dispatch the history workflow
   (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), wait a few minutes, git pull,
   then `python3 scripts/research.py all --xp <new file> --out docs/outputs/gwNN/research-pack.md` (read-only). From its league

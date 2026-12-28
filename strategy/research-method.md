@@ -59,6 +59,7 @@ The technical names stay inside the files that scripts and the scheduled task re
 | 3 | The research pack | `python3 scripts/season_audit.py extract`, then `python3 scripts/research.py all --names <candidates> --teams <clubs> --plan "Out>In" --force <names> --out docs/outputs/gwNN/research-pack.md` (add `--provisional` and `--xp` in a provisional round). Tables: positions, players, rivals, fixtures, form, structures, history. |
 | 4 | Transfers | `one_transfer.py`, `two_transfer.py`, `multi_plan.py` (the cautious one: it charges for every move), `scenario_sim.py`. When they disagree by less than 1 point a week, the options are level: say so and name what breaks the tie. |
 | 5 | Press | Web search with the season and the month in the query, then fetch the page and check its date. A minutes claim needs two sources or an official flag. |
+| 5b | The whole picture | `data/press_notes.csv` first, then `python3 scripts/situation.py sheet`: home or away, form of both teams, rest, Europe and cups, new manager, missing regulars, press mood, per match and per player (since 28 Dec 2026, Erik's request). |
 | 6 | Write | Create the document first with its section headings, then fill it section by section. |
 | 7 | Check | The list in section 5. |
 | 8 | Bank | Export the document as markdown with a neutral byline to `docs/outputs/gwNN/`, add the summary to the brief, update `data/watchlist.csv`, commit and push, reply in Dutch. |
