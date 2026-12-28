@@ -17,9 +17,9 @@ SHORT = {"6756883": "Erik", "41757": "Alex", "6913443": "Jason", "888210": "Thom
 # Kept by the review chat (one entry per reviewed gameweek): was the app equal to the final team at the deadline?
 # GW11 and GW13 had no final-team block (rule 4a). Source: briefs/GWxx.md, section "Verification".
 ROUGH = {"BB": 15, "FH": 10, "WC": 15, "TC": 9}   # rough value of a chip in points, for the catch-up row only
-EXECUTION = {11: False, 12: True, 13: False, 14: True, 15: True, 16: True}
+EXECUTION = {11: False, 12: True, 13: False, 14: True, 15: True, 16: True, 17: True}
 # Kept by the review chat: Brier score of our forecast lines and the chip line (docs/audits/2026-12-gw16.md).
-BRIER = ("0.152", "15 forecasts, GW13–16")
+BRIER = ("0.134", "18 forecasts, GW13–17")
 CHIP_LINE = ("8 days", "TC1, GW16", "green")
 
 
