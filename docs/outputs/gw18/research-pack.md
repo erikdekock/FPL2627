@@ -4,7 +4,7 @@ Made by `scripts/research.py all`. Evidence for the research document, not a dec
 
 ## Points by position and price
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 **Points per match started, by the player's price at the time** (number of starts in brackets):
 
@@ -38,7 +38,7 @@ Caution: prices follow points, so a player who scored well now costs more. The t
 
 ## Our 15 and the candidates
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 | Player | Price | Points GW12-17 | Goals / xG | Assists / xA | Minutes, last five | Expected points GW18-20 | Fixtures | Yellow cards | Rivals who own him (* = bench) | News |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -55,14 +55,14 @@ Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the
 | Tavernier (BOU, MID) | £6.7m | 10, 1, 2, 2, 3, - | 6 / 4.9 | 1 / 3.4 | 28, 75, 71, 80, - | 5.5 + 5.3 + 4.2 = 15.1 | CRY(A) AVL(H) BHA(A) | 4 | 0/9 |  |
 | Barnes (NEW, MID) | £6.7m | 9, 15, 2, 3, 18, - | 8 / 5.2 | 4 / 2.6 | 90, 90, 75, 90, - | 5.1 + 4.8 + 5.1 = 15.1 | NFO(H) CHE(A) MUN(A) | 1 | 2/9: Alex, Kelvin |  |
 | Haaland (MCI, FWD) | £15.9m | 9, 8, 6, 6, 13, - | 16 / 13.4 | 1 / 1.3 | 90, 90, 90, 90, - | 6.7 + 6.6 + 5.8 = 19.1 | EVE(A) TOT(H) LEE(A) | 0 | 9/9: Jason, Richard, Alex, Billy, Kelvin, Thomas, Robert, R.W., Lawrence |  |
-| Calvert-Lewin (LEE, FWD) | £6.5m | 7, 2, 13, 2, 11, - | 9 / 10.2 | 2 / 0.8 | 90, 90, 90, 90, - | 4.8 + 5.8 + 5.3 = 15.8 | HUL(A) EVE(H) MCI(H) | 3 | 4/9: Alex*, Billy, Robert, R.W.* |  |
+| Calvert-Lewin (LEE, FWD) | £6.5m | 7, 2, 13, 2, 11, - | 9 / 10.2 | 2 / 0.8 | 90, 90, 90, 90, - | 4.8 + 5.8 + 5.3 = 15.8 | HUL(A) EVE(H) MCI(H) | 3 | 4/9: Alex*, Billy, Robert, R.W. |  |
 | Barry (EVE, FWD) | £5.7m | 2, 5, 8, 2, 2, - | 7 / 10.0 | 2 / 0.5 | 81, 90, 62, 90, - | 5.1 + 4.3 + 5.4 = 14.8 | MCI(H) LEE(A) AVL(H) | 0 | 0/9 |  |
 
 The model has no home and away difference per player and does not price a ban for yellow cards.
 
 ## The league: squad strength and chips
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 | Manager | Total | Gap to us | Squad strength a week (GW18-25) | Chips left | What they are worth on the model | Free transfers (estimate) | Bank | Transfers this season | Usual hours before the deadline | Transfers made for GW17 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the
 | Thomas | 1009 | -73 | 60.2 | Free Hit | Free Hit +6 to +7 in its week | 1 | £0.1m | 15 (0 points paid) | 72 | Calafiori out, Jacquet in; Ajayi out, Hume in; Belloumi out, O.Dango in |
 | Robert | 1009 | -73 | 60.2 | Free Hit | Free Hit +7 to +8 in its week | 1 | £0.2m | 20 (20 points paid) | 22 | Cash out, Pedro Porro in |
 | R.W. | 962 | -120 | 58.8 | none |  | 1 | £2.1m | 15 (4 points paid) | 140 | Kluivert out, Mbeumo in; Tavernier out, Rogers in |
-| Lawrence | 916 | -166 | 54.7 | none |  | 1 | £0.0m | 14 (0 points paid) | 5 | Rogers out, O.Dango in; Isak out, João Pedro in; Groß out, B.Fernandes in |
+| Lawrence | 921 | -161 | 54.7 | none |  | 1 | £0.0m | 14 (0 points paid) | 5 | Rogers out, O.Dango in; Isak out, João Pedro in; Groß out, B.Fernandes in |
 
 Squad strength is the expected points of the best eleven plus captain per gameweek. Chip values assume the manager picks exactly the model's squad: an upper bound. The FPL publishes a gameweek's transfers, chips and picks only once its deadline has passed, so nothing here says what a manager has done for GW18: that is read after the deadline. Never write that a rival has not moved yet.
 
@@ -84,7 +84,7 @@ Squad strength is the expected points of the best eleven plus captain per gamewe
 
 ## Fixtures on the model
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 **GW18**, deadline Tue 29 Dec 18:00 UK / 19:00 NL
 
@@ -135,7 +135,7 @@ Team strengths blend goals, chances and the FPL's ratings (scripts/xp_model.py).
 
 ## Team form
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 | Team | Last six league matches (oldest first) | Points | Goals for-against | Chances for-against (xG) | Clean sheets | Season at home | Season away |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ League matches only. A press line such as 'winless in six' may count cup and Eur
 
 ## What-if squads for our money
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 Budget £100.7m (what our 15 fetch when sold, plus the bank). Expected points of the best eleven plus captain. Differences under about 1 point a week are level.
 
@@ -169,7 +169,7 @@ Budget £100.7m (what our 15 fetch when sold, plus the bank). Expected points of
 
 ## Our season per gameweek, next to the logged choices
 
-Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the repo, see --xp) · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2026-12-28T115242Z.json` · xP `xp_gw18-27.csv` · next deadline GW18 · GW17 is provisional, not yet confirmed by the FPL.
 
 | GW | Points (average) | Against the average | League average | World rank after | League place (gap to the leader) | Transfers | Points on the bench | Chip | Captain | What the log says |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -189,6 +189,6 @@ Snapshot `fpl_2026-12-28T085038Z.json` · xP `xp_gw18-27.csv` (a run outside the
 | 14 | 44 (48) | -4 | 47 | 597,822 | 2 (-21) | 0 | 23 |  | Haaland | Written 9 Dec by the GW15 decide chat (no GW14 review held; learning-loop task was disabled 7-9 Dec). Roll. Haaland C 6 = field; Tavernier (rule 21) 2, Barry (21b) 8. 17 points left on the bench (Tzolakis 11, Vuskovic... |
 | 15 | 71 (55) | +16 | 73 | 498,717 | 2 (-28) | 0 | 29 |  | Haaland | Written 22 Dec in the GW16 review (no GW15 review was held). Roll, three free transfers into GW16: Erik kept Wirtz against the model's Wirtz -> Gibbs-White. GW15: Wirtz 3 v Gibbs-White 2 and Hall 9 v Silva 2, so rolli... |
 | 16 | 101 (68) | +33 | 83 | 324,555 | 2 (-11) | 2 | 7 | Triple Captain | Haaland | GW16 review (22 Dec). Triple Captain on Haaland v Hull at home: 13 x3 = 39, 13 more than a plain captain; rationale written eight days before, minutes gate passed on the morning, chip named on the confirm screen: the ... |
-| 17 | 61 (57) | +4 | 65 | 390,415 | 2 (-29) | 2 | 13 |  |  |  |
+| 17 | 61 (60) | +1 | 66 | 398,543 | 2 (-29) | 2 | 13 |  |  |  |
 
-Season so far: +167 against the overall average and +56 against the league's average. Rows without a log entry have not had their review yet.
+Season so far: +164 against the overall average and +56 against the league's average. Rows without a log entry have not had their review yet.
