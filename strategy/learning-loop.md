@@ -45,6 +45,9 @@ State of the evidence (1 Dec 2026):
 - Haul chance P(10+) was tried as the first tie-break and dropped: the simulation's top probabilities do not hold up (forecast 17-26%, happened 7-11%; `docs/audits/calibration.md`), and "highest P(10+)" captained worse than "highest xP" on GW2-12 (51 v 61).
 Verdict: 21b does not meet the threshold and stays a shadow rule. What the evidence does support is the band itself: candidates within 1.0 xP are a coin flip, so GW12-type losses are variance, not a rule failure.
 
+## Match check (shadow, since 28 Dec 2026)
+Among players within 0.5 expected points, prefer the one whose team is at least 10 percentage points likelier to win. `learn.py prereg` prints the swap, `eval` settles it (`match_check_delta`). Evidence at the start: +0.65 points a pair (se 0.31, 9 of 12 weeks, GW6-17). Advice only; it becomes a rule in the audit after GW20 at the earliest, on weeks it was not built on. The same block prints the realistic total from `data/eval/calibration.json`.
+
 ## What the scoreboard tracks (`data/eval/scoreboard.csv`, one row per GW)
 points v average v league mean · XI points left on the bench · captain points, loss against the best starter and
 against the leader's captain · rule 21 v 21b · model MAE and bias v ep_next · model version.

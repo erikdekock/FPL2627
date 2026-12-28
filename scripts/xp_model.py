@@ -13,8 +13,8 @@ Why every number comes from where it comes from (plain language, so Erik can arg
 
   Team strength. For each team, attack = how many goals it creates per game, defence = how many
   it concedes per game. We blend three readings: actual goals (noisy after 5 games), expected
-  goals from the API (sum of the players' xG; the keeper's expected_goals_conceded as the team
-  xGC), and FPL's own strength ratings as a prior that stops five matches from deciding everything.
+  goals from the API (sum of the players' xG; expected_goals_conceded summed over all the
+  team's keepers, per 90 minutes they played, as the team xGC), and FPL's own strength ratings as a prior that stops five matches from deciding everything.
   A fixture's expected goals = attacker's attack x defender's defence / league average, times a
   home factor. From that: P(clean sheet) = exp(-lambda), and the expected "goals conceded" penalty.
 
@@ -59,6 +59,9 @@ P_START_CAP = float(os.environ.get("XP_PSTART_CAP", "1.0"))  # challenger: nobod
 XG_W = float(os.environ.get("XP_XGW", "0.5"))            # weight of xG (v actual goals) in this season's team-strength evidence
 FINISH_K = float(os.environ.get("XP_FIN", "0.0"))       # share of (goals - xG) per 90 credited as finishing skill
 ASSIST_K = float(os.environ.get("XP_AST", "0.0"))       # share of (assists - xA) per 90 credited
+KEEPER_FIX = os.environ.get("XP_KEEPER_FIX", "1") == "1"  # xp-1.1 (28 Dec 2026): team xGC from all its keepers per 90; 0 = xp-1.0, which divided one keeper's xGC by all the team's matches
+MIN_MODEL = os.environ.get("XP_MIN", "season")            # challenger "recent": start share weighted to the latest gameweeks (0.8 a week); default off until the audit after GW20
+RECENT_DECAY = 0.8
 PROVISIONAL = os.environ.get("XP_PROVISIONAL", "0") == "1"  # research runs only: also count matches that are played but not yet confirmed
 
 
@@ -95,9 +98,11 @@ def team_strengths(bootstrap: dict, fixtures: list) -> dict:
         gf[a] += f["team_a_score"]; ga[a] += f["team_h_score"]; played[a] += 1
     # API xG: team xG = sum of players' expected_goals; team xGC = first-choice keeper's xGC
     xg, xgc = defaultdict(float), {}
+    gk_min, gk_xgc = defaultdict(float), defaultdict(float)
     for e in bootstrap["elements"]:
         xg[e["team"]] += float(e["expected_goals"])
         if e["element_type"] == 1:
+            gk_min[e["team"]] += e["minutes"]; gk_xgc[e["team"]] += float(e["expected_goals_conceded"])
             prev = xgc.get(e["team"], (0, 0.0))
             if e["minutes"] > prev[0]:
                 xgc[e["team"]] = (e["minutes"], float(e["expected_goals_conceded"]))
@@ -118,7 +123,10 @@ def team_strengths(bootstrap: dict, fixtures: list) -> dict:
         actual_att = gf[t] / p / league_gpg
         actual_def = ga[t] / p / league_gpg
         x_att = xg[t] / p / league_gpg if xg[t] else actual_att
-        x_def = xgc[t][1] / p / league_gpg if t in xgc else actual_def
+        if KEEPER_FIX:
+            x_def = gk_xgc[t] / (gk_min[t] / 90.0) / league_gpg if gk_min[t] else actual_def
+        else:
+            x_def = xgc[t][1] / p / league_gpg if t in xgc else actual_def
         prior_att = att_prior[t] / att_mean
         prior_def = def_mean / def_prior[t]  # higher defence rating -> concede less
         # weights: evidence grows with games played; at 5 games the prior still carries a third
@@ -143,6 +151,31 @@ def fixture_lambdas(fixtures: list, strengths: dict, league_gpg: float, gws: lis
     return per_team
 
 
+def recent_start_shares(elements: list, next_gw: int) -> dict:
+    """Challenger input: per player the share of matches started, the latest gameweek counting most (0.8 per week back).
+    Per-gameweek starts are the differences of the season totals in data/audit/player_gw.csv; the snapshot closes the last gap."""
+    f = os.path.join(ROOT, "data", "audit", "player_gw.csv")
+    if not os.path.exists(f):
+        return {}
+    cum = defaultdict(dict)
+    for r in csv.DictReader(open(f)):
+        if int(r["gw"]) < next_gw - 1:
+            cum[int(r["element"])][int(r["gw"])] = int(r["starts"])
+    out = {}
+    for e in elements:
+        c = dict(cum.get(e["id"], {})); c[next_gw - 1] = e["starts"]
+        num = den = 0.0; prev = (0, 0)
+        for g in sorted(c):
+            n = max(1, g - prev[0]); share = max(0.0, min(1.0, (c[g] - prev[1]) / n))
+            w = sum(RECENT_DECAY ** (next_gw - 1 - k) for k in range(g - n + 1, g + 1))
+            num += w * share; den += w; prev = (g, c[g])
+        out[e["id"]] = num / den if den else None
+    return out
+
+
+_RECENT: dict = {}
+
+
 def minutes_model(e: dict, games_played: int) -> tuple[float, float, str]:
     """Return (p_play, expected minutes if he plays, tag)."""
     status = e["status"]
@@ -151,10 +184,14 @@ def minutes_model(e: dict, games_played: int) -> tuple[float, float, str]:
     starts = e["starts"]
     gp = max(1, games_played)
     p_start = min(1.0, starts / gp)
+    if MIN_MODEL == "recent" and starts and _RECENT.get(e["id"]) is not None:
+        p_start = min(1.0, _RECENT[e["id"]])
     mins_per_start = e["minutes"] / starts if starts else 0.0
     # sub appearances: minutes that did not come from starts, ~15 min per sub appearance
     p_sub = 0.0
-    if e["minutes"] > 0 and starts < gp:
+    if MIN_MODEL == "recent" and starts:
+        p_sub = 0.3 * (1 - p_start)
+    elif e["minutes"] > 0 and starts < gp:
         sub_minutes = max(0.0, e["minutes"] - starts * mins_per_start)
         p_sub = min(1.0 - p_start, 0.5, sub_minutes / (gp * 15.0))
     chance = e.get("chance_of_playing_next_round")
@@ -241,6 +278,9 @@ def run(snapshot: str, horizon: int, out_dir: str) -> str:
     games_played = {t: strengths[t]["played"] for t in teams}
     team_avg_lambda = {t: strengths[t]["att"] * league_gpg for t in teams}
     pos_avg = position_averages(b["elements"])
+    _RECENT.clear()
+    if MIN_MODEL == "recent":
+        _RECENT.update(recent_start_shares(b["elements"], next_gw))
 
     rows = []
     for e in b["elements"]:

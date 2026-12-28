@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-MODEL_VERSION = "xp-1.0"      # bump in data/model_versions.csv when xp_model.py changes a computed number
+MODEL_VERSION = "xp-1.1"      # bump in data/model_versions.csv when xp_model.py changes a computed number
 BAND = 1.0                    # rule 21b tie band (xP); a parameter under test, see captain-backtest
 ME, JASON = "6756883", "6913443"
 P = lambda *a: os.path.join(ROOT, *a)
@@ -32,6 +32,7 @@ def load(f):
     return json.load(open(f))
 
 def xp_file(gw):
+    if os.environ.get("XP_FILE"): return os.environ["XP_FILE"]   # research runs on a file outside data/ (use with prereg --dry)
     c = sorted(glob.glob(P(f"data/xp/xp_gw{gw:02d}-*.csv")), key=os.path.getmtime)
     return c[-1] if c else None
 
@@ -52,6 +53,39 @@ def europe_clubs(kick):
         d = (dt.date.fromisoformat(k[:10]) - dt.date.fromisoformat(r["date"])).days
         if 0 <= d <= 3: out[r["club"]] = f"{r['competition']} {r['date']} ({d}d before)"
     return out
+
+MATCH_BAND, MATCH_GAP = 0.5, 0.10   # shadow line-up check: level players, and how much likelier the other club is to win
+
+def club_odds(snapshot, gw):
+    """Model chance that each club wins its match(es) in gw (fixtures averaged): {club: chance}."""
+    import math, xp_model as M
+    s = load(snapshot); b, fx = s["bootstrap"], s["fixtures"]
+    T = {t["id"]: t["short_name"] for t in b["teams"]}
+    lam = M.fixture_lambdas(fx, *M.team_strengths(b, fx), [gw])
+    pois = lambda k, m: math.exp(-m) * m ** k / math.factorial(k)
+    win = lambda f, a: sum(pois(i, f) * pois(j, a) for i in range(1, 11) for j in range(i))
+    return {T[t]: st.mean(win(x[2], x[3]) for x in g[gw]) for t, g in lam.items() if g.get(gw)}
+
+def match_check(xi, bench, xp, pos, team, win):
+    """Shadow line-up check (28 Dec 2026): when a bench player is level with a starter (under MATCH_BAND) and his club is
+    clearly likelier to win its match, start him. Outfield only. Returns the swaps [(in, out)]."""
+    xi, bench = list(xi), [i for i in bench if pos[i] != "GK"]
+    lim = {"DEF": (3, 5), "MID": (2, 5), "FWD": (1, 3)}; swaps = []
+    while True:
+        c = []
+        for i in bench:
+            for o in xi:
+                gap = win.get(team[i], 0) - win.get(team[o], 0)
+                if pos[o] == "GK" or xp[o] - xp[i] >= MATCH_BAND or gap < MATCH_GAP: continue
+                n = Counter(pos[k] for k in xi); n[pos[o]] -= 1; n[pos[i]] += 1
+                if all(a <= n[p] <= b for p, (a, b) in lim.items()): c.append((gap, xp[i] - xp[o], i, o))
+        if not c: return swaps
+        _, _, i, o = max(c); xi[xi.index(o)] = i; bench.remove(i); swaps.append((i, o))
+
+def realistic(x):
+    """What a forecast of x expected points has really returned on average (data/eval/calibration.json, xp_line)."""
+    recal("p_ge10", 0); a, b = (_CAL or {}).get("xp_line", (0.0, 1.0))
+    return a + b * x
 
 def rule21(xi, xp):
     return max(xi, key=lambda i: xp[i])
@@ -91,6 +125,12 @@ def sim_next(snapshot, keep=None, horizon=1):
     rows, _ = sim_points.simulate(snapshot, horizon=horizon, keep=keep)
     return {(r["gw"], r["id"]): r for r in rows}
 
+def opp_of(s, T, gw):
+    o = {}
+    for f in s["fixtures"]:
+        if f["event"] == gw: o[T[f["team_h"]]] = T[f["team_a"]]; o[T[f["team_a"]]] = T[f["team_h"]]
+    return o
+
 # ---------------------------------------------------------------- prereg
 def prereg(a):
     s = load(snaps()[-1]); b = s["bootstrap"]
@@ -126,7 +166,7 @@ def prereg(a):
     S = sim_next(snaps()[-1], keep=keep)
     sim = lambda i, k, d="": S.get((gw, i), {}).get(k, d)
     os.makedirs(P("data/forecasts"), exist_ok=True)
-    out = P(f"data/forecasts/gw{gw:02d}.csv")
+    out = "/dev/null" if getattr(a, "dry", False) else P(f"data/forecasts/gw{gw:02d}.csv")
     cols = ["gw", "id", "name", "team", "pos", "model_version", "xp_file", "snapshot", "tag", "p_start", "xmins", "xp",
             "p10", "p50", "p90", "p_ge10", "p_le2", "p_cs", "ep_next", "ours", "europe_flag", "actual_points", "actual_minutes"]
     with open(out, "w", newline="") as fh:
@@ -152,17 +192,21 @@ def prereg(a):
     c21 = rule21(xi, xp); c21b, why, band = rule21b(xi, xp, pos, team, pen, eur, jc)   # haul chance is display-only: it does not separate top candidates (docs/audits/calibration.md)
     clubs = Counter(team[i] for i in xi)
     n = lambda i: X[i]["name"]
+    win = club_odds(snaps()[-1], gw)
+    sw = match_check(xi, [i for i in ok if i not in xi], xp, pos, team, win)
     L = [f"### Pre-registration (auto) GW{gw} · model {MODEL_VERSION} · {xf} · snapshot {stamp(snaps()[-1])}Z" + (f" · squad after planned transfers: {', '.join(planned)}" if planned else ""),
          f"- Model XI ({form}, {tot:.1f} xP, minutes gate applied): " + ", ".join(f"{n(i)} {xp[i]:.2f}" for i in xi),
          "- Out of the gate: " + (", ".join(f"{n(i)} ({E[i]['status']}/{X[i]['tag']}: {E[i]['news'] or 'no news'})" for i in squad if i not in ok) or "nobody"),
          f"- Captain rule 21 (highest xP): **{n(c21)}** {xp[c21]:.2f}",
          f"- Captain rule 21b (shadow, band {BAND}): **{n(c21b)}** {xp[c21b]:.2f} — {why}. Band: " + ", ".join(f"{n(i)} {xp[i]:.1f} (range {sim(i,'p10','?')}-{sim(i,'p90','?')}, haul chance {recal('p_ge10', sim(i,'p_ge10',0)):.0%}, blank chance {recal('p_le2', sim(i,'p_le2',0)):.0%})" for i in sorted(band, key=lambda i: -xp[i])),
+         "- Match check (shadow, not binding): " + ("; ".join(f"{n(i)} ({team[i]} win {win[team[i]]:.0%}, {xp[i]:.2f}) for {n(o)} ({team[o]} win {win[team[o]]:.0%}, {xp[o]:.2f})" for i, o in sw) or "no swap") + ". Starters whose club is the likelier winner: " + str(sum(win.get(team[i], 0) > win.get(opp_of(s, T, gw).get(team[i], ""), 0) for i in xi)) + " of 11",
+         f"- Realistic total: this XI is forecast at {tot:.1f}; players with such forecasts have really returned about {sum(realistic(xp[i]) for i in xi):.0f}, before the captain is doubled",
          "- Warnings: " + ("; ".join(
              [f"edge under the band ({xp[c21] - sorted((xp[i] for i in xi), reverse=True)[1]:.2f} xP to the next candidate)"] * (len(band) > 1)
              + [f"club stack {c} x{k}" for c, k in clubs.items() if k >= 3]
              + [f"Europe within 3 days: {c} ({v})" for c, v in eur.items() if c in clubs]
              + [f"rule-21 captain is a {pos[c21]}"] * (pos[c21] in ("DEF", "GK"))) or "none"),
-         f"- Forecast log written: data/forecasts/gw{gw:02d}.csv ({len(keep & set(X))} players)."]
+         "- Dry run: no forecast log written." if getattr(a, "dry", False) else f"- Forecast log written: data/forecasts/gw{gw:02d}.csv ({len(keep & set(X))} players)."]
     print("\n".join(L))
 
 # ---------------------------------------------------------------- eval
@@ -220,6 +264,14 @@ def evaluate(a):
             if all(i in hr and hr[i].get("p_ge10") not in (None, "") for i in xi): haul = {i: float(hr[i]["p_ge10"]) for i in xi}
         c21 = rule21(xi, xp); c21b, why, _ = rule21b(xi, xp, posn, team, pen, europe_clubs(kick), pjc)
         sh = {"rule21": E[c21]["web_name"], "rule21_pts": pts[c21], "rule21b": E[c21b]["web_name"], "rule21b_pts": pts[c21b], "why": why}
+    mc = None    # shadow line-up check on the XI we saved (before automatic substitutions)
+    if pre and all(i in xp for i in squad):
+        off = {x["element_in"]: x["element_out"] for x in pk["automatic_subs"]}
+        saved = [off.get(i, i) for i in xi] if len(xi) == 11 else []
+        ok = [i for i in squad if i not in saved and X[i]["tag"] in ("nailed", "likely")]
+        if saved:
+            sw = match_check(saved, ok, xp, posn, team, club_odds(pre_f[-1], gw))
+            mc = {"swaps": [(E[i]["web_name"], pts[i], E[o]["web_name"], pts[o]) for i, o in sw], "delta": sum(pts[i] - pts[o] for i, o in sw)}
     # model error
     def err(ids, fc):
         v = [(fc[i] - pts[i]) for i in ids if i in fc]
@@ -228,8 +280,10 @@ def evaluate(a):
     comp = {p: err([i for i in top if posn[i] == p], xp) for p in ("GK", "DEF", "MID", "FWD")}
     club_bias = sorted(((round(st.mean(xp[i] - pts[i] for i in top if team[i] == c), 2), c) for c in set(team[i] for i in top)
                         if sum(1 for i in top if team[i] == c) >= 4), reverse=True)
+    fl0 = P(f"data/forecasts/gw{gw:02d}.csv"); ver = MODEL_VERSION    # the version that made the forecast, not today's
+    if os.path.exists(fl0): ver = next((r.get("model_version") for r in csv.DictReader(open(fl0))), None) or ver
     res = {
-        "gw": gw, "snapshot": os.path.basename(f), "xp_file": xf, "model_version": MODEL_VERSION,
+        "gw": gw, "snapshot": os.path.basename(f), "xp_file": xf, "model_version": ver,
         "points": h["points"], "average": cur["average_entry_score"], "league_mean": round(st.mean(league), 1),
         "gw_rank": h["rank"], "overall_rank": h["overall_rank"], "bench_points": h["points_on_bench"],
         "xi_raw": raw, "xi_best_possible": bx, "xi_left": bx - raw,
@@ -239,7 +293,7 @@ def evaluate(a):
         "field_captain": E[cur["most_captained"]]["web_name"] if cur.get("most_captained") else None,
         "field_captain_pts": pts.get(cur.get("most_captained")), "shadow_captain": sh,
         "transfers": [(E[t["element_out"]]["web_name"], pts[t["element_out"]], E[t["element_in"]]["web_name"], pts[t["element_in"]])
-                      for t in s["transfers"] if t["event"] == gw], "hit": h["event_transfers_cost"],
+                      for t in s["transfers"] if t["event"] == gw], "hit": h["event_transfers_cost"], "match_check": mc,
         "mae_model_own15": err(squad, xp)[0], "mae_ep_own15": err(squad, ep)[0],
         "mae_model_top": err(top, xp)[0], "mae_ep_top": err(top, ep)[0], "bias_model_top": err(top, xp)[1], "n_top": len(top),
         "by_position": comp, "club_bias_top3_over": club_bias[:3], "club_bias_top3_under": club_bias[-3:],
@@ -258,19 +312,20 @@ def evaluate(a):
             w = csv.DictWriter(fh, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
     # season scoreboard (one row per GW, rewritten idempotently)
     sb = P("data/eval/scoreboard.csv"); keys = ["gw", "points", "average", "league_mean", "xi_left", "bench_points", "captain", "captain_pts",
-        "best_captain_pts", "captain_loss_vs_best", "captain_vs_leader", "rule21_pts", "rule21b_pts", "mae_model_top", "mae_ep_top", "bias_model_top", "model_version"]
+        "best_captain_pts", "captain_loss_vs_best", "captain_vs_leader", "rule21_pts", "rule21b_pts", "mae_model_top", "mae_ep_top", "bias_model_top", "model_version", "match_check_delta"]
     old = [r for r in csv.DictReader(open(sb))] if os.path.exists(sb) else []
-    row = {k: res.get(k) for k in keys}; row["rule21_pts"] = sh and sh["rule21_pts"]; row["rule21b_pts"] = sh and sh["rule21b_pts"]
+    row = {k: res.get(k) for k in keys}; row["rule21_pts"] = sh and sh["rule21_pts"]; row["rule21b_pts"] = sh and sh["rule21b_pts"]; row["match_check_delta"] = mc["delta"] if mc else None
     old = [r for r in old if int(r["gw"]) != gw] + [row]
     with open(sb, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(sorted(old, key=lambda r: int(r["gw"])))
     dec = [r for r in csv.DictReader(open(P("data/decisions.csv"))) if r["gw"] == str(gw)]
-    M = [f"# GW{gw} evaluation (auto) · model {MODEL_VERSION} · {xf} · scores from {os.path.basename(f)}", "",
+    M = [f"# GW{gw} evaluation (auto) · model {ver} · {xf} · scores from {os.path.basename(f)}", "",
          f"**{res['points']} pts** v average {res['average']} v league mean {res['league_mean']} · GW rank {res['gw_rank']:,} · OR {res['overall_rank']:,} · bench {res['bench_points']}", "",
          "## Decisions", "| Decision | What we did | Result | Against the alternative |", "|---|---|---|---|",
          f"| XI | {len(xi)} starters | {raw} raw | {bx} was possible from the 15: **{bx - raw} left** |",
          f"| Captain | {res['captain']} | {pts[cap]} (x2) | best in XI {res['best_captain_in_xi']} {pts[bestcap]}: **{pts[bestcap] - pts[cap]:+d} missed**; leader's C {res['leader_captain']} {res['leader_captain_pts']}: {res['captain_vs_leader']:+d}; field C {res['field_captain']} {res['field_captain_pts']} |"]
     if sh: M.append(f"| Captain rules (shadow) | rule 21 → {sh['rule21']} · rule 21b → {sh['rule21b']} ({sh['why']}) | {sh['rule21_pts']} v {sh['rule21b_pts']} | 21b minus 21: {sh['rule21b_pts'] - sh['rule21_pts']:+d} |")
+    if mc: M.append("| Match check (shadow) | " + ("; ".join(f"{i} for {o}" for i, _, o, _ in mc["swaps"]) or "no swap") + " | " + ("; ".join(f"{a} v {b}" for _, a, _, b in mc["swaps"]) or "-") + f" | {mc['delta']:+d} |")
     for o, po, i, pi in res["transfers"]: M.append(f"| Transfer | {o} → {i} | {i} {pi} v {o} {po} | this GW {pi - po:+d} (judge over the horizon, not one week) |")
     M += [f"| Bench | order as played | {res['bench_points']} on the bench | autosubs: {len(pk['automatic_subs'])} |", "",
           "## Decision log rows for this GW (process and outcome are graded in the review chat)", "| id | type | A | status | outcome |", "|---|---|---|---|---|"]
@@ -363,7 +418,10 @@ def calibration(a):
                 b[i] = [b[i + 1][0], b[i][1] + b[i + 1][1], b[i][2] + b[i + 1][2]]; del b[i + 1]; i = max(0, i - 1)
             else: i += 1
         return [[round(x[0], 3), round(x[1] / x[2], 3), x[2]] for x in b]
-    json.dump({"fitted_on": f"GW{min(q[0] for q in rows)}-{max(q[0] for q in rows)}", "n": len(rows),
+    q = [(x[1]["xp"], x[2]) for x in rows if x[1]["xp"] >= 2.5 and x[1]["tag"] in ("nailed", "likely") and x[0] >= 6]
+    mx, my = st.mean(a for a, _ in q), st.mean(b for _, b in q)
+    slope = sum((a - mx) * (b - my) for a, b in q) / sum((a - mx) ** 2 for a, _ in q)
+    json.dump({"xp_line": [round(my - slope * mx, 3), round(slope, 3)], "xp_line_n": len(q), "fitted_on": f"GW{min(q[0] for q in rows)}-{max(q[0] for q in rows)}", "n": len(rows),
                "p_ge10": pav(lambda q: q[1]["p_ge10"], lambda q: q[2] >= 10, [0, .03, .06, .09, .12, .15, .20, 1.01]),
                "p_le2": pav(lambda q: q[1]["p_le2"], lambda q: q[2] <= 2, [0, .2, .3, .4, .5, .6, .8, 1.01])},
               open(P("data/eval/calibration.json"), "w"), indent=1)
@@ -508,6 +566,7 @@ def due(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("prereg"); pr.add_argument("--plan", nargs="*", default=[], help='planned transfers, each "Out>In" (web names; Name:CLUB when a name is not unique); applied to the squad before the model XI, the captain rules and the warnings')
+    pr.add_argument("--dry", action="store_true", help="print only; for provisional research runs with XP_FILE and XP_PROVISIONAL=1")
     e = sub.add_parser("eval"); e.add_argument("--gw", type=int); sub.add_parser("captain-backtest"); sub.add_parser("calibration")
     d = sub.add_parser("due"); d.add_argument("--now", help="UTC time to test with, 2026-12-28T17:47:00Z; default: the clock"); d.add_argument("--snapshot", help="snapshot file to test with; default: the newest")
     a = ap.parse_args(); {"prereg": prereg, "eval": evaluate, "captain-backtest": captain_backtest, "calibration": calibration, "due": due}[a.cmd](a)
