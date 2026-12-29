@@ -68,7 +68,9 @@ Condition: the deadline of the current gameweek has passed and its brief has no 
   say so, and compare with the draft or the chosen XI in the brief instead.
 - What the rivals did: this is the first moment it can be read. The FPL publishes a gameweek's transfers, chips and picks only
   once its deadline has passed. Dispatch the history workflow
-  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`), git pull, run
+  (`gh api -X POST repos/erikdekock/FPL2627/actions/workflows/history.yml/dispatches -f ref=main`; only once the snapshot run
+  has pushed: started in the same second, the later of the two pushes is refused and that run fails, as on 29 Dec 2026),
+  git pull, run
   `python3 scripts/research.py rivals` (after a deadline its last column holds the transfers made for the gameweek that has
   just locked) and read the snapshot's `rivals` block (captain, chip, eleven). Write "### What the rivals did (auto)" under
   the verification: for the leader and every manager within 30 points of us the transfers made, a chip played, the
