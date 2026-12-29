@@ -89,6 +89,9 @@ Condition: the deadline of the current gameweek has passed and its brief has no 
   within 30 points did: transfers, chip, captain; "nothing, the same team as last week" when that is what the picks show.
   What the model expects for us and for them, with the one thing it cannot see. The two or three matches that move the gap
   most, with kick-off in Dutch time and what to look for in each. The time of the team sheet of our captain's match.
+  Team sheets are published 75 minutes before kick-off: for a match that starts within that time, read the line-up on a
+  page fetched in this run (check its date and time; club sites often return a page from an earlier season) and say
+  whether our players start. A sheet that is only minutes old is often not findable yet: say that it was not read.
   When this run comes after the first matches of the round, say so and leave out the matches already played.
 
 ## Step C — decide prep
