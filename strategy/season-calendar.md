@@ -1,8 +1,8 @@
 # Season Calendar — FPL 2026/27
 
-Auto-generated from the FPL API on 2027-01-01 18:03 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
+Auto-generated from the FPL API on 2027-01-01 19:11 UTC. Do not edit by hand — `scripts/make_deadlines.py` rewrites this file daily, so it follows the API when TV picks move kickoffs.
 
-**Next deadline — GW19: Fri 01 Jan 2027 19:30 CET** (UK: Fri 01 Jan 2027 18:30 GMT)
+**Next deadline — GW20: Tue 05 Jan 2027 19:00 CET** (UK: Tue 05 Jan 2027 18:00 GMT)
 
 Deadlines are 90 minutes before each round's first kickoff. No grace period.
 
@@ -41,14 +41,14 @@ Deadlines are 90 minutes before each round's first kickoff. No grace period.
 | 16 | Sat 19 Dec 2026 12:00 CET | Sat 19 Dec 2026 11:00 GMT | ✅ done |
 | 17 | Sat 26 Dec 2026 12:00 CET | Sat 26 Dec 2026 11:00 GMT | ✅ done |
 | 18 | Tue 29 Dec 2026 19:00 CET | Tue 29 Dec 2026 18:00 GMT | ✅ done |
-| 19 | Fri 01 Jan 2027 19:30 CET | Fri 01 Jan 2027 18:30 GMT | ▶️ current |
+| 19 | Fri 01 Jan 2027 19:30 CET | Fri 01 Jan 2027 18:30 GMT |  |
 
 ## Phase 4 Winter rebuild — GW20–26
 *January entrants · WC2*
 
 | GW | Deadline (NL) | Deadline (UK) | Status |
 |---|---|---|---|
-| 20 | Tue 05 Jan 2027 19:00 CET | Tue 05 Jan 2027 18:00 GMT |  |
+| 20 | Tue 05 Jan 2027 19:00 CET | Tue 05 Jan 2027 18:00 GMT | ▶️ current |
 | 21 | Sat 16 Jan 2027 12:00 CET | Sat 16 Jan 2027 11:00 GMT |  |
 | 22 | Sat 23 Jan 2027 14:30 CET | Sat 23 Jan 2027 13:30 GMT |  |
 | 23 | Sat 30 Jan 2027 12:00 CET | Sat 30 Jan 2027 11:00 GMT |  |
