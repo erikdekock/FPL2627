@@ -1,4 +1,4 @@
-xp table xp_gw19-28.csv · snapshot fpl_2026-12-31T214042Z.json · horizon GW19-28 · team value £102.5
+xp table xp_gw19-28.csv · snapshot fpl_2027-01-01T055226Z.json · horizon GW19-28 · team value £102.5
 
 === WILDCARD draft · min tag likely · cost £102.2 of £102.2 (bank £0.0) ===
 pos name          team £     tag      own%   gw19   gw20   gw21   gw22   gw23   gw24   gw25   gw26   gw27   gw28    dec
