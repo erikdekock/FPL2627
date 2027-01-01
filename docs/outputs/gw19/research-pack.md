@@ -4,27 +4,27 @@ Made by `scripts/research.py all`. Evidence for the research document, not a dec
 
 ## Points by position and price
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 **Points per match started, by the player's price at the time** (number of starts in brackets):
 
 | Position | under £5.0m | £5.0m to £5.9m | £6.0m to £7.4m | £7.5m to £9.4m | £9.5m and up | All | Points per start per £m |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GK | 3.38 (176) | 3.53 (147) | 4.35 (17) |  |  | 3.49 | 0.71 |
-| DEF | 3.30 (907) | 3.83 (452) | 3.96 (56) | 5.12 (17) |  | 3.51 | 0.73 |
-| MID | 3.11 (270) | 3.40 (851) | 4.36 (368) | 4.57 (104) | 5.13 (39) | 3.68 | 0.64 |
-| FWD | 3.25 (4) | 3.92 (166) | 4.29 (102) | 5.14 (44) | 6.84 (19) | 4.35 | 0.65 |
+| GK | 3.41 (188) | 3.53 (154) | 4.22 (18) |  |  | 3.50 | 0.71 |
+| DEF | 3.29 (961) | 3.83 (473) | 3.92 (62) | 4.94 (18) |  | 3.50 | 0.73 |
+| MID | 3.09 (295) | 3.42 (899) | 4.40 (387) | 4.78 (110) | 5.15 (41) | 3.71 | 0.64 |
+| FWD | 2.50 (6) | 3.91 (173) | 4.29 (106) | 5.28 (47) | 6.60 (20) | 4.34 | 0.65 |
 
 **Regular starters (11+ starts), points per start by price today** (number of players, then the best three):
 
 | Position | under £5.0m | £5.0m to £5.9m | £6.0m to £7.4m | £7.5m to £9.4m | £9.5m and up |
 | --- | --- | --- | --- | --- | --- |
 | GK | 3.1 (11): Tzolakis 4.9, Kinsky 4.1, Roefs 3.9 | 4.0 (8): Verbruggen 5.5, Trafford 5.1, A.Becker 3.9 | 4.2 (1): Raya 4.2 |  |  |
-| DEF | 3.4 (53): Bogle 5.4, Konsa 5.3, Elvedi 5.0 | 4.2 (23): De Cuyper 6.5, Vuskovic 5.9, Gvardiol 5.5 | 4.4 (3): Hill 4.8, Tarkowski 4.4, Virgil 4.0 | 4.9 (1): Gabriel 4.9 |  |
+| DEF | 3.4 (52): Konsa 5.3, Elvedi 5.0, O'Nien 4.9 | 4.3 (24): De Cuyper 6.5, Vuskovic 5.9, Gvardiol 5.5 | 4.4 (3): Hill 4.8, Tarkowski 4.4, Virgil 4.0 | 4.9 (1): Gabriel 4.9 |  |
 | MID | 3.0 (14): Sakamoto 3.8, Schlager 3.7, N.Angulo 3.6 | 4.0 (39): Schade 5.7, Ayari 5.3, Kluivert 5.2 | 4.8 (19): Barnes 6.4, Manzambi 6.2, Groß 6.0 | 5.0 (5): Wirtz 6.2, Rogers 5.4, Gibbs-White 4.7 | 5.1 (2): B.Fernandes 5.9, Palmer 4.4 |
 | FWD |  | 4.3 (7): Kostoulas 5.7, McBurnie 5.2, Barry 4.6 | 5.0 (4): N.Jackson 5.5, Calvert-Lewin 5.1, Evanilson 5.0 | 4.6 (3): Havertz 4.9, Isak 4.7, Thiago 4.2 | 7.1 (1): Haaland 7.1 |
 
-Each extra £1.0m buys this many points per start among regular starters: GK +0.75, DEF +0.58, MID +0.46, FWD +0.25.
+Each extra £1.0m buys this many points per start among regular starters: GK +0.75, DEF +0.59, MID +0.46, FWD +0.25.
 Caution: prices follow points, so a player who scored well now costs more. The tables show where the points were, not a law.
 
 **Top scorers per position** (points, price, points per start, rivals who own him):
@@ -32,37 +32,37 @@ Caution: prices follow points, so a player who scored well now costs more. The t
 | Position | Top six |
 | --- | --- |
 | GK | Verbruggen 99 (£5.0m, 5.5, 6/9); Trafford 91 (£5.3m, 5.1, 3/9 ours); Tzolakis 88 (£4.8m, 4.9, 2/9 ours); Raya 76 (£6.2m, 4.2, 1/9); Kinsky 74 (£4.5m, 4.1, 2/9); A.Becker 71 (£5.5m, 3.9, 0/9) |
-| DEF | De Cuyper 117 (£5.9m, 6.5, 7/9 ours); Vuskovic 107 (£5.7m, 5.9, 0/9 ours); Muharemović 92 (£5.5m, 5.1, 4/9 ours); Bogle 91 (£4.9m, 5.4, 2/9); Gabriel 89 (£8.4m, 4.9, 1/9); Justin 87 (£4.6m, 4.8, 0/9) |
-| MID | Barnes 115 (£6.8m, 6.4, 3/9 ours); Groß 108 (£6.4m, 6.0, 6/9 ours); Wirtz 105 (£8.0m, 6.2, 6/9); B.Fernandes 100 (£11.8m, 5.9, 2/9); Rogers 97 (£8.1m, 5.4, 7/9); Gomez 94 (£5.1m, 5.2, 1/9) |
-| FWD | Haaland 128 (£15.9m, 7.1, 9/9 ours); N.Jackson 94 (£7.0m, 5.5, 6/9 ours); Calvert-Lewin 91 (£6.6m, 5.1, 3/9 ours); Evanilson 85 (£6.5m, 5.0, 2/9); Kostoulas 80 (£5.4m, 5.7, 0/9); Isak 80 (£9.1m, 4.7, 0/9) |
+| DEF | De Cuyper 117 (£5.9m, 6.5, 7/9 ours); Vuskovic 107 (£5.7m, 5.9, 0/9 ours); Muharemović 92 (£5.6m, 5.1, 4/9 ours); Bogle 91 (£5.0m, 5.4, 2/9); Gabriel 89 (£8.4m, 4.9, 1/9); Justin 87 (£4.6m, 4.8, 0/9) |
+| MID | Barnes 115 (£6.8m, 6.4, 3/9 ours); Groß 108 (£6.4m, 6.0, 6/9 ours); Wirtz 105 (£8.1m, 6.2, 6/9); B.Fernandes 100 (£11.8m, 5.9, 2/9); Rogers 97 (£8.2m, 5.4, 7/9); Gomez 94 (£5.1m, 5.2, 1/9) |
+| FWD | Haaland 128 (£15.9m, 7.1, 9/9 ours); N.Jackson 94 (£7.0m, 5.5, 6/9 ours); Calvert-Lewin 91 (£6.6m, 5.1, 3/9 ours); Evanilson 85 (£6.5m, 5.0, 2/9); Kostoulas 80 (£5.4m, 5.7, 0/9); Isak 80 (£9.0m, 4.7, 0/9) |
 
 ## Our 15 and the candidates
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 | Player | Price | Points GW13-18 | Goals / xG | Assists / xA | Minutes, last five | Expected points GW19-21 | Fixtures | Yellow cards | Rivals who own him (* = bench) | News |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Trafford (LEE, GK) | £5.3m | 1, 2, 11, 6, 2, - | 0 / 0.0 | 0 / 0.0 | 90, 90, 90, 90, - | 5.4 + 4.7 + 4.8 = 14.8 | EVE(H) MCI(H) TOT(A) | 0 | 3/9: Jason, Alex, Thomas |  |
-| Tzolakis (HUL, GK) | £4.8m | 3, 11, 10, 0, 4, - | 0 / 0.0 | 0 / 0.0 | 90, 90, 90, 90, - | 4.7 + 4.4 + 4.5 = 13.6 | SUN(A) NFO(A) ARS(H) | 2 | 2/9: Billy, R.W.* |  |
-| De Cuyper (BHA, DEF) | £5.9m | 5, 6, 2, 14, 10, - | 2 / 4.0 | 7 / 3.8 | 67, 90, 86, 80, - | 6.2 + 5.6 + 4.5 = 16.3 | MUN(H) BOU(H) BRE(A) | 4 | 7/9: Alex, Richard, Kelvin, Billy, Thomas, Robert, R.W. |  |
-| Silva (BOU, DEF) | £5.3m | 9, 1, 2, 10, 2, - | 1 / 2.8 | 0 / 0.8 | 90, 90, 90, 90, - | 5.3 + 4.0 + 6.2 = 15.4 | AVL(H) BHA(A) IPS(H) | 4 | 3/9: Alex*, Kelvin, Thomas |  |
-| Muharemović (LEE, DEF) | £5.5m | 1, 4, 8, 6, 1, - | 0 / 1.2 | 2 / 0.4 | 90, 90, 90, 90, - | 5.2 + 4.5 + 4.5 = 14.3 | EVE(H) MCI(H) TOT(A) | 1 | 4/9: Jason, Alex, Richard, Kelvin |  |
-| Vuskovic (BHA, DEF) | £5.7m | 5, 9, 4, 6, 8, - | 1 / 1.8 | 2 / 0.5 | 90, 90, 90, 90, - | 5.2 + 4.9 + 4.2 = 14.3 | MUN(H) BOU(H) BRE(A) | 2 | 0/9 |  |
-| Hill (BOU, DEF) | £6.0m | 8, 1, 8, 5, 4, - | 1 / 1.0 | 2 / 1.3 | 90, 90, 90, 90, - | 3.1 + 2.4 + 3.8 = 9.3 | AVL(H) BHA(A) IPS(H) | 2 | 1/9: Billy | Head injury - 75% chance of playing |
-| Groß (BHA, MID) | £6.4m | 3, 3, 10, 8, 3, - | 6 / 5.6 | 7 / 4.7 | 90, 90, 90, 90, - | 6.2 + 5.4 + 4.8 = 16.4 | MUN(H) BOU(H) BRE(A) | 4 | 6/9: Alex*, Kelvin, Billy, Thomas, Robert, R.W.* |  |
-| Gibbs-White (NFO, MID) | £7.9m | 8, 3, 2, 2, 2, - | 4 / 6.3 | 4 / 4.1 | 90, 90, 90, 90, - | 6.1 + 5.7 + 4.6 = 16.4 | FUL(H) HUL(H) MCI(A) | 0 | 1/9: Kelvin |  |
-| Barnes (NEW, MID) | £6.8m | 15, 2, 3, 18, 2, - | 10 / 6.0 | 4 / 2.7 | 90, 75, 90, 84, - | 4.9 + 5.2 + 5.9 = 16.0 | CHE(A) MUN(A) FUL(H) | 1 | 3/9: Jason, Alex, Kelvin |  |
-| Ødegaard (ARS, MID) | £6.9m | 2, 2, 15, 2, 6, - | 5 / 3.9 | 2 / 4.4 | 61, 90, 82, 90, - | 6.0 + 5.0 + 4.7 = 15.8 | IPS(H) BRE(H) HUL(A) | 1 | 3/9: Jason, Robert, Lawrence |  |
-| Tavernier (BOU, MID) | £6.6m | 1, 2, 2, 3, 2, - | 6 / 5.0 | 1 / 3.7 | 75, 71, 80, 90, - | 5.3 + 4.1 + 6.0 = 15.3 | AVL(H) BHA(A) IPS(H) | 4 | 1/9: Kelvin* |  |
-| Haaland (MCI, FWD) | £15.9m | 8, 6, 6, 13, 12, - | 16 / 13.6 | 1 / 1.3 | 90, 90, 90, 90, - | 6.4 + 5.5 + 7.0 = 18.8 | TOT(H) LEE(A) NFO(H) | 0 | 9/9: Jason, Alex, Richard, Kelvin, Billy, Thomas, Robert, R.W., Lawrence |  |
-| Calvert-Lewin (LEE, FWD) | £6.6m | 2, 13, 2, 11, 2, - | 10 / 11.0 | 2 / 0.8 | 90, 90, 90, 90, - | 5.6 + 5.2 + 4.5 = 15.3 | EVE(H) MCI(H) TOT(A) | 3 | 3/9: Alex*, Billy, Robert |  |
-| N.Jackson (AVL, FWD) | £7.0m | 2, 1, 20, 2, 9, - | 10 / 7.5 | 2 / 1.6 | 59, 90, 87, 76, - | 4.4 + 4.5 + 5.5 = 14.4 | BOU(A) EVE(A) MUN(H) | 2 | 6/9: Richard, Kelvin, Billy, Thomas, Robert, R.W.* |  |
+| Trafford (LEE, GK) | £5.3m | 1, 2, 11, 6, 2, 6 | 0 / 0.0 | 0 / 0.0 | 90, 90, 90, 90, 90 | 5.4 + 4.7 + 4.8 = 14.8 | EVE(H) MCI(H) TOT(A) | 0 | 3/9: Jason, Alex, Thomas |  |
+| Tzolakis (HUL, GK) | £4.8m | 3, 11, 10, 0, 4, 0 | 0 / 0.0 | 0 / 0.0 | 90, 90, 90, 90, 90 | 4.7 + 4.4 + 4.5 = 13.6 | SUN(A) NFO(A) ARS(H) | 2 | 2/9: Billy, R.W.* |  |
+| De Cuyper (BHA, DEF) | £5.9m | 5, 6, 2, 14, 10, 2 | 2 / 4.0 | 7 / 3.8 | 67, 90, 86, 80, 67 | 6.2 + 5.6 + 4.5 = 16.3 | MUN(H) BOU(H) BRE(A) | 4 | 7/9: Alex, Richard, Kelvin, Billy, Thomas, Robert, R.W. |  |
+| Silva (BOU, DEF) | £5.3m | 9, 1, 2, 10, 2, 9 | 1 / 2.8 | 0 / 0.8 | 90, 90, 90, 90, 90 | 5.3 + 4.0 + 6.2 = 15.4 | AVL(H) BHA(A) IPS(H) | 4 | 3/9: Alex*, Kelvin, Thomas |  |
+| Muharemović (LEE, DEF) | £5.6m | 1, 4, 8, 6, 1, 6 | 0 / 1.2 | 2 / 0.4 | 90, 90, 90, 90, 90 | 5.2 + 4.5 + 4.5 = 14.3 | EVE(H) MCI(H) TOT(A) | 1 | 4/9: Jason, Alex, Richard, Kelvin |  |
+| Vuskovic (BHA, DEF) | £5.7m | 5, 9, 4, 6, 8, 4 | 1 / 1.8 | 2 / 0.5 | 90, 90, 90, 90, 90 | 5.2 + 4.9 + 4.2 = 14.3 | MUN(H) BOU(H) BRE(A) | 2 | 0/9 |  |
+| Hill (BOU, DEF) | £6.0m | 8, 1, 8, 5, 4, 0 | 1 / 1.0 | 2 / 1.3 | 90, 90, 90, 90, 44 | 3.1 + 2.4 + 3.8 = 9.3 | AVL(H) BHA(A) IPS(H) | 2 | 1/9: Billy | Head injury - 75% chance of playing |
+| Groß (BHA, MID) | £6.4m | 3, 3, 10, 8, 3, 5 | 6 / 5.6 | 7 / 4.7 | 90, 90, 90, 90, 90 | 6.2 + 5.4 + 4.8 = 16.4 | MUN(H) BOU(H) BRE(A) | 4 | 6/9: Alex*, Kelvin, Billy, Thomas, Robert, R.W.* |  |
+| Gibbs-White (NFO, MID) | £7.9m | 8, 3, 2, 2, 2, 9 | 4 / 6.3 | 4 / 4.1 | 90, 90, 90, 90, 90 | 6.1 + 5.7 + 4.6 = 16.4 | FUL(H) HUL(H) MCI(A) | 0 | 1/9: Kelvin |  |
+| Barnes (NEW, MID) | £6.8m | 15, 2, 3, 18, 2, 15 | 10 / 6.0 | 4 / 2.7 | 90, 75, 90, 84, 90 | 4.9 + 5.2 + 5.9 = 16.0 | CHE(A) MUN(A) FUL(H) | 1 | 3/9: Jason, Alex, Kelvin |  |
+| Ødegaard (ARS, MID) | £6.9m | 2, 2, 15, 2, 6, 4 | 5 / 3.9 | 2 / 4.4 | 61, 90, 82, 90, 90 | 6.0 + 5.0 + 4.7 = 15.8 | IPS(H) BRE(H) HUL(A) | 1 | 3/9: Jason, Robert, Lawrence |  |
+| Tavernier (BOU, MID) | £6.6m | 1, 2, 2, 3, 2, 1 | 6 / 5.0 | 1 / 3.7 | 75, 71, 80, 90, 27 | 5.3 + 4.1 + 6.0 = 15.3 | AVL(H) BHA(A) IPS(H) | 4 | 1/9: Kelvin* |  |
+| Haaland (MCI, FWD) | £15.9m | 8, 6, 6, 13, 12, 2 | 16 / 13.6 | 1 / 1.3 | 90, 90, 90, 90, 90 | 6.4 + 5.5 + 7.0 = 18.8 | TOT(H) LEE(A) NFO(H) | 0 | 9/9: Jason, Alex, Richard, Kelvin, Billy, Thomas, Robert, R.W., Lawrence |  |
+| Calvert-Lewin (LEE, FWD) | £6.6m | 2, 13, 2, 11, 2, 6 | 10 / 11.0 | 2 / 0.8 | 90, 90, 90, 90, 66 | 5.6 + 5.2 + 4.5 = 15.3 | EVE(H) MCI(H) TOT(A) | 3 | 3/9: Alex*, Billy, Robert |  |
+| N.Jackson (AVL, FWD) | £7.0m | 2, 1, 20, 2, 9, 2 | 10 / 7.5 | 2 / 1.6 | 59, 90, 87, 76, 80 | 4.4 + 4.5 + 5.5 = 14.4 | BOU(A) EVE(A) MUN(H) | 2 | 6/9: Richard, Kelvin, Billy, Thomas, Robert, R.W.* |  |
 
 The model has no home and away difference per player and does not price a ban for yellow cards.
 
 ## The league: squad strength and chips
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 | Manager | Total | Gap to us | Squad strength a week (GW19-26) | Chips left | What they are worth on the model | Free transfers (estimate) | Bank | Transfers this season | Usual hours before the deadline | Transfers made for GW18 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Squad strength is the expected points of the best eleven plus captain per gamewe
 
 ## Fixtures on the model
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 **GW19**, deadline Fri 01 Jan 18:30 UK / 19:30 NL
 
@@ -135,41 +135,41 @@ Team strengths blend goals, chances and the FPL's ratings (scripts/xp_model.py).
 
 ## Team form
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 | Team | Last six league matches (oldest first) | Points | Goals for-against | Chances for-against (xG) | Clean sheets | Season at home | Season away |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ARS | BRE (A) 1-1 · TOT (A) 1-1 · BOU (H) 4-1 · MUN (H) 3-2 · CRY (A) 1-1 · FUL (A) 2-1 | 12 of 18 | 12-7 | 10.1-8.0 | 0 | 7W 1D 0L, goals 19-7, clean sheets 3 | 5W 4D 1L, goals 12-9, clean sheets 4 |
-| AVL | EVE (H) 2-1 · CRY (H) 3-3 · COV (A) 6-0 · CHE (A) 2-0 · LEE (H) 2-0 · LIV (H) 2-5 | 13 of 18 | 17-9 | 10.0-5.7 | 3 | 3W 4D 3L, goals 15-16, clean sheets 2 | 4W 3D 1L, goals 18-12, clean sheets 4 |
-| BHA | BOU (A) 0-0 · NFO (A) 0-0 · EVE (H) 2-1 · IPS (H) 4-0 · FUL (A) 4-0 · TOT (A) 1-1 | 12 of 18 | 11-2 | 11.5-5.3 | 4 | 6W 1D 1L, goals 21-3, clean sheets 5 | 4W 3D 3L, goals 16-9, clean sheets 6 |
-| BOU | BHA (H) 0-0 · HUL (H) 0-2 · ARS (A) 1-4 · COV (H) 1-1 · TOT (A) 0-1 · CRY (A) 2-0 | 5 of 18 | 4-8 | 7.4-8.3 | 2 | 3W 4D 2L, goals 10-7, clean sheets 4 | 4W 1D 4L, goals 14-16, clean sheets 2 |
-| HUL | NFO (H) 1-1 · BOU (A) 2-0 · TOT (H) 2-0 · MCI (A) 1-2 · LIV (H) 1-1 · LEE (H) 0-5 | 8 of 18 | 7-9 | 6.1-9.3 | 2 | 3W 6D 1L, goals 13-12, clean sheets 4 | 3W 1D 4L, goals 10-10, clean sheets 2 |
-| LEE | MCI (A) 0-2 · IPS (H) 2-1 · LIV (A) 0-0 · FUL (H) 3-0 · AVL (A) 0-2 · HUL (A) 5-0 | 10 of 18 | 10-5 | 7.5-5.9 | 3 | 5W 3D 0L, goals 15-4, clean sheets 4 | 3W 3D 4L, goals 12-10, clean sheets 4 |
-| MCI | LEE (H) 2-0 · BRE (A) 1-1 · CHE (H) 3-3 · HUL (H) 2-1 · NEW (A) 2-1 · EVE (A) 0-0 | 12 of 18 | 10-6 | 11.0-5.6 | 2 | 6W 2D 1L, goals 19-12, clean sheets 2 | 4W 3D 2L, goals 15-10, clean sheets 3 |
-| NEW | MUN (H) 2-1 · SUN (H) 0-1 · IPS (A) 3-0 · BRE (A) 4-1 · MCI (H) 1-2 · NFO (H) 2-2 | 10 of 18 | 12-7 | 7.0-6.9 | 1 | 2W 4D 4L, goals 13-15, clean sheets 0 | 5W 1D 2L, goals 15-10, clean sheets 4 |
-| NFO | HUL (A) 1-1 · BHA (H) 0-0 · SUN (A) 2-2 · EVE (H) 2-1 · MUN (A) 0-2 · NEW (A) 2-2 | 7 of 18 | 7-8 | 8.6-7.2 | 1 | 3W 2D 3L, goals 8-7, clean sheets 2 | 1W 5D 4L, goals 11-18, clean sheets 0 |
+| ARS | BRE (A) 1-1 · TOT (A) 1-1 · BOU (H) 4-1 · MUN (H) 3-2 · CRY (A) 1-1 · FUL (A) 2-1 | 12 of 18 | 12-7 | 13.1-9.2 | 0 | 7W 1D 0L, goals 19-7, clean sheets 3 | 5W 4D 1L, goals 12-9, clean sheets 4 |
+| AVL | EVE (H) 2-1 · CRY (H) 3-3 · COV (A) 6-0 · CHE (A) 2-0 · LEE (H) 2-0 · LIV (H) 2-5 | 13 of 18 | 17-9 | 12.3-9.0 | 3 | 3W 4D 3L, goals 15-16, clean sheets 2 | 4W 3D 1L, goals 18-12, clean sheets 4 |
+| BHA | BOU (A) 0-0 · NFO (A) 0-0 · EVE (H) 2-1 · IPS (H) 4-0 · FUL (A) 4-0 · TOT (A) 1-1 | 12 of 18 | 11-2 | 12.9-7.6 | 4 | 6W 1D 1L, goals 21-3, clean sheets 5 | 4W 3D 3L, goals 16-9, clean sheets 6 |
+| BOU | BHA (H) 0-0 · HUL (H) 0-2 · ARS (A) 1-4 · COV (H) 1-1 · TOT (A) 0-1 · CRY (A) 2-0 | 5 of 18 | 4-8 | 10.6-9.0 | 2 | 3W 4D 2L, goals 10-7, clean sheets 4 | 4W 1D 4L, goals 14-16, clean sheets 2 |
+| HUL | NFO (H) 1-1 · BOU (A) 2-0 · TOT (H) 2-0 · MCI (A) 1-2 · LIV (H) 1-1 · LEE (H) 0-5 | 8 of 18 | 7-9 | 6.2-11.6 | 2 | 3W 6D 1L, goals 13-12, clean sheets 4 | 3W 1D 4L, goals 10-10, clean sheets 2 |
+| LEE | MCI (A) 0-2 · IPS (H) 2-1 · LIV (A) 0-0 · FUL (H) 3-0 · AVL (A) 0-2 · HUL (A) 5-0 | 10 of 18 | 10-5 | 9.8-6.0 | 3 | 5W 3D 0L, goals 15-4, clean sheets 4 | 3W 3D 4L, goals 12-10, clean sheets 4 |
+| MCI | LEE (H) 2-0 · BRE (A) 1-1 · CHE (H) 3-3 · HUL (H) 2-1 · NEW (A) 2-1 · EVE (A) 0-0 | 12 of 18 | 10-6 | 11.5-6.5 | 2 | 6W 2D 1L, goals 19-12, clean sheets 2 | 4W 3D 2L, goals 15-10, clean sheets 3 |
+| NEW | MUN (H) 2-1 · SUN (H) 0-1 · IPS (A) 3-0 · BRE (A) 4-1 · MCI (H) 1-2 · NFO (H) 2-2 | 10 of 18 | 12-7 | 8.5-9.0 | 1 | 2W 4D 4L, goals 13-15, clean sheets 0 | 5W 1D 2L, goals 15-10, clean sheets 4 |
+| NFO | HUL (A) 1-1 · BHA (H) 0-0 · SUN (A) 2-2 · EVE (H) 2-1 · MUN (A) 0-2 · NEW (A) 2-2 | 7 of 18 | 7-8 | 10.8-8.7 | 1 | 3W 2D 3L, goals 8-7, clean sheets 2 | 1W 5D 4L, goals 11-18, clean sheets 0 |
 
 League matches only. A press line such as 'winless in six' may count cup and European matches.
 
 ## What-if squads for our money
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
-Budget £100.9m (what our 15 fetch when sold, plus the bank). Expected points of the best eleven plus captain. Differences under about 1 point a week are level.
+Budget £101.0m (what our 15 fetch when sold, plus the bank). Expected points of the best eleven plus captain. Differences under about 1 point a week are level.
 
 | Squad | Expected points GW19-26 | Against today | Money GK / DEF / MID / FWD | Starters a week DEF-MID-FWD | Players |
 | --- | --- | --- | --- | --- | --- |
 | Our 15 today | 521.6 |  | 10.1 / 28.4 / 34.6 / 29.5 | 3.4-4.0-2.6 | GK: Trafford 5.3, Tzolakis 4.8; DEF: Hill 6.0, De Cuyper 5.9, Vuskovic 5.7, Muharemović 5.5, Silva 5.3; MID: Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, N.Jackson 7.0, Calvert-Lewin 6.6 |
-| Best squad from scratch | 523.6 | +2.0 | 10.1 / 24.6 / 34.6 / 31.6 | 3.0-4.1-2.9 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Silva 5.3, Thomas 3.9, O'Shea 3.8; MID: Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Isak 9.1, Calvert-Lewin 6.6 |
+| Best squad from scratch | 523.6 | +2.0 | 10.1 / 24.7 / 34.6 / 31.6 | 3.0-4.1-2.9 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Silva 5.3, Thomas 3.9, Egan 3.9; MID: Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Isak 9.1, Calvert-Lewin 6.6 |
 | Haaland the only forward above £7.0m | 522.7 | +1.0 | 10.1 / 26.6 / 35.8 / 28.1 | 3.2-4.4-2.4 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Muharemović 5.5, Silva 5.3, Ajayi 4.2; MID: Wirtz 8.0, Gibbs-White 7.9, Ødegaard 6.9, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Calvert-Lewin 6.6, Barry 5.6 |
-| Two expensive forwards: Haaland and Isak | 523.6 | +2.0 | 10.1 / 24.6 / 34.6 / 31.6 | 3.0-4.1-2.9 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Silva 5.3, Thomas 3.9, O'Shea 3.8; MID: Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Isak 9.1, Calvert-Lewin 6.6 |
+| Two expensive forwards: Haaland and Isak | 523.6 | +2.0 | 10.1 / 24.7 / 34.6 / 31.6 | 3.0-4.1-2.9 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Silva 5.3, Thomas 3.9, Egan 3.9; MID: Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Isak 9.1, Calvert-Lewin 6.6 |
 | Two forwards under £5.8m next to Haaland | 517.2 | -4.4 | 10.1 / 27.5 / 35.8 / 26.8 | 4.1-4.4-1.5 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Muharemović 5.5, Silva 5.3, Van Hecke 5.1; MID: Wirtz 8.0, Gibbs-White 7.9, Ødegaard 6.9, Tavernier 6.6, Groß 6.4; FWD: Haaland 15.9, Barry 5.6, Delap 5.3 |
 | No Haaland | 517.1 | -4.5 | 10.1 / 27.5 / 41.0 / 21.3 | 3.4-4.5-2.1 | GK: Trafford 5.3, Tzolakis 4.8; DEF: De Cuyper 5.9, Vuskovic 5.7, Muharemović 5.5, Silva 5.3, Van Hecke 5.1; MID: B.Fernandes 11.8, Wirtz 8.0, Gibbs-White 7.9, Ødegaard 6.9, Groß 6.4; FWD: Isak 9.1, Calvert-Lewin 6.6, Barry 5.6 |
 | Every defender under £5.0m | 500.3 | -21.3 | 9.8 / 22.3 / 36.0 / 31.6 | 3.0-4.2-2.8 | GK: Verbruggen 5.0, Tzolakis 4.8; DEF: Bogle 4.9, Ajer 4.8, Justin 4.6, Ajayi 4.2, O'Shea 3.8; MID: Wirtz 8.0, Gibbs-White 7.9, Ødegaard 6.9, Barnes 6.8, Groß 6.4; FWD: Haaland 15.9, Isak 9.1, Calvert-Lewin 6.6 |
 
 ## Our season per gameweek, next to the logged choices
 
-Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is provisional, not yet confirmed by the FPL.
+Snapshot `fpl_2027-01-01T055226Z.json` · xP `xp_gw19-28.csv` · next deadline GW19 · GW18 is final.
 
 | GW | Points (average) | Against the average | League average | World rank after | League place (gap to the leader) | Transfers | Points on the bench | Chip | Captain | What the log says |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -190,6 +190,6 @@ Snapshot `fpl_2026-12-31T115219Z.json` · xP `xp_gw19-28.csv` · next deadline G
 | 15 | 71 (55) | +16 | 73 | 498,717 | 2 (-28) | 0 | 29 |  | Haaland | Written 22 Dec in the GW16 review (no GW15 review was held). Roll, three free transfers into GW16: Erik kept Wirtz against the model's Wirtz -> Gibbs-White. GW15: Wirtz 3 v Gibbs-White 2 and Hall 9 v Silva 2, so rolli... |
 | 16 | 101 (68) | +33 | 83 | 324,555 | 2 (-11) | 2 | 7 | Triple Captain | Haaland | GW16 review (22 Dec). Triple Captain on Haaland v Hull at home: 13 x3 = 39, 13 more than a plain captain; rationale written eight days before, minutes gate passed on the morning, chip named on the confirm screen: the ... |
 | 17 | 61 (60) | +1 | 66 | 398,543 | 2 (-29) | 2 | 13 |  | Haaland | GW17 review (28 Dec, closed round). 61 v average 60 and league mean 66.2, joint fifth of ten; -29 on Jason (79) after -11; João Pedro (17, hat-trick) alone is almost his whole gain of 18. Haaland C 12 x2 = the leader ... |
-| 18 | 53 (56) | -3 | 66 | 611,851 | 3 (-72) | 1 | 20 |  |  |  |
+| 18 | 53 (56) | -3 | 66 | 608,289 | 3 (-69) | 1 | 20 |  |  |  |
 
 Season so far: +161 against the overall average and +43 against the league's average. Rows without a log entry have not had their review yet.

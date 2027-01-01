@@ -17,3 +17,7 @@ gw,decision_id,signal,shown,acted_on,direction_correct,points_delta,note
 16,D1,club_stack_3,y,n,n,0,"BOU x3 accepted in the final-team block when Silva came in: Silva 10, Hill 5, Tavernier 3 = 18 on 18.2 xP (BOU 1-1 COV): no correlated loss"
 16,D5,single_source_minutes,y,y,y,+4,"Barry's ankle knock (one source) answered by benching him; he played 90 for 2 (0.11 xG); Muharemović, who started, 6"
 16,D3,prereg_after_transfer,n,n,,,"not shown: the shadow captain pick and the club count were not rerun after the two transfers; on the final XI the shadow rule picks Gibbs-White (2) and the band holds 8"
+18,D2,captain_minutes_doubt,y,y,y,0,"RED rest warning on Haaland answered with five predicted line-ups; he played 90 for 2 (0.18 xG); keeping him was right on minutes, the points were poor (Tavernier as captain would have given 2)"
+18,D3,club_stack_3,y,n,n,0,"BOU x3 accepted: Silva 9 (clean sheet), Hill 0 (44 min, off at half time after a head clash), Tavernier 1 (bench start, on at 63'): 10; the loss came from minutes, not a correlated bad result (BOU won 0-2)"
+18,D3,four_yellows,y,n,y,0,"four starters on 4 yellows: none booked in GW18; no ban"
+18,D3,predicted_start_80pct,n,n,,,"not shown as a warning: Tavernier was 80% in FF Pundit and in the FFScout XI; he started on the bench in the third match in eight days"
