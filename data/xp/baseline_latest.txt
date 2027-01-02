@@ -1,24 +1,24 @@
-xp table xp_gw20-24.csv · snapshot fpl_2027-01-02T043914Z.json · horizon GW20-24 · team value £103.2
+xp table xp_gw20-24.csv · snapshot fpl_2027-01-02T165055Z.json · horizon GW20-24 · team value £103.2
 
 === BASELINE: current 15, best XI per GW · cost £102.5 of £103.2 (bank £0.7) ===
 pos name          team £     tag      own%   gw20   gw21   gw22   gw23   gw24    dec
-GK  Trafford      LEE  5.3   nailed   12.3   4.61   4.69   4.74   4.95   4.87  17.25
-GK  Tzolakis      HUL  4.8   nailed   15.5   4.38   4.48   4.79   5.12   3.75  16.42
-DEF De Cuyper     BHA  5.9   nailed   57.4   5.56   4.50   5.20   4.99   6.10  19.00
-DEF Vuskovic      BHA  5.7   nailed   15.8   4.93   4.18   4.64   4.54   5.38  17.08
-DEF Muharemović   LEE  5.6   nailed   18.1   4.44   4.47   4.63   4.81   4.72  16.66
-DEF Silva         BOU  5.3   nailed    8.5   3.95   6.22   4.72   5.96   4.27  18.16
-DEF Hill          BOU  5.9   likely   10.4   2.36   3.78   2.88   3.65   2.61  11.03
-MID Gibbs-White   NFO  7.9   nailed   12.8   5.66   4.63   5.40   5.05   5.37  19.03
-MID Groß          BHA  6.4   nailed   49.5   5.44   4.77   5.28   5.05   5.69  19.00
-MID Barnes        NEW  6.8   nailed   31.4   5.23   5.86   4.32   4.80   4.91  18.49
-MID Ødegaard      ARS  6.9   nailed   22.9   5.05   4.73   5.33   4.42   4.93  17.86
-MID Tavernier     BOU  6.5   nailed   21.6   4.06   5.99   4.49   5.57   4.04  17.57
-FWD Calvert-Lewin LEE  6.6   nailed   33.5   5.50   4.68   6.08   5.90   5.63  20.02
-FWD Haaland       MCI  15.9  nailed   78.9   5.47   6.95   5.58   6.23   6.71  22.28
-FWD N.Jackson     AVL  7.0   nailed   28.7   4.54   5.53   4.77   5.76   4.60  18.26
-GW20: XI xP 62.1 (3-4-3) · C Gibbs-White · bench Tzolakis, Tavernier, Silva, Hill
-GW21: XI xP 65.3 (3-4-3) · C Haaland · bench Tzolakis, Gibbs-White, Vuskovic, Hill
-GW22: XI xP 62.5 (4-3-3) · C Calvert-Lewin · bench Trafford, Tavernier, Barnes, Hill
-GW23: XI xP 65.5 (3-4-3) · C Haaland · bench Trafford, Vuskovic, Ødegaard, Hill
-GW24: XI xP 65.6 (3-4-3) · C Haaland · bench Tzolakis, Silva, Tavernier, Hill
+GK  Trafford      LEE  5.3   nailed   12.3   4.61   4.69   4.74   4.93   4.87  17.24
+GK  Tzolakis      HUL  4.8   nailed   15.5   4.38   4.49   4.82   5.12   3.74  16.45
+DEF De Cuyper     BHA  5.9   nailed   57.6   5.69   4.57   5.33   5.11   6.22  19.42
+DEF Vuskovic      BHA  5.7   nailed   15.8   4.83   4.02   4.54   4.44   5.26  16.66
+DEF Muharemović   LEE  5.6   nailed   18.0   4.44   4.47   4.63   4.80   4.72  16.66
+DEF Silva         BOU  5.3   nailed    8.6   3.90   6.19   4.68   5.94   4.27  18.05
+DEF Hill          BOU  5.9   nailed   10.3   3.78   5.70   4.49   5.54   4.17  17.10
+MID Gibbs-White   NFO  7.9   nailed   12.7   5.84   4.79   5.59   5.23   5.58  19.69
+MID Groß          BHA  6.4   nailed   49.5   5.36   4.72   5.21   4.98   5.60  18.74
+MID Barnes        NEW  6.8   nailed   31.6   5.24   5.84   4.31   4.80   4.91  18.48
+MID Ødegaard      ARS  6.9   nailed   23.0   5.16   4.82   5.44   4.52   5.00  18.22
+MID Tavernier     BOU  6.5   nailed   21.4   4.06   5.96   4.47   5.55   4.04  17.52
+FWD Calvert-Lewin LEE  6.6   nailed   33.8   5.50   4.68   6.08   5.93   5.63  20.04
+FWD Haaland       MCI  15.9  nailed   78.9   5.47   6.92   5.59   6.21   6.69  22.24
+FWD N.Jackson     AVL  7.0   nailed   28.7   4.54   5.56   4.76   5.74   4.57  18.25
+GW20: XI xP 62.5 (3-4-3) · C Gibbs-White · bench Tzolakis, Tavernier, Silva, Hill
+GW21: XI xP 66.7 (3-5-2) · C Haaland · bench Tzolakis, Calvert-Lewin, Muharemović, Vuskovic
+GW22: XI xP 62.8 (4-3-3) · C Calvert-Lewin · bench Trafford, Hill, Tavernier, Barnes
+GW23: XI xP 66.4 (4-3-3) · C Haaland · bench Trafford, Barnes, Ødegaard, Vuskovic
+GW24: XI xP 65.7 (3-4-3) · C Haaland · bench Tzolakis, Silva, Hill, Tavernier
