@@ -140,8 +140,14 @@ than 11 hours when the deadline is within 9 hours (the last prep, on deadline da
   'GWnn'".
 
 ## Step D — pre-LOCKED check
-Condition: the next deadline is between 9 hours and 1 hour away and the brief has a LOCKED block or a chosen XI. Inside the
+Condition: the next deadline is between 9 hours and 1 hour away, whether or not a team has been chosen. Inside the
 last hour a finding comes too late to act on: skip the step and write nothing.
+- **No LOCKED block and no chosen XI: nobody has decided this round. This is the most urgent case; never end without a message**
+  (GW19, 1 Jan 2027: the run ended in silence and last week's team played). Do the check below on the model XI of the newest
+  pre-registration, then send Erik a team he can enter in two minutes: the deadline in NL time first; the eleven by line,
+  captain, vice-captain and bench in order; the advised transfer or "geen transfer"; what stands in the app if he does
+  nothing (last gameweek's team) and which doubtful players are in it. Call it a proposal: the choice is his. Write it in the
+  brief as "## Proposed team (auto, <UTC time>)", without a line that starts with `LOCKED GW`.
 - Recheck flags, press conferences and predicted line-ups for all 15, not only for the captain and the new players: one
   predicted line-up per club in the squad, named with its link and its date, and a second one for the captain and for every
   player bought this week. Write "## Pre-LOCKED check (auto, <UTC time>)" with finding, source and verdict per item, and

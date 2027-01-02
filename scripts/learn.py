@@ -550,12 +550,12 @@ def due(a):
         elif re.search(r"^LOCKED GW", bn, re.M):
             steps.append("D"); lines.append(f"D pre-LOCKED check: DUE for GW{m} (briefs/GW{m:02d}.md has a LOCKED block)")
         else:
-            steps.append("D?"); lines.append(f"D pre-LOCKED check: only if briefs/GW{m:02d}.md names a chosen XI (it has no line that starts with 'LOCKED GW'); read it")
+            steps.append("D"); lines.append(f"D pre-LOCKED check: DUE for GW{m} (briefs/GW{m:02d}.md has no line that starts with 'LOCKED GW': unless it names a chosen XI, nobody has decided this round, so send Erik the full eleven to enter; never end in silence)")
     else:
         out.append("Next deadline: none in this snapshot (the season is over)")
         lines += ["C decide prep: not due", "D pre-LOCKED check: not due"]
 
-    if not fresh and age > STEP_AGE_H and any(x in steps for x in ("C", "D", "D?")):
+    if not fresh and age > STEP_AGE_H and any(x in steps for x in ("C", "D")):
         fresh.append(f"a decide prep or a pre-LOCKED check is due and they read flags and prices: they run on a snapshot at most {STEP_AGE_H} hours old")
     out.append("Fresh snapshot needed: " + ("YES, because " + "; ".join(fresh) + ". Dispatch one, git pull, run this again: the lines below come from the old snapshot." if fresh else "no"))
     out += lines
